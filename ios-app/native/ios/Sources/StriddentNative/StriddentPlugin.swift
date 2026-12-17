@@ -4,6 +4,7 @@ import CoreMotion
 import HealthKit
 import MapKit
 import UIKit
+import WidgetKit
 
 /// What the game cannot do from a web view: keep a save that outlives the app, read the day's
 /// walking distance with the phone locked, follow the walker, and ask Apple for a way on foot.
@@ -20,7 +21,8 @@ public class StriddentPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDele
         CAPPluginMethod(name: "watch", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "snap", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "route", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "buzz", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "buzz", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "glance", returnType: CAPPluginReturnPromise)
     ]
 
     private let cloudKey = "save.v1"
@@ -259,6 +261,18 @@ public class StriddentPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDele
             }
         }
         DispatchQueue.main.async { next(0) }
+    }
+
+    // MARK: - The Home Screen widget
+
+    /// What the widget shows besides miles from Apple Health: the player's colors, rank, and the game's own count for today
+    @objc func glance(_ call: CAPPluginCall) {
+        guard let shared = UserDefaults(suiteName: "group.com.ghostarchitecture.striddent") else { return call.resolve() }
+        for key in ["flame", "ground", "ink", "line", "rank"] { if let value = call.getString(key) { shared.set(value, forKey: key) } }
+        shared.set(call.getDouble("miles") ?? 0, forKey: "miles")
+        shared.set(Date(), forKey: "at")
+        WidgetCenter.shared.reloadTimelines(ofKind: "Sextant")
+        call.resolve()
     }
 
     // MARK: - Touch

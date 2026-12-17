@@ -275,8 +275,10 @@ const cap=window.Capacitor,NB=cap&&cap.isNativePlatform&&cap.isNativePlatform()?
 const slim=({miles,xpf,drops,laid,active,day,at,...g})=>g;
 const merge=(a,b)=>{if(!a||!b)return a||b;const n=(a.at||0)>=(b.at||0)?a:b,o=n===a?b:a,u=(x=[],y=[],k)=>[...new Map([...x,...y].map(v=>[k(v),v])).values()],m={...o.miles};for(const[d,v]of Object.entries(n.miles||{}))m[d]=Math.max(v,m[d]||0);
  return{...o,...n,xp:Math.max(a.xp||0,b.xp||0),asOf:Math.max(a.asOf||0,b.asOf||0),since:[a.since,b.since].filter(Boolean).sort()[0],look:n.look||o.look,err:n.err||null,miles:m,found:{...o.found,...n.found},courts:{...o.courts,...n.courts},done:{...o.done,...n.done},rounds:{...o.rounds,...n.rounds},grounds:{...o.grounds,...n.grounds},round:n.round||null,rites:{...o.rites,...n.rites},relics:u(o.relics,n.relics,v=>v.n+v.d),own:u(o.own,n.own,v=>v.id)}};
+/* The Home Screen widget wears the player's own colors */
+let glanced='';const glance=()=>{const g={flame:C.flame,ground:C.deep,ink:C.bone,line:C.line,rank:'Rank '+rank()+', '+degree(rank()),miles:+today().toFixed(1)},k=JSON.stringify(g);if(k!==glanced){glanced=k;NB('glance',g).catch(()=>{})}};
 let kept='',keepT=0,cloudOK=false,settled=false,blank=true;
-const keep=now=>{clearTimeout(keepT);keepT=setTimeout(()=>{if(sim)return;const g=JSON.stringify(slim(S)),o={};if(g!==kept)S.at=Date.now();if(cloudOK&&g!==kept){o.cloud=JSON.stringify({...slim(S),at:S.at});kept=g}o.local=JSON.stringify(S);NB('writeSave',o).catch(()=>{kept='';toast('The save did not reach the phone. Trying again.')})},now?0:400)};
+const keep=now=>{clearTimeout(keepT);keepT=setTimeout(()=>{if(sim)return;const g=JSON.stringify(slim(S)),o={};if(g!==kept)S.at=Date.now();if(cloudOK&&g!==kept){o.cloud=JSON.stringify({...slim(S),at:S.at});kept=g}o.local=JSON.stringify(S);if(settled)glance();NB('writeSave',o).catch(()=>{kept='';toast('The save did not reach the phone. Trying again.')})},now?0:400)};
 const save=()=>{if(sim)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{if(!NB)toast('This browser is not saving. Copy a backup from the Order page.')}if(NB)keep()};
 const total=()=>Object.values(S.miles).reduce((a,b)=>a+b,0),today=()=>S.miles[dayKey()]||0;
 const rank=(x=S.xp)=>Math.floor(Math.sqrt(x/100))+1,degree=r=>DEGREES.find(d=>r>=d[0])[1];

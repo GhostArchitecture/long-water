@@ -32,6 +32,8 @@ jobs:
           set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|warning: .*Stridd|BUILD" || (grep -n "error" build.log | head -40; exit 1)
+      - name: Draw the widget
+        run: cd tools && swiftc ../ios/App/StriddentWidget/Sextant.swift draw.swift -parse-as-library -o draw && ./draw
       - name: Run it and take its picture
         run: |
           ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name'] and 'Pro' in x['name']][-1])")
