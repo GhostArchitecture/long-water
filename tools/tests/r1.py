@@ -22,9 +22,9 @@ async def main():
             try: await r.fulfill(status=int(x[0]) or 502,body=open(t,'rb').read(),headers={'content-type':x[1],'access-control-allow-origin':'*'})
             except Exception: await r.abort()
         await c.route('**/*',h); pg=await c.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
-        save=json.loads(open('backup.txt').read()); save['look']['map']='dark'
+        save=json.loads(open('/home/claude/blueblaze/backup-1217.txt').read()); save['look']['map']='dark'
         await pg.add_init_script("if(!localStorage.getItem('longwater.v1'))localStorage.setItem('longwater.v1',%s)"%json.dumps(json.dumps(save)))
-        await pg.goto('https://x.test/'); await pg.wait_for_timeout(500); await pg.click('#go'); await pg.wait_for_timeout(1200)
+        await pg.add_init_script("window.__skew=0;const o=Date.now;Date.now=()=>o()+window.__skew;const w=navigator.geolocation.watchPosition.bind(navigator.geolocation);navigator.geolocation.watchPosition=(ok,err,q)=>w(p=>ok({coords:p.coords,timestamp:Date.now()}),err,q)"); await pg.goto('https://x.test/'); await pg.wait_for_timeout(500); await pg.click('#go'); await pg.wait_for_timeout(1200)
         ring=await pg.evaluate("id=>__lw.ringOf(__lw.AT.r[id])",RID); N=len(ring); k0=N//3; ring=ring[k0:-1]+ring[:k0+4]
         if D<0: ring=ring[::-1]
         await c.set_geolocation({'latitude':ring[0]['lat'],'longitude':ring[0]['lng'],'accuracy':6}); await pg.wait_for_timeout(600)
@@ -40,7 +40,7 @@ async def main():
         for a,z in zip(ring,ring[1:]):
             d=math.hypot((z['lng']-a['lng'])*85800,(z['lat']-a['lat'])*111195); n=max(1,round(d/14)); pts+=[(a['lat']+(z['lat']-a['lat'])*i/n,a['lng']+(z['lng']-a['lng'])*i/n) for i in range(n)]
         pts.append((ring[-1]['lat'],ring[-1]['lng'])); log=[]; t0=await pg.evaluate('Date.now()')
-        await pg.evaluate("()=>{const o=Date.now;window.__skew=0;Date.now=()=>o()+window.__skew}")
+        pass
         for i,(la,ln) in enumerate(pts):
             await pg.evaluate("__skew+=9000"); await c.set_geolocation({'latitude':la,'longitude':ln,'accuracy':6}); await pg.wait_for_timeout(45)
             if i%6==0:
