@@ -20,11 +20,19 @@ def mark(h,w=88):
     return f'<svg width="{w}" height="{w}" viewBox="0 0 {w} {w}" aria-hidden="true"><polygon points="{pts}" fill="none" stroke="#BD95FF" stroke-width="2.2" stroke-linejoin="round"/></svg>'
 E=html.escape
 LORE=json.load(open('reach_lore.json'))
+REL={}
+for x in json.load(open('relics.json')):REL.setdefault(x['reach'],[]).append(x)
+OPEN={'on':'opens at the place','bank':'road bridge: opens from the bank, within 60 m','edge':'opens at the nearest walkable edge'}
+def relics(r):
+    l=REL.get(r)
+    if not l:return ''
+    c=''.join(f'<div class="relic"><h3>{E(x["name"])}</h3><p class="meta">{E(x["place"])} · {OPEN[x["open"]]} · <a href="https://www.openstreetmap.org/?mlat={x["at"][0]}&mlon={x["at"][1]}#map=18/{x["at"][0]}/{x["at"][1]}">walk point</a></p><p><b>On record.</b> {E(x["detail"])} <a href="{x["source"]}">Source</a></p><p class="myth">{E(x["myth"])}</p></div>' for x in l)
+    return f'<div class="relics"><p class="meta"><b>Relics of the Reach, {len(l)}</b>, draft for your approval</p>{c}</div>'
 def lore(r):
     l=LORE.get(r)
     if not l:return '<p class="none">Reach lore: not yet written.</p>'
     f=''.join(f'<li>{E(t)} <a href="{u}">Source</a></li>' for t,u in l['facts'])
-    return f'<div class="lore"><p class="meta"><b>On record</b></p><ul class="facts">{f}</ul><p class="myth">{E(l["myth"])}</p><p class="meta">Reach lore, draft for your approval</p></div>'
+    return f'<div class="lore"><p class="meta"><b>On record</b></p><ul class="facts">{f}</ul><p class="myth">{E(l["myth"])}</p><p class="meta">Reach lore, draft for your approval</p></div>'+relics(r)
 def card(s):
     link=s.get('art') or 'https://www.wikidata.org/wiki/'+s['q']
     w=s.get('walk');where=(f'<a href="https://maps.apple.com/?ll={w[0]},{w[1]}&q={E(s["n"])}">walk point</a>, '+(f'its nearest walkable edge' if s.get('edge') else f'{s["snap"]["d"]:.0f} m from the place')) if w else 'reachability pending'
@@ -51,7 +59,7 @@ h1{{font-size:34px;line-height:1.1;margin:0 0 6px}}h2{{font-size:24px;margin:0}}
 .myth{{border-left:3px solid #BD95FF;padding-left:12px;margin:10px 0 2px}}.none{{color:#ECE3D099;font:italic 15px/1.45 Georgia,serif}}
 article{{border-top:1px solid #ECE3D022;padding:16px 0}}section{{margin-top:46px}}.reach{{display:flex;gap:16px;align-items:center;margin-bottom:8px}}
 table{{border-collapse:collapse;width:100%;font:14px/1.4 -apple-system,system-ui,sans-serif}}td,th{{border-bottom:1px solid #ECE3D022;padding:6px 4px;text-align:left}}td:nth-child(n+2):not(:last-child),th:nth-child(n+2):not(:last-child){{text-align:right}}
-.lede{{font-size:18px}}details{{margin-top:40px}}.facts{{padding-left:1.1em;margin:.3em 0 .8em}}.facts li{{margin:.35em 0;font-size:.95em}}.lore{{margin-top:.6em}}</style>
+.lede{{font-size:18px}}details{{margin-top:40px}}.facts{{padding-left:1.1em;margin:.3em 0 .8em}}.facts li{{margin:.35em 0;font-size:.95em}}.lore{{margin-top:.6em}}.relics{{margin:1.4em 0 .4em;padding-top:.8em;border-top:1px solid #3a3550}}.relic h3{{margin:.9em 0 .1em;font-size:1.05em}}</style>
 <h1>Seals of Ohio: review sheet</h1>
 <p class="meta">Draft generated 17 December 2026. Not in the game yet.</p>
 <p class="lede">Every seal below is a real, documented place that can be walked to. The record comes from Wikidata. The myth is a hand-written motif bound to the place, used at most once in each Reach. Where no motif fits, the seal shows its record and nothing more.</p>

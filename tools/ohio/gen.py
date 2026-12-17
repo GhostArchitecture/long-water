@@ -48,10 +48,12 @@ def assign(seals):
         else:s['myth']=None;s['why']='no unused motif fits in this Reach: record only'
         out.append(s)
     return out
+# Sources disagree on the year: show none until settled. Germantown Covered Bridge: Wikidata 1865, Wikipedia 1870.
+NOYEAR={'Q58904052'}
 def record(s):
     d=s['d'].strip();parts=[]
     if d:parts.append(d[0].upper()+d[1:]+'.')
-    if s.get('year'):parts.append(f"Dated {s['year']}.")
+    if s.get('year') and s['q'] not in NOYEAR:parts.append(f"Dated {s['year']}.")
     if s.get('nrhp'):parts.append('On the National Register of Historic Places.')
     return ' '.join(parts)
 if __name__=='__main__':

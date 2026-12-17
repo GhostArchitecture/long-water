@@ -1,0 +1,274 @@
+[
+ {
+  "id": "relic-Q282889",
+  "reach": "05080001",
+  "name": "The Lock-Keeper's Tally",
+  "place": "Lockington Locks",
+  "q": "Q282889",
+  "open": "on",
+  "radius": 40,
+  "at": [
+   40.21025,
+   -84.24462
+  ],
+  "walk_m": 112.6,
+  "detail": "Six locks together lifted northbound boats 67 feet, in steps of 10 to 12 feet. The gates were white oak, and only rainwater runs through them now.",
+  "source": "https://en.wikipedia.org/wiki/Lockington_Locks",
+  "myth": "A stick notched once for every boat brought down the stair. The Order's count never matched the canal's. The canal's was right."
+ },
+ {
+  "id": "relic-Q4876328",
+  "reach": "05080001",
+  "name": "A Sack Ticket from Bear's Mill",
+  "place": "Bear's Mill",
+  "q": "Q4876328",
+  "open": "on",
+  "radius": 40,
+  "at": [
+   40.10667,
+   -84.54195
+  ],
+  "walk_m": 1.0,
+  "detail": "Opened in 1849 on Greenville Creek, it still grinds grain, run by the Friends of Bear's Mill.",
+  "source": "https://en.wikipedia.org/wiki/Bear%27s_Mill",
+  "myth": "The Order sent its flour here to be ground a second time, on the grounds that the first mill had not been listening. This one was."
+ },
+ {
+  "id": "relic-Q14716411",
+  "reach": "05080001",
+  "name": "Long's Peg",
+  "place": "Eldean Covered Bridge",
+  "q": "Q14716411",
+  "open": "bank",
+  "radius": 60,
+  "at": [
+   40.07789,
+   -84.21672
+  ],
+  "walk_m": 9.7,
+  "detail": "Built in 1860 to Stephen H. Long's truss, patented in 1830. It crosses the Great Miami north of Troy in two spans and is called the longest surviving example of its type.",
+  "source": "https://en.wikipedia.org/wiki/Eldean_Covered_Bridge",
+  "myth": "The Order holds that a truss is an argument the river cannot win. This peg is the part of the argument that never raised its voice."
+ },
+ {
+  "id": "relic-Q5056578",
+  "reach": "05080001",
+  "name": "A Sprig of White Cedar",
+  "place": "Cedar Bog",
+  "q": "Q5056578",
+  "open": "edge",
+  "radius": 40,
+  "at": [
+   40.05991,
+   -83.79592
+  ],
+  "walk_m": 60.2,
+  "detail": "A fen left by the retreating glaciers. Groundwater seeps up through glacial gravel, and northern white cedar and bog birch grow here, plants more at home in the north woods.",
+  "source": "https://en.wikipedia.org/wiki/Cedar_Bog",
+  "myth": "The Order keeps it as proof that cold can stay where it was never invited, provided it keeps quiet. The wardens tried the same at meetings, with less success."
+ },
+ {
+  "id": "relic-Q6800440",
+  "reach": "05080001",
+  "name": "A Receipt from Sidney",
+  "place": "McColly Covered Bridge",
+  "q": "Q6800440",
+  "open": "bank",
+  "radius": 60,
+  "at": [
+   40.40105,
+   -83.92411
+  ],
+  "walk_m": 24.7,
+  "detail": "Built in 1876 by the Anderson Green Company of Sidney for $3,103, a Howe truss over the Great Miami in Logan County. It closed in 1993 and reopened in 2000 after more than $690,000 of repairs.",
+  "source": "https://en.wikipedia.org/wiki/McColly_Covered_Bridge",
+  "myth": "The first bill, paid in full. The second came to more than two hundred times as much, and the Order counts the bridge the better negotiator of the two."
+ },
+ {
+  "id": "relic-Q49543578",
+  "reach": "05080001",
+  "name": "A Towline Knot",
+  "place": "Piqua Historical Area",
+  "q": "Q49543578",
+  "open": "edge",
+  "radius": 40,
+  "at": [
+   40.17524,
+   -84.26
+  ],
+  "walk_m": 3.9,
+  "detail": "The Piqua Historical Area keeps a replica canal boat on the Miami and Erie Canal.",
+  "source": "https://en.wikipedia.org/wiki/Miami_and_Erie_Canal",
+  "myth": "Mules pulled the boats and the rope did the remembering. The Order ties this knot when it wants a thing kept moving without being hurried."
+ },
+ {
+  "id": "relic-Q49487806",
+  "reach": "05080002",
+  "name": "A Gate Nail from Excello",
+  "place": "Excello Locks Metropark",
+  "q": "Q49487806",
+  "open": "edge",
+  "radius": 40,
+  "at": [
+   39.47918,
+   -84.41837
+  ],
+  "walk_m": 63.7,
+  "detail": "The remains of an Excello lock on the Miami and Erie Canal stand in Excello Locks Park, Butler County.",
+  "source": "https://en.wikipedia.org/wiki/Miami_and_Erie_Canal",
+  "myth": "The gate is gone and the nail stayed. The Order respects anything that holds on after the job has ended."
+ },
+ {
+  "id": "relic-Q58904052",
+  "reach": "05080002",
+  "name": "The Inverted Bow",
+  "place": "Germantown Covered Bridge",
+  "q": "Q58904052",
+  "open": "on",
+  "radius": 40,
+  "at": [
+   39.62621,
+   -84.3652
+  ],
+  "walk_m": 19.6,
+  "detail": "An inverted bowstring bridge over Little Twin Creek, moved to Center Street in 1911. A vehicle destroyed it, it was rebuilt from its own pieces, and it now carries walkers only.",
+  "source": "https://en.wikipedia.org/wiki/Germantown_Covered_Bridge",
+  "myth": "A bow strung upside down shoots nothing. The Order counts it the most restful weapon it owns."
+ },
+ {
+  "id": "relic-Q58904070",
+  "reach": "05080002",
+  "name": "The Second Key",
+  "place": "Roberts Covered Bridge",
+  "q": "Q58904070",
+  "open": "on",
+  "radius": 40,
+  "at": [
+   39.74047,
+   -84.63853
+  ],
+  "walk_m": 13.6,
+  "detail": "Built in 1829 by Orlistus Roberts. It is said to be Ohio's oldest covered bridge and the oldest of six double-barreled covered bridges left, and it was moved to a park in Eaton in 1990.",
+  "source": "https://en.wikipedia.org/wiki/Roberts_Covered_Bridge",
+  "myth": "A bridge with two lanes is given two keys. The Order lost the first long ago and has only ever used the other, which is why its wardens keep to the right."
+ },
+ {
+  "id": "relic-Q5491765",
+  "reach": "05080002",
+  "name": "A Letter with No Street",
+  "place": "Old Log Post Office",
+  "q": "Q5491765",
+  "open": "on",
+  "radius": 40,
+  "at": [
+   39.55966,
+   -84.30639
+  ],
+  "walk_m": 14.0,
+  "detail": "A two-story log house of 1802, called Ohio's oldest surviving post office. Thomas Jefferson appointed its first postmaster in 1805, and the Great Miami River Trail passes it.",
+  "source": "https://en.wikipedia.org/wiki/Franklin_Post_Office",
+  "myth": "Addressed to the Order, care of the river, with no street and no name. It arrived anyway, which the wardens take as the whole case for walking."
+ },
+ {
+  "id": "relic-Q7258946",
+  "reach": "05080002",
+  "name": "A Toll Token, Never Charged",
+  "place": "Pugh's Mill Covered Bridge",
+  "q": "Q7258946",
+  "open": "on",
+  "radius": 40,
+  "at": [
+   39.52404,
+   -84.73474
+  ],
+  "walk_m": 1.7,
+  "detail": "Built in 1869 over Four Mile (Talawanda) Creek near Oxford. It is one of two covered bridges left in Butler County.",
+  "source": "https://en.wikipedia.org/wiki/Pugh%27s_Mill_Covered_Bridge",
+  "myth": "Struck for a toll that was never asked. The Order mints a few each year, for bridges that deserve paying and would never say so."
+ },
+ {
+  "id": "relic-Q34928648",
+  "reach": "05090202",
+  "name": "A Vial of Gorge Cold",
+  "place": "Clifton Gorge State Nature Preserve",
+  "q": "Q34928648",
+  "open": "edge",
+  "radius": 40,
+  "at": [
+   39.78999,
+   -83.84581
+  ],
+  "walk_m": 29.8,
+  "detail": "Glacial meltwater cut the gorge into Silurian dolomite about 15,000 years ago. Eight acres were named a National Natural Landmark in 1967.",
+  "source": "https://en.wikipedia.org/wiki/Clifton_Gorge_State_Nature_Preserve",
+  "myth": "It holds nothing anyone can see. The Order labels it carefully all the same: the cold that cut this gorge is the oldest worker in the Reach, and has never asked for wages."
+ },
+ {
+  "id": "relic-Q14716423",
+  "reach": "05090202",
+  "name": "The Yellow Spring's Claim",
+  "place": "Glen Helen Nature Preserve",
+  "q": "Q14716423",
+  "open": "edge",
+  "radius": 40,
+  "at": [
+   39.79859,
+   -83.88332
+  ],
+  "walk_m": 2.3,
+  "detail": "The Yellow Spring here gave the village of Yellow Springs its name. The glen has more than twenty miles of public trail, held today by the Glen Helen Association.",
+  "source": "https://en.wikipedia.org/wiki/Glen_Helen_Nature_Preserve",
+  "myth": "The Order once set out to name a town after a spring. The spring had already done it, and the Order filed the paperwork anyway."
+ },
+ {
+  "id": "relic-Q60742719",
+  "reach": "05090202",
+  "name": "A Crown of Kingposts",
+  "place": "Martinsville Road Covered Bridge",
+  "q": "Q60742719",
+  "open": "bank",
+  "radius": 60,
+  "at": [
+   39.32986,
+   -83.8349
+  ],
+  "walk_m": 18.2,
+  "detail": "Built in 1871, a multiple kingpost truss 72 feet long over the East Fork of Todds Fork in Clinton County.",
+  "source": "https://en.wikipedia.org/wiki/Martinsville_Road_Covered_Bridge",
+  "myth": "A short bridge with many kings. The Order prefers its kings in numbers, where none of them can get ideas."
+ },
+ {
+  "id": "relic-Q8043486",
+  "reach": "05090202",
+  "name": "A Pass for Five Trails",
+  "place": "Xenia Station",
+  "q": "Q8043486",
+  "open": "on",
+  "radius": 40,
+  "at": [
+   39.68019,
+   -83.93127
+  ],
+  "walk_m": 12.8,
+  "detail": "A 1998 replica of Xenia's brick depot, on the old Pennsylvania Railroad freight yard. Five regional rail trails meet here.",
+  "source": "https://en.wikipedia.org/wiki/Xenia_Station",
+  "myth": "Five trails meet here and none of them is in charge. The Order envies the arrangement and has never managed it."
+ },
+ {
+  "id": "relic-Q7619266",
+  "reach": "05090202",
+  "name": "The Under-Weight",
+  "place": "Stonelick Covered Bridge",
+  "q": "Q7619266",
+  "open": "bank",
+  "radius": 60,
+  "at": [
+   39.13106,
+   -84.18704
+  ],
+  "walk_m": 14.0,
+  "detail": "Built in 1878, a 12-panel Howe truss about 140 feet long over Stonelick Creek. It is one lane, posted for 8 tons, and reopened in 2015 after a collapse during repairs.",
+  "source": "https://en.wikipedia.org/wiki/Stonelick_Covered_Bridge",
+  "myth": "The Order weighed itself here once and came in under the limit. It has never been prouder of anything."
+ }
+]
