@@ -1,0 +1,10 @@
+{
+  "name": "The Long Water",
+  "short_name": "Long Water",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07191E",
+  "theme_color": "#07191E",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
