@@ -1,0 +1,6522 @@
+[
+{
+"q": "Q58904052",
+"n": "Germantown Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05080002",
+"lat": 39.62621,
+"lng": -84.3652,
+"walk_m": 19.6
+},
+{
+"q": "Q58904070",
+"n": "Roberts Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05080002",
+"lat": 39.74047,
+"lng": -84.63853,
+"walk_m": 13.6
+},
+{
+"q": "Q60742719",
+"n": "Martinsville Road Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05090202",
+"lat": 39.32986,
+"lng": -83.8349,
+"walk_m": 18.2
+},
+{
+"q": "Q4851515",
+"n": "Ballard Road Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05090202",
+"lat": 39.6782,
+"lng": -83.81496,
+"walk_m": 31.3
+},
+{
+"q": "Q4976990",
+"n": "Brubaker Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05080002",
+"lat": 39.65158,
+"lng": -84.54418,
+"walk_m": 14.0
+},
+{
+"q": "Q5111243",
+"n": "Christman Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05080002",
+"lat": 39.77044,
+"lng": -84.65548,
+"walk_m": 18.6
+},
+{
+"q": "Q5529988",
+"n": "Geeting Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05080002",
+"lat": 39.84364,
+"lng": -84.5972,
+"walk_m": 4.4
+},
+{
+"q": "Q282889",
+"n": "Lockington Locks",
+"kind": "lock",
+"role": "water",
+"reach": "05080001",
+"lat": 40.21025,
+"lng": -84.24462,
+"walk_m": 112.6
+},
+{
+"q": "Q5673915",
+"n": "Harshman Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05080002",
+"lat": 39.7025,
+"lng": -84.7696,
+"walk_m": 17.3
+},
+{
+"q": "Q14716411",
+"n": "Eldean Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05080001",
+"lat": 40.07789,
+"lng": -84.21672,
+"walk_m": 9.7
+},
+{
+"q": "Q7619266",
+"n": "Stonelick Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05090202",
+"lat": 39.13106,
+"lng": -84.18704,
+"walk_m": 14.0
+},
+{
+"q": "Q7258946",
+"n": "Pugh's Mill Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05080002",
+"lat": 39.52404,
+"lng": -84.73474,
+"walk_m": 1.7
+},
+{
+"q": "Q7969837",
+"n": "Warnke Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05080002",
+"lat": 39.87366,
+"lng": -84.51469,
+"walk_m": 26.2
+},
+{
+"q": "Q6800440",
+"n": "McColly Covered Bridge",
+"kind": "covered bridge",
+"role": "crossing",
+"reach": "05080001",
+"lat": 40.40105,
+"lng": -83.92411,
+"walk_m": 24.7
+},
+{
+"q": "Q16974182",
+"n": "Broadway Bridge",
+"kind": "bridge",
+"role": "crossing",
+"reach": "05080001",
+"lat": 40.10419,
+"lng": -84.63525,
+"walk_m": 2.8
+},
+{
+"q": "Q7083932",
+"n": "Old Enon Road Stone Arch Culvert",
+"kind": "bridge",
+"role": "crossing",
+"reach": "05080001",
+"lat": 39.86957,
+"lng": -83.8793,
+"walk_m": 3.7
+},
+{
+"q": "Q5604670",
+"n": "Greenville Carnegie Library",
+"kind": "library",
+"role": "town",
+"reach": "05080001",
+"lat": 40.09928,
+"lng": -84.63344,
+"walk_m": 34.8
+},
+{
+"q": "Q5314145",
+"n": "Dunbar Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75709,
+"lng": -84.21886,
+"walk_m": 10.6
+},
+{
+"q": "Q6485322",
+"n": "Lane's Mill Historic Buildings",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.48223,
+"lng": -84.69237,
+"walk_m": 32.3
+},
+{
+"q": "Q5243578",
+"n": "Dayton View Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76858,
+"lng": -84.21327,
+"walk_m": 9.6
+},
+{
+"q": "Q6802607",
+"n": "McPherson Town Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76876,
+"lng": -84.19164,
+"walk_m": 10.3
+},
+{
+"q": "Q11326651",
+"n": "Huffman Prairie",
+"kind": "preserve",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.80557,
+"lng": -84.06741,
+"walk_m": 282.7
+},
+{
+"q": "Q5551304",
+"n": "German Village Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.40338,
+"lng": -84.55912,
+"walk_m": 1.6
+},
+{
+"q": "Q5645000",
+"n": "Hamilton Historic Civic Center",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.4011,
+"lng": -84.56471,
+"walk_m": 0.6
+},
+{
+"q": "Q5656063",
+"n": "Harding-Jones Paper Company District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.47622,
+"lng": -84.41977,
+"walk_m": 69.5
+},
+{
+"q": "Q5757190",
+"n": "High Street Commercial Block",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.39963,
+"lng": -84.56088,
+"walk_m": 10.9
+},
+{
+"q": "Q14716655",
+"n": "Market Square",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.64079,
+"lng": -84.29993,
+"walk_m": 57.6
+},
+{
+"q": "Q5929576",
+"n": "Huffman Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76142,
+"lng": -84.16638,
+"walk_m": 3.4
+},
+{
+"q": "Q5328601",
+"n": "East High Street Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 39.92168,
+"lng": -83.79631,
+"walk_m": 33.1
+},
+{
+"q": "Q5329339",
+"n": "East Second Street Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.68319,
+"lng": -83.92523,
+"walk_m": 46.0
+},
+{
+"q": "Q5331025",
+"n": "Eastwood Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.1633,
+"lng": -84.41082,
+"walk_m": 2.1
+},
+{
+"q": "Q17020207",
+"n": "Mariemont Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.1452,
+"lng": -84.37359,
+"walk_m": 21.8
+},
+{
+"q": "Q6389291",
+"n": "Kenilworth Avenue Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.77568,
+"lng": -84.21609,
+"walk_m": 13.1
+},
+{
+"q": "Q6433432",
+"n": "Kossuth Colony Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 39.78308,
+"lng": -84.17103,
+"walk_m": 26.8
+},
+{
+"q": "Q5060399",
+"n": "Central Avenue Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76559,
+"lng": -84.20605,
+"walk_m": 6.3
+},
+{
+"q": "Q7605773",
+"n": "Steele's Hill-Grafton Hill Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76636,
+"lng": -84.20414,
+"walk_m": 4.3
+},
+{
+"q": "Q7369937",
+"n": "Rossville Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.40292,
+"lng": -84.571,
+"walk_m": 22.0
+},
+{
+"q": "Q7400956",
+"n": "Saint Anne's Hill Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.7567,
+"lng": -84.17307,
+"walk_m": 3.2
+},
+{
+"q": "Q7900201",
+"n": "Urbana College Historic Buildings",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 40.10231,
+"lng": -83.76206,
+"walk_m": 5.6
+},
+{
+"q": "Q7509403",
+"n": "Sidney Walnut Avenue Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 40.2867,
+"lng": -84.16022,
+"walk_m": 7.0
+},
+{
+"q": "Q7567308",
+"n": "South Fountain Avenue Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 39.91591,
+"lng": -83.81215,
+"walk_m": 1.8
+},
+{
+"q": "Q7567881",
+"n": "South Main Street District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.51447,
+"lng": -84.407,
+"walk_m": 6.1
+},
+{
+"q": "Q7568166",
+"n": "South Park Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.74837,
+"lng": -84.17894,
+"walk_m": 6.5
+},
+{
+"q": "Q28153361",
+"n": "Troy Public Square",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 40.03957,
+"lng": -84.20355,
+"walk_m": 20.1
+},
+{
+"q": "Q28153364",
+"n": "Overfield Tavern",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 40.03987,
+"lng": -84.20058,
+"walk_m": 13.3
+},
+{
+"q": "Q29586811",
+"n": "Springboro Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.555,
+"lng": -84.2325,
+"walk_m": 0
+},
+{
+"q": "Q34825593",
+"n": "Dayton Motor Car Company Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76051,
+"lng": -84.18019,
+"walk_m": 10.8
+},
+{
+"q": "Q24061429",
+"n": "Mackinaw Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.56391,
+"lng": -84.30727,
+"walk_m": 4.4
+},
+{
+"q": "Q24061851",
+"n": "Floraville Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.42978,
+"lng": -84.20909,
+"walk_m": 1.3
+},
+{
+"q": "Q7969155",
+"n": "Warder Public Library",
+"kind": "library",
+"role": "town",
+"reach": "05080001",
+"lat": 39.92278,
+"lng": -83.80687,
+"walk_m": 28.3
+},
+{
+"q": "Q7976827",
+"n": "Waynesville Main Street Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.53004,
+"lng": -84.08636,
+"walk_m": 5.1
+},
+{
+"q": "Q5243487",
+"n": "Dayton-Campbell Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.39839,
+"lng": -84.55205,
+"walk_m": 25.9
+},
+{
+"q": "Q6727847",
+"n": "Madison-Stewart Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.15998,
+"lng": -84.39763,
+"walk_m": 40.3
+},
+{
+"q": "Q8051834",
+"n": "Yellow Springs Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.80295,
+"lng": -83.88979,
+"walk_m": 37.5
+},
+{
+"q": "Q7075464",
+"n": "Observatory Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.13832,
+"lng": -84.4228,
+"walk_m": 2.3
+},
+{
+"q": "Q7101232",
+"n": "Oregon Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75528,
+"lng": -84.18446,
+"walk_m": 1.7
+},
+{
+"q": "Q4888547",
+"n": "Benjamin F. Kuhns Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75805,
+"lng": -84.19194,
+"walk_m": 1.6
+},
+{
+"q": "Q597355",
+"n": "Dayton Art Institute",
+"kind": "museum",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76573,
+"lng": -84.20099,
+"walk_m": 15.5
+},
+{
+"q": "Q7165551",
+"n": "People's Federal Savings and Loan Association",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 40.28389,
+"lng": -84.15663,
+"walk_m": 3.2
+},
+{
+"q": "Q5243503",
+"n": "Dayton Arcade",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75867,
+"lng": -84.19252,
+"walk_m": 38.0
+},
+{
+"q": "Q4820473",
+"n": "Augspurger Paper Company Rowhouse 1",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.43389,
+"lng": -84.47618,
+"walk_m": 5.9
+},
+{
+"q": "Q4820476",
+"n": "Augspurger Paper Company Rowhouse 2",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.43134,
+"lng": -84.47885,
+"walk_m": 6.9
+},
+{
+"q": "Q4876328",
+"n": "Bear's Mill",
+"kind": "museum",
+"role": "town",
+"reach": "05080001",
+"lat": 40.10667,
+"lng": -84.54195,
+"walk_m": 1.0
+},
+{
+"q": "Q5491765",
+"n": "Old Log Post Office",
+"kind": "museum",
+"role": "town",
+"reach": "05080002",
+"lat": 39.55966,
+"lng": -84.30639,
+"walk_m": 14.0
+},
+{
+"q": "Q5597125",
+"n": "Graphic Arts Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75569,
+"lng": -84.19302,
+"walk_m": 15.8
+},
+{
+"q": "Q138610448",
+"n": "Antioch Temple",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76306,
+"lng": -84.19032,
+"walk_m": 18.4
+},
+{
+"q": "Q14716693",
+"n": "McCormick Manufacturing Company Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75862,
+"lng": -84.19176,
+"walk_m": 12.7
+},
+{
+"q": "Q5325348",
+"n": "Eagles Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75466,
+"lng": -84.18998,
+"walk_m": 6.6
+},
+{
+"q": "Q5337826",
+"n": "Edgeton",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.40604,
+"lng": -84.58641,
+"walk_m": 5.2
+},
+{
+"q": "Q6484584",
+"n": "Landing Apartments",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76351,
+"lng": -84.19613,
+"walk_m": 28.1
+},
+{
+"q": "Q6541983",
+"n": "Liberty Tower",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76047,
+"lng": -84.19533,
+"walk_m": 21.1
+},
+{
+"q": "Q6552866",
+"n": "Lindsey Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75864,
+"lng": -84.19176,
+"walk_m": 15.8
+},
+{
+"q": "Q5062244",
+"n": "Centre City Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75834,
+"lng": -84.19133,
+"walk_m": 5.5
+},
+{
+"q": "Q7692898",
+"n": "Tecumseh Building",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.92347,
+"lng": -83.81168,
+"walk_m": 10.6
+},
+{
+"q": "Q7249855",
+"n": "Promont",
+"kind": "museum",
+"role": "town",
+"reach": "05090202",
+"lat": 39.17737,
+"lng": -84.27924,
+"walk_m": 14.5
+},
+{
+"q": "Q7509406",
+"n": "Sidney Waterworks and Electric Light Building",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 40.28669,
+"lng": -84.14827,
+"walk_m": 2.5
+},
+{
+"q": "Q7491239",
+"n": "Shawen Acres",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.79638,
+"lng": -84.21479,
+"walk_m": 6.2
+},
+{
+"q": "Q7496149",
+"n": "Shield's Crossing",
+"kind": "building",
+"role": "town",
+"reach": "05090202",
+"lat": 39.26693,
+"lng": -84.26237,
+"walk_m": 31.4
+},
+{
+"q": "Q5152480",
+"n": "Commercial Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75807,
+"lng": -84.19328,
+"walk_m": 4.5
+},
+{
+"q": "Q5162361",
+"n": "Conover Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75914,
+"lng": -84.19157,
+"walk_m": 15.7
+},
+{
+"q": "Q5243518",
+"n": "Dayton Daily News Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75777,
+"lng": -84.19361,
+"walk_m": 1.2
+},
+{
+"q": "Q6858369",
+"n": "Mill Office and Post Office",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.43282,
+"lng": -84.47565,
+"walk_m": 27.6
+},
+{
+"q": "Q8038202",
+"n": "Wright Cycle Company",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75365,
+"lng": -84.21174,
+"walk_m": 21.8
+},
+{
+"q": "Q8056387",
+"n": "Yost Tavern",
+"kind": "building",
+"role": "town",
+"reach": "05090202",
+"lat": 39.2265,
+"lng": -84.35422,
+"walk_m": 7.9
+},
+{
+"q": "Q109935610",
+"n": "Zenas King Bowstring Bridge",
+"kind": "bridge",
+"role": "crossing",
+"reach": "05080001",
+"lat": 40.28842,
+"lng": -84.12745,
+"walk_m": 26.6
+},
+{
+"q": "Q113968612",
+"n": "Saint Clair Street Bridge",
+"kind": "bridge",
+"role": "crossing",
+"reach": "05080002",
+"lat": 39.73993,
+"lng": -84.63856,
+"walk_m": 0.2
+},
+{
+"q": "Q5929319",
+"n": "Hueston Woods State Park",
+"kind": "preserve",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.5759,
+"lng": -84.74517,
+"walk_m": 43.2
+},
+{
+"q": "Q49579115",
+"n": "West Third Street Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75611,
+"lng": -84.21196,
+"walk_m": 1.6
+},
+{
+"q": "Q89014706",
+"n": "Wilberforce Carnegie Library",
+"kind": "library",
+"role": "town",
+"reach": "05090202",
+"lat": 39.71752,
+"lng": -83.88196,
+"walk_m": 2.8
+},
+{
+"q": "Q138348765",
+"n": "Xenia Carnegie Library",
+"kind": "library",
+"role": "town",
+"reach": "05090202",
+"lat": 39.68779,
+"lng": -83.92661,
+"walk_m": 19.0
+},
+{
+"q": "Q5230353",
+"n": "Davey Woods State Nature Preserve",
+"kind": "preserve",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.13958,
+"lng": -83.90614,
+"walk_m": 235.9
+},
+{
+"q": "Q5056578",
+"n": "Cedar Bog",
+"kind": "preserve",
+"role": "water",
+"reach": "05080001",
+"lat": 40.05991,
+"lng": -83.79592,
+"walk_m": 60.2
+},
+{
+"q": "Q34928648",
+"n": "Clifton Gorge State Nature Preserve",
+"kind": "preserve",
+"role": "water",
+"reach": "05090202",
+"lat": 39.78999,
+"lng": -83.84581,
+"walk_m": 29.8
+},
+{
+"q": "Q14716423",
+"n": "Glen Helen Nature Preserve",
+"kind": "preserve",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.79859,
+"lng": -83.88332,
+"walk_m": 2.3
+},
+{
+"q": "Q8043486",
+"n": "Xenia Station",
+"kind": "station",
+"role": "town",
+"reach": "05090202",
+"lat": 39.68019,
+"lng": -83.93127,
+"walk_m": 12.8
+},
+{
+"q": "Q24527179",
+"n": "Wilmington Commercial Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.44547,
+"lng": -83.8289,
+"walk_m": 10.0
+},
+{
+"q": "Q34824542",
+"n": "Centerville Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.62831,
+"lng": -84.15889,
+"walk_m": 1.8
+},
+{
+"q": "Q34825622",
+"n": "Dayton Terra-Cotta Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75642,
+"lng": -84.19307,
+"walk_m": 3.2
+},
+{
+"q": "Q34841796",
+"n": "Lebanon Commercial Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.43417,
+"lng": -84.20749,
+"walk_m": 0.4
+},
+{
+"q": "Q34862119",
+"n": "South Charleston Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.82505,
+"lng": -83.63487,
+"walk_m": 12.5
+},
+{
+"q": "Q49485097",
+"n": "East End Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.43501,
+"lng": -84.20232,
+"walk_m": 8.6
+},
+{
+"q": "Q49496149",
+"n": "Greenville South Broadway Commercial Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 40.101,
+"lng": -84.63196,
+"walk_m": 29.2
+},
+{
+"q": "Q49496489",
+"n": "Grinnell Mill Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.78629,
+"lng": -83.87326,
+"walk_m": 26.3
+},
+{
+"q": "Q49496800",
+"n": "Gunckels Town Plan Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.62583,
+"lng": -84.36962,
+"walk_m": 8.8
+},
+{
+"q": "Q49501973",
+"n": "Hobart Circle Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 40.04095,
+"lng": -84.20971,
+"walk_m": 17.4
+},
+{
+"q": "Q49520905",
+"n": "Main Street Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.60889,
+"lng": -84.00831,
+"walk_m": 1.4
+},
+{
+"q": "Q49532255",
+"n": "North Broadway Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.4375,
+"lng": -84.20641,
+"walk_m": 1.4
+},
+{
+"q": "Q49535316",
+"n": "Old Tippecanoe Main Street Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 39.96113,
+"lng": -84.17287,
+"walk_m": 8.2
+},
+{
+"q": "Q49543580",
+"n": "Piqua-Caldwell Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 40.15181,
+"lng": -84.24165,
+"walk_m": 46.1
+},
+{
+"q": "Q49558819",
+"n": "Scioto Street Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 40.1078,
+"lng": -83.74639,
+"walk_m": 1.8
+},
+{
+"q": "Q49561573",
+"n": "Sidney Courthouse Square Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 40.28479,
+"lng": -84.15579,
+"walk_m": 23.4
+},
+{
+"q": "Q49577573",
+"n": "Waterstreet Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.68446,
+"lng": -83.93306,
+"walk_m": 1.9
+},
+{
+"q": "Q137606641",
+"n": "Downtown Xenia Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.6856,
+"lng": -83.92918,
+"walk_m": 4.6
+},
+{
+"q": "Q138638527",
+"n": "Trotwood Railroad Station",
+"kind": "station",
+"role": "town",
+"reach": "05080002",
+"lat": 39.7972,
+"lng": -84.31096,
+"walk_m": 11.8
+},
+{
+"q": "Q138657132",
+"n": "West Alexandria Depot",
+"kind": "station",
+"role": "town",
+"reach": "05080002",
+"lat": 39.74466,
+"lng": -84.52821,
+"walk_m": 8.4
+},
+{
+"q": "Q142377229",
+"n": "Elizabeth Township Rural Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 39.99811,
+"lng": -84.07768,
+"walk_m": 3.3
+},
+{
+"q": "Q142382120",
+"n": "East Third Street Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76053,
+"lng": -84.18491,
+"walk_m": 7.1
+},
+{
+"q": "Q142382291",
+"n": "Squirrel-Forest Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.77479,
+"lng": -84.20293,
+"walk_m": 24.1
+},
+{
+"q": "Q142382583",
+"n": "Fire Blocks Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75995,
+"lng": -84.18918,
+"walk_m": 4.3
+},
+{
+"q": "Q142382856",
+"n": "Schantz Park Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.73181,
+"lng": -84.17661,
+"walk_m": 2.0
+},
+{
+"q": "Q142293146",
+"n": "Hamilton Downtown Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.3992,
+"lng": -84.5613,
+"walk_m": 3.1
+},
+{
+"q": "Q142293524",
+"n": "Main Street Commercial Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080002",
+"lat": 39.51709,
+"lng": -84.40491,
+"walk_m": 4.1
+},
+{
+"q": "Q142293801",
+"n": "South South Street Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05090202",
+"lat": 39.44144,
+"lng": -83.82896,
+"walk_m": 1.7
+},
+{
+"q": "Q142337329",
+"n": "Brick Quarters Historic District",
+"kind": "district",
+"role": "town",
+"reach": "05080001",
+"lat": 39.80983,
+"lng": -84.04091,
+"walk_m": 21.4
+},
+{
+"q": "Q4821830",
+"n": "Ault Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.13291,
+"lng": -84.411,
+"walk_m": 1.1
+},
+{
+"q": "Q7599617",
+"n": "Stanley G. McKie Field at Joseph P. Hayden Jr. Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.51269,
+"lng": -84.73312,
+"walk_m": 35.9
+},
+{
+"q": "Q5134358",
+"n": "Clippard Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.25898,
+"lng": -84.59271,
+"walk_m": 24.7
+},
+{
+"q": "Q5179443",
+"n": "Cowan Lake",
+"kind": "dam",
+"role": "water",
+"reach": "05090202",
+"lat": 39.38862,
+"lng": -83.89988,
+"walk_m": 305.7
+},
+{
+"q": "Q5216999",
+"n": "Daniel Drake Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.17873,
+"lng": -84.40026,
+"walk_m": 203.6
+},
+{
+"q": "Q4734017",
+"n": "Alms Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.11143,
+"lng": -84.42849,
+"walk_m": 14.2
+},
+{
+"q": "Q4898649",
+"n": "Bettman Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.13724,
+"lng": -84.46011,
+"walk_m": 61.3
+},
+{
+"q": "Q49511275",
+"n": "Kiser Lake State Park",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 40.19112,
+"lng": -83.9667,
+"walk_m": 2.5
+},
+{
+"q": "Q85774583",
+"n": "Kiser Lake",
+"kind": "dam",
+"role": "water",
+"reach": "05080001",
+"lat": 40.19052,
+"lng": -83.96718,
+"walk_m": 301.3
+},
+{
+"q": "Q49543578",
+"n": "Piqua Historical Area",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.17524,
+"lng": -84.26,
+"walk_m": 3.9
+},
+{
+"q": "Q137605284",
+"n": "Dan F. Snider Ford Dealership Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.51852,
+"lng": -84.40319,
+"walk_m": 17.7
+},
+{
+"q": "Q137606885",
+"n": "Ollie's Tavern",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.9833,
+"lng": -84.00202,
+"walk_m": 19.8
+},
+{
+"q": "Q137606982",
+"n": "Thomas Manufacturing Company Warehouse",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.91997,
+"lng": -83.80848,
+"walk_m": 18.1
+},
+{
+"q": "Q137607029",
+"n": "Lagonda National Bank",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.92466,
+"lng": -83.81009,
+"walk_m": 10.0
+},
+{
+"q": "Q137607081",
+"n": "Myers Daily Market",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.92327,
+"lng": -83.81084,
+"walk_m": 14.5
+},
+{
+"q": "Q137607121",
+"n": "Springfield Metallic Casket Company",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.92681,
+"lng": -83.81168,
+"walk_m": 30.1
+},
+{
+"q": "Q137607195",
+"n": "Edward Wren Company Building",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.92314,
+"lng": -83.8089,
+"walk_m": 15.9
+},
+{
+"q": "Q138358815",
+"n": "United States Playing Card Company Complex",
+"kind": "building",
+"role": "town",
+"reach": "05090202",
+"lat": 39.15914,
+"lng": -84.44246,
+"walk_m": 21.7
+},
+{
+"q": "Q138589416",
+"n": "Covington Historic Government Building",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 40.11667,
+"lng": -84.35324,
+"walk_m": 13.8
+},
+{
+"q": "Q138589478",
+"n": "Detrick Milling and Distilling Company",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.9591,
+"lng": -84.17367,
+"walk_m": 18.8
+},
+{
+"q": "Q138589495",
+"n": "Saunders Seed Company",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.9593,
+"lng": -84.1732,
+"walk_m": 16.8
+},
+{
+"q": "Q138610280",
+"n": "Unit III, Dayton Project",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75697,
+"lng": -84.22225,
+"walk_m": 22.5
+},
+{
+"q": "Q138610384",
+"n": "Dayton Canoe Club",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.77554,
+"lng": -84.19661,
+"walk_m": 9.2
+},
+{
+"q": "Q138610562",
+"n": "Delco Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76348,
+"lng": -84.18631,
+"walk_m": 26.8
+},
+{
+"q": "Q138610970",
+"n": "Old Post Office and Federal Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75907,
+"lng": -84.19464,
+"walk_m": 38.4
+},
+{
+"q": "Q138632669",
+"n": "Philip E. Gilbert Houses",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.75776,
+"lng": -84.15129,
+"walk_m": 0.6
+},
+{
+"q": "Q138634455",
+"n": "Hyman Schriber Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75174,
+"lng": -84.19479,
+"walk_m": 22.3
+},
+{
+"q": "Q138634693",
+"n": "Sachs and Pruden Ale Company Building",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.75832,
+"lng": -84.18689,
+"walk_m": 12.3
+},
+{
+"q": "Q138634704",
+"n": "Sig's General Store",
+"kind": "building",
+"role": "town",
+"reach": "05080001",
+"lat": 39.78204,
+"lng": -84.15847,
+"walk_m": 10.5
+},
+{
+"q": "Q138634736",
+"n": "Shuey's Mill",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.62102,
+"lng": -84.3701,
+"walk_m": 16.8
+},
+{
+"q": "Q142382243",
+"n": "Dayton Power and Light Building Group",
+"kind": "building",
+"role": "town",
+"reach": "05080002",
+"lat": 39.76116,
+"lng": -84.18247,
+"walk_m": 21.0
+},
+{
+"q": "Q49501984",
+"n": "Hobart Urban Nature Preserve",
+"kind": "preserve",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.04388,
+"lng": -84.22473,
+"walk_m": 1.2
+},
+{
+"q": "Q114560972",
+"n": "Garland Wetland Preserve",
+"kind": "preserve",
+"role": "water",
+"reach": "05090202",
+"lat": 39.80212,
+"lng": -83.99738,
+"walk_m": 54.9
+},
+{
+"q": "Q49475174",
+"n": "Bodley Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.2764,
+"lng": -84.25783,
+"walk_m": 60.4
+},
+{
+"q": "Q49533404",
+"n": "Northview Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.83996,
+"lng": -84.28382,
+"walk_m": 14.9
+},
+{
+"q": "Q49559873",
+"n": "Seven Gables Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.2814,
+"lng": -84.31826,
+"walk_m": 6.1
+},
+{
+"q": "Q49566611",
+"n": "Stonebridge Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.29027,
+"lng": -84.28864,
+"walk_m": 21.4
+},
+{
+"q": "Q49568685",
+"n": "Symmes Township Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.27425,
+"lng": -84.28152,
+"walk_m": 15.9
+},
+{
+"q": "Q49578222",
+"n": "Weller Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.2676,
+"lng": -84.32224,
+"walk_m": 50.8
+},
+{
+"q": "Q136035445",
+"n": "Beech Acres Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.07611,
+"lng": -84.36861,
+"walk_m": 0.2
+},
+{
+"q": "Q138818346",
+"n": "Mad River Gorge & Nature Preserve",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 39.9129,
+"lng": -83.86043,
+"walk_m": 0.3
+},
+{
+"q": "Q34822095",
+"n": "Airport Playfield",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.11527,
+"lng": -84.41121,
+"walk_m": 194.6
+},
+{
+"q": "Q34822164",
+"n": "Allen Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.67054,
+"lng": -84.26081,
+"walk_m": 41.6
+},
+{
+"q": "Q34822399",
+"n": "Arlington Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74723,
+"lng": -84.25048,
+"walk_m": 30.1
+},
+{
+"q": "Q34822414",
+"n": "Armco Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.52426,
+"lng": -84.36068,
+"walk_m": 80.3
+},
+{
+"q": "Q34822427",
+"n": "Armco Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.45875,
+"lng": -84.28062,
+"walk_m": 122.9
+},
+{
+"q": "Q34822446",
+"n": "Art Van Atta Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.84028,
+"lng": -84.20262,
+"walk_m": 13.3
+},
+{
+"q": "Q34822482",
+"n": "Artz Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50082,
+"lng": -84.74255,
+"walk_m": 10.6
+},
+{
+"q": "Q34822611",
+"n": "Bachelier Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 38.99506,
+"lng": -84.18251,
+"walk_m": 60.5
+},
+{
+"q": "Q34822724",
+"n": "Barker Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.63033,
+"lng": -84.37479,
+"walk_m": 76.6
+},
+{
+"q": "Q34822783",
+"n": "Barnitz Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50276,
+"lng": -84.41439,
+"walk_m": 19.1
+},
+{
+"q": "Q34822821",
+"n": "Bath Township Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.82251,
+"lng": -83.99954,
+"walk_m": 31.7
+},
+{
+"q": "Q34822884",
+"n": "Beachler Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.64526,
+"lng": -84.27517,
+"walk_m": 64.5
+},
+{
+"q": "Q34822960",
+"n": "Beaver Creek State Wildlife Area",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.76585,
+"lng": -84.00331,
+"walk_m": 284.5
+},
+{
+"q": "Q34823041",
+"n": "Bell Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.62868,
+"lng": -84.29447,
+"walk_m": 23.6
+},
+{
+"q": "Q34823083",
+"n": "Belmont Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.73312,
+"lng": -84.13437,
+"walk_m": 69.0
+},
+{
+"q": "Q34823102",
+"n": "Benjamin Archer Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.61466,
+"lng": -84.16665,
+"walk_m": 6.5
+},
+{
+"q": "Q34823326",
+"n": "Black Oak East Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.62884,
+"lng": -84.11836,
+"walk_m": 90.6
+},
+{
+"q": "Q34823338",
+"n": "Black Oak Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.63224,
+"lng": -84.1264,
+"walk_m": 40.5
+},
+{
+"q": "Q34823401",
+"n": "Blairwood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.72897,
+"lng": -84.27563,
+"walk_m": 66.9
+},
+{
+"q": "Q34823441",
+"n": "Blue Ash Recreation Center",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.23675,
+"lng": -84.38716,
+"walk_m": 40.7
+},
+{
+"q": "Q34823485",
+"n": "Blue Sky Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.11609,
+"lng": -84.02685,
+"walk_m": 30.0
+},
+{
+"q": "Q34823508",
+"n": "Bob Siebenthaler Natural Area",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.63848,
+"lng": -84.39762,
+"walk_m": 20.2
+},
+{
+"q": "Q34823558",
+"n": "Bomberger Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.75722,
+"lng": -84.17473,
+"walk_m": 0.7
+},
+{
+"q": "Q34823604",
+"n": "Bonnel Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.20029,
+"lng": -84.33121,
+"walk_m": 68.8
+},
+{
+"q": "Q34823640",
+"n": "Bott Wildlife Area",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.24372,
+"lng": -83.99029,
+"walk_m": 297.6
+},
+{
+"q": "Q34823702",
+"n": "Bramble Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.1499,
+"lng": -84.38809,
+"walk_m": 51.1
+},
+{
+"q": "Q34823831",
+"n": "Brittany Hills Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.6613,
+"lng": -84.19545,
+"walk_m": 33.9
+},
+{
+"q": "Q34824004",
+"n": "Bunger Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50418,
+"lng": -84.7383,
+"walk_m": 3.1
+},
+{
+"q": "Q34824021",
+"n": "Burke Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 38.96084,
+"lng": -84.08369,
+"walk_m": 6.8
+},
+{
+"q": "Q34824034",
+"n": "Burkham Center Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74444,
+"lng": -84.21757,
+"walk_m": 30.4
+},
+{
+"q": "Q34824092",
+"n": "Burns-Jackson Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.75158,
+"lng": -84.18264,
+"walk_m": 41.3
+},
+{
+"q": "Q34824163",
+"n": "Caesar Creek Gorge State Natural Area",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.47931,
+"lng": -84.08891,
+"walk_m": 277.1
+},
+{
+"q": "Q34824196",
+"n": "California Woods Natural Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.0757,
+"lng": -84.41638,
+"walk_m": 51.4
+},
+{
+"q": "Q34824242",
+"n": "Camp Allyn Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.07834,
+"lng": -84.22759,
+"walk_m": 8.1
+},
+{
+"q": "Q34824259",
+"n": "Camp Livingston Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.22285,
+"lng": -84.32361,
+"walk_m": 8.1
+},
+{
+"q": "Q34824405",
+"n": "Carriage Hill Reserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.87084,
+"lng": -84.08307,
+"walk_m": 25.1
+},
+{
+"q": "Q34835728",
+"n": "Homan Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.57444,
+"lng": -84.33254,
+"walk_m": 79.7
+},
+{
+"q": "Q34835985",
+"n": "Houk Stream Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.71658,
+"lng": -84.18076,
+"walk_m": 0.8
+},
+{
+"q": "Q34836070",
+"n": "Howard Wilson Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.4055,
+"lng": -84.53084,
+"walk_m": 24.8
+},
+{
+"q": "Q34836214",
+"n": "Hoy Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.63497,
+"lng": -84.16239,
+"walk_m": 10.0
+},
+{
+"q": "Q34836560",
+"n": "Hueston Woods State Nature Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.57073,
+"lng": -84.75778,
+"walk_m": 18.3
+},
+{
+"q": "Q34836655",
+"n": "Huffman Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.66214,
+"lng": -84.20261,
+"walk_m": 54.1
+},
+{
+"q": "Q34836668",
+"n": "Huffman Prairie National Historic Landmark",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.80419,
+"lng": -84.06132,
+"walk_m": 221.7
+},
+{
+"q": "Q34837858",
+"n": "Inloes Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.51028,
+"lng": -84.74931,
+"walk_m": 11.5
+},
+{
+"q": "Q34838018",
+"n": "Ireland Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.68053,
+"lng": -84.14415,
+"walk_m": 32.9
+},
+{
+"q": "Q34838035",
+"n": "Iron Horse Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.65585,
+"lng": -84.13934,
+"walk_m": 50.3
+},
+{
+"q": "Q34838087",
+"n": "Irving Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74722,
+"lng": -84.20168,
+"walk_m": 0.9
+},
+{
+"q": "Q34839378",
+"n": "Joyce Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.35436,
+"lng": -84.57978,
+"walk_m": 140.0
+},
+{
+"q": "Q34840589",
+"n": "Landen-Deerfield Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.31608,
+"lng": -84.26496,
+"walk_m": 4.8
+},
+{
+"q": "Q34842120",
+"n": "Lexington Avenue Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.68981,
+"lng": -83.91012,
+"walk_m": 53.8
+},
+{
+"q": "Q34843187",
+"n": "Liming Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 38.91439,
+"lng": -83.97934,
+"walk_m": 64.8
+},
+{
+"q": "Q34843741",
+"n": "Lindenwald Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.36876,
+"lng": -84.55466,
+"walk_m": 47.9
+},
+{
+"q": "Q34843973",
+"n": "Linwood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.12451,
+"lng": -84.41261,
+"walk_m": 50.4
+},
+{
+"q": "Q34844068",
+"n": "Lions Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.34252,
+"lng": -84.54858,
+"walk_m": 67.6
+},
+{
+"q": "Q34844558",
+"n": "Little Duck Creek Park",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.15416,
+"lng": -84.38678,
+"walk_m": 13.5
+},
+{
+"q": "Q34844877",
+"n": "Little Miami River Park and Recreation Area",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.11885,
+"lng": -84.40435,
+"walk_m": 31.0
+},
+{
+"q": "Q34844908",
+"n": "Little Miami State Forest Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.7635,
+"lng": -83.9022,
+"walk_m": 221.7
+},
+{
+"q": "Q34846580",
+"n": "Marsh Avenue Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.15428,
+"lng": -84.44419,
+"walk_m": 17.5
+},
+{
+"q": "Q34846988",
+"n": "Mary Avenue Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.78099,
+"lng": -84.20403,
+"walk_m": 18.0
+},
+{
+"q": "Q34848168",
+"n": "McKinley Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.76728,
+"lng": -84.20012,
+"walk_m": 12.5
+},
+{
+"q": "Q34848183",
+"n": "McKinley Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.8049,
+"lng": -84.24524,
+"walk_m": 29.4
+},
+{
+"q": "Q34848363",
+"n": "McNary Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.75968,
+"lng": -84.23366,
+"walk_m": 41.2
+},
+{
+"q": "Q34848440",
+"n": "Meadow Lane Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.64313,
+"lng": -84.25402,
+"walk_m": 106.5
+},
+{
+"q": "Q34848506",
+"n": "Meadows Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.35696,
+"lng": -84.32268,
+"walk_m": 39.3
+},
+{
+"q": "Q34849323",
+"n": "Merrick Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.71096,
+"lng": -84.0586,
+"walk_m": 14.9
+},
+{
+"q": "Q34849543",
+"n": "Miami Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.51719,
+"lng": -84.38459,
+"walk_m": 59.4
+},
+{
+"q": "Q34849559",
+"n": "Miami River County Park",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.54416,
+"lng": -84.34832,
+"walk_m": 1.5
+},
+{
+"q": "Q34849609",
+"n": "Miami Woods Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.40206,
+"lng": -84.58344,
+"walk_m": 347.1
+},
+{
+"q": "Q34849625",
+"n": "Miamisburg Community Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.63,
+"lng": -84.29275,
+"walk_m": 2.2
+},
+{
+"q": "Q34849706",
+"n": "Michigan Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.49973,
+"lng": -84.4001,
+"walk_m": 8.4
+},
+{
+"q": "Q34851213",
+"n": "Millhaven Park",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.75142,
+"lng": -84.28244,
+"walk_m": 75.9
+},
+{
+"q": "Q34851226",
+"n": "Millikin Park",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.41114,
+"lng": -84.59352,
+"walk_m": 31.9
+},
+{
+"q": "Q34824571",
+"n": "Central Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.81833,
+"lng": -84.0203,
+"walk_m": 1.3
+},
+{
+"q": "Q34824646",
+"n": "Charles I Beaver Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.74028,
+"lng": -84.0717,
+"walk_m": 2.4
+},
+{
+"q": "Q34824662",
+"n": "Charleston Falls Preserve",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 39.91706,
+"lng": -84.14795,
+"walk_m": 34.9
+},
+{
+"q": "Q34824706",
+"n": "College Hill Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.77826,
+"lng": -84.24163,
+"walk_m": 44.9
+},
+{
+"q": "Q34824722",
+"n": "Colonial Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.44364,
+"lng": -84.20027,
+"walk_m": 76.5
+},
+{
+"q": "Q34824762",
+"n": "Combs Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.41762,
+"lng": -84.5539,
+"walk_m": 151.3
+},
+{
+"q": "Q34824776",
+"n": "Community Park East",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.79345,
+"lng": -84.00911,
+"walk_m": 65.0
+},
+{
+"q": "Q34824788",
+"n": "Concept Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.61828,
+"lng": -84.15213,
+"walk_m": 40.0
+},
+{
+"q": "Q34824831",
+"n": "Conrad Formal Gardens",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.5125,
+"lng": -84.72917,
+"walk_m": 31.0
+},
+{
+"q": "Q34824860",
+"n": "Cook Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50822,
+"lng": -84.72919,
+"walk_m": 74.0
+},
+{
+"q": "Q34824926",
+"n": "Cooper Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.76103,
+"lng": -84.18801,
+"walk_m": 10.2
+},
+{
+"q": "Q34824995",
+"n": "Corwin M Nixon Pine Hill Lakes Park",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.35139,
+"lng": -84.30028,
+"walk_m": 0.6
+},
+{
+"q": "Q34825006",
+"n": "Cottonwood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.83769,
+"lng": -84.11083,
+"walk_m": 31.1
+},
+{
+"q": "Q34825058",
+"n": "Cox Arboretum",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.65578,
+"lng": -84.23209,
+"walk_m": 51.8
+},
+{
+"q": "Q34825075",
+"n": "Crabill Fen Nature Preserve",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 39.96008,
+"lng": -83.75,
+"walk_m": 265.6
+},
+{
+"q": "Q34825389",
+"n": "Dale Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.14548,
+"lng": -84.38028,
+"walk_m": 9.2
+},
+{
+"q": "Q34825408",
+"n": "Dar Field",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.15799,
+"lng": -84.44412,
+"walk_m": 54.7
+},
+{
+"q": "Q34825436",
+"n": "Darrell O Pace Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.41639,
+"lng": -84.5946,
+"walk_m": 71.3
+},
+{
+"q": "Q34825466",
+"n": "Davey Moore Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.91667,
+"lng": -83.82927,
+"walk_m": 93.4
+},
+{
+"q": "Q34825651",
+"n": "Dayton View Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.76461,
+"lng": -84.21605,
+"walk_m": 13.3
+},
+{
+"q": "Q34825908",
+"n": "Douglas Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.49557,
+"lng": -84.41148,
+"walk_m": 7.6
+},
+{
+"q": "Q34826043",
+"n": "Downing Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.51604,
+"lng": -84.34685,
+"walk_m": 63.7
+},
+{
+"q": "Q34826122",
+"n": "Drake Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.17424,
+"lng": -84.40276,
+"walk_m": 8.5
+},
+{
+"q": "Q34826175",
+"n": "Dravo Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.32753,
+"lng": -84.59517,
+"walk_m": 15.4
+},
+{
+"q": "Q34827185",
+"n": "Eastwood MetroPark",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.7831,
+"lng": -84.13076,
+"walk_m": 7.3
+},
+{
+"q": "Q34827701",
+"n": "Edgemont Elms Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74605,
+"lng": -84.19778,
+"walk_m": 24.4
+},
+{
+"q": "Q34827725",
+"n": "Edgewater Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.20001,
+"lng": -84.74948,
+"walk_m": 114.3
+},
+{
+"q": "Q34828330",
+"n": "Elizabeth Gardens Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.71704,
+"lng": -84.17763,
+"walk_m": 15.8
+},
+{
+"q": "Q34828458",
+"n": "Ellis Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.81777,
+"lng": -83.8896,
+"walk_m": 34.2
+},
+{
+"q": "Q34828937",
+"n": "Englewood Hills South Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.85293,
+"lng": -84.30275,
+"walk_m": 137.8
+},
+{
+"q": "Q34828951",
+"n": "Englewood Centennial Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.87394,
+"lng": -84.31295,
+"walk_m": 15.5
+},
+{
+"q": "Q34828968",
+"n": "Englewood Reserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.87083,
+"lng": -84.26483,
+"walk_m": 348.3
+},
+{
+"q": "Q34829012",
+"n": "Enon Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.88483,
+"lng": -83.93749,
+"walk_m": 11.9
+},
+{
+"q": "Q34829110",
+"n": "Ernst Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.67996,
+"lng": -84.14865,
+"walk_m": 5.4
+},
+{
+"q": "Q34829344",
+"n": "Fairfield Optimist Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.35699,
+"lng": -84.57224,
+"walk_m": 66.3
+},
+{
+"q": "Q34829367",
+"n": "Fairfield Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.83227,
+"lng": -84.02447,
+"walk_m": 6.4
+},
+{
+"q": "Q34829412",
+"n": "Fairvalley Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.83413,
+"lng": -84.21889,
+"walk_m": 27.0
+},
+{
+"q": "Q34829453",
+"n": "Fairview Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.7881,
+"lng": -84.22944,
+"walk_m": 23.5
+},
+{
+"q": "Q34830334",
+"n": "Forest Walk Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.63668,
+"lng": -84.13379,
+"walk_m": 8.4
+},
+{
+"q": "Q34830349",
+"n": "Forestview Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.29642,
+"lng": -84.51693,
+"walk_m": 46.8
+},
+{
+"q": "Q34831523",
+"n": "Grant Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.63748,
+"lng": -84.17584,
+"walk_m": 2.5
+},
+{
+"q": "Q34831555",
+"n": "Grantwood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.66599,
+"lng": -84.25692,
+"walk_m": 25.3
+},
+{
+"q": "Q34833201",
+"n": "Hamlin Hill Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.81056,
+"lng": -84.1856,
+"walk_m": 19.4
+},
+{
+"q": "Q34833392",
+"n": "Hannon Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.5202,
+"lng": -84.73125,
+"walk_m": 24.9
+},
+{
+"q": "Q34833497",
+"n": "Harbin Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.3143,
+"lng": -84.57743,
+"walk_m": 56.0
+},
+{
+"q": "Q34833858",
+"n": "Harrison Community Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.82858,
+"lng": -84.25251,
+"walk_m": 66.1
+},
+{
+"q": "Q34833894",
+"n": "Harrison State Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.1532,
+"lng": -84.75351,
+"walk_m": 21.9
+},
+{
+"q": "Q34834567",
+"n": "Hathaway Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.9579,
+"lng": -84.18342,
+"walk_m": 75.4
+},
+{
+"q": "Q34834617",
+"n": "Haubner Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.20377,
+"lng": -84.60304,
+"walk_m": 30.6
+},
+{
+"q": "Q34852411",
+"n": "Opossum Creek Reserve",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.70945,
+"lng": -84.26924,
+"walk_m": 6.1
+},
+{
+"q": "Q34852764",
+"n": "Ora Everett Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.70943,
+"lng": -84.22735,
+"walk_m": 11.2
+},
+{
+"q": "Q34853070",
+"n": "Orchard Hill Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.65475,
+"lng": -84.2722,
+"walk_m": 69.4
+},
+{
+"q": "Q34853095",
+"n": "Orcherly Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.70764,
+"lng": -84.16584,
+"walk_m": 15.5
+},
+{
+"q": "Q34853119",
+"n": "Oregon Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.75599,
+"lng": -84.18497,
+"walk_m": 13.5
+},
+{
+"q": "Q34853287",
+"n": "Orville Wright Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.76043,
+"lng": -84.1401,
+"walk_m": 106.9
+},
+{
+"q": "Q34853373",
+"n": "Osborn Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.81647,
+"lng": -84.01614,
+"walk_m": 22.0
+},
+{
+"q": "Q34853619",
+"n": "Oxford Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50714,
+"lng": -84.75373,
+"walk_m": 1.9
+},
+{
+"q": "Q34854319",
+"n": "Patterson Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.79392,
+"lng": -84.0433,
+"walk_m": 44.3
+},
+{
+"q": "Q34854332",
+"n": "Patterson Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.78026,
+"lng": -84.1683,
+"walk_m": 26.6
+},
+{
+"q": "Q34854413",
+"n": "Pattison Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.12085,
+"lng": -84.15,
+"walk_m": 2.2
+},
+{
+"q": "Q34855006",
+"n": "Peffer Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.49965,
+"lng": -84.73218,
+"walk_m": 8.8
+},
+{
+"q": "Q34855650",
+"n": "Rathman Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.5232,
+"lng": -84.40332,
+"walk_m": 15.6
+},
+{
+"q": "Q34855905",
+"n": "Red Coach Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.6653,
+"lng": -84.14065,
+"walk_m": 31.5
+},
+{
+"q": "Q34856600",
+"n": "Rheinstrom Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.17175,
+"lng": -84.33377,
+"walk_m": 72.7
+},
+{
+"q": "Q34856911",
+"n": "Richardson Forest Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.30078,
+"lng": -84.61117,
+"walk_m": 308.7
+},
+{
+"q": "Q34856924",
+"n": "Richardson Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74109,
+"lng": -84.26971,
+"walk_m": 57.3
+},
+{
+"q": "Q34857121",
+"n": "Ridgebury Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.68464,
+"lng": -83.96029,
+"walk_m": 46.9
+},
+{
+"q": "Q34857134",
+"n": "Ridgecrest Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.80052,
+"lng": -84.1993,
+"walk_m": 59.2
+},
+{
+"q": "Q34857317",
+"n": "Rip Rap Road Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.85165,
+"lng": -84.17331,
+"walk_m": 54.0
+},
+{
+"q": "Q34857679",
+"n": "Rivers Edge Park",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.76434,
+"lng": -84.19726,
+"walk_m": 19.6
+},
+{
+"q": "Q34857723",
+"n": "Riverside Natural Area",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.37074,
+"lng": -84.56673,
+"walk_m": 11.4
+},
+{
+"q": "Q34858524",
+"n": "Rona Hills Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.82926,
+"lng": -83.99792,
+"walk_m": 107.6
+},
+{
+"q": "Q34858564",
+"n": "Rooks Ravine Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.61073,
+"lng": -84.1209,
+"walk_m": 51.2
+},
+{
+"q": "Q34858830",
+"n": "Rose Miller Recreation Area",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.69926,
+"lng": -84.14435,
+"walk_m": 21.1
+},
+{
+"q": "Q34858845",
+"n": "Rose Street Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.90653,
+"lng": -83.83366,
+"walk_m": 46.0
+},
+{
+"q": "Q34858915",
+"n": "Rosewood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.60335,
+"lng": -84.17869,
+"walk_m": 91.7
+},
+{
+"q": "Q34859056",
+"n": "Rotary Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.71606,
+"lng": -84.01913,
+"walk_m": 55.4
+},
+{
+"q": "Q34859212",
+"n": "Runyan Field",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.43177,
+"lng": -84.20491,
+"walk_m": 43.1
+},
+{
+"q": "Q34859284",
+"n": "Rush Run Wildlife Area",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.59213,
+"lng": -84.61076,
+"walk_m": 266.1
+},
+{
+"q": "Q34859298",
+"n": "Rushmore Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.86611,
+"lng": -84.12443,
+"walk_m": 25.2
+},
+{
+"q": "Q34860481",
+"n": "Shellabarger Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.75957,
+"lng": -84.10152,
+"walk_m": 19.6
+},
+{
+"q": "Q34860610",
+"n": "Shiloh Springs Park",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 39.82225,
+"lng": -84.22632,
+"walk_m": 94.6
+},
+{
+"q": "Q34861136",
+"n": "Shoup Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.72834,
+"lng": -84.05368,
+"walk_m": 35.4
+},
+{
+"q": "Q34861800",
+"n": "Silverton Field",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.19628,
+"lng": -84.39463,
+"walk_m": 25.4
+},
+{
+"q": "Q34861852",
+"n": "Sinclair Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.81332,
+"lng": -84.22056,
+"walk_m": 1.1
+},
+{
+"q": "Q34861879",
+"n": "Singing Spring Recreation Center",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.66877,
+"lng": -84.21802,
+"walk_m": 17.7
+},
+{
+"q": "Q34862466",
+"n": "South Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.7424,
+"lng": -84.18086,
+"walk_m": 20.0
+},
+{
+"q": "Q34862614",
+"n": "Green Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.64815,
+"lng": -84.16707,
+"walk_m": 61.3
+},
+{
+"q": "Q34863861",
+"n": "Stringtown Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.61005,
+"lng": -84.13535,
+"walk_m": 70.3
+},
+{
+"q": "Q34863955",
+"n": "Sturgeon Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.99065,
+"lng": -83.94537,
+"walk_m": 82.3
+},
+{
+"q": "Q34864219",
+"n": "Sugar Valley Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.6197,
+"lng": -84.12635,
+"walk_m": 4.4
+},
+{
+"q": "Q34864233",
+"n": "Sugarcreek Reserve",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.63,
+"lng": -84.10025,
+"walk_m": 375.6
+},
+{
+"q": "Q34864920",
+"n": "The Narrows State Scenic River Reserve",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.68416,
+"lng": -84.03666,
+"walk_m": 1.6
+},
+{
+"q": "Q34865371",
+"n": "Thompson Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.46642,
+"lng": -84.63036,
+"walk_m": 207.8
+},
+{
+"q": "Q34867109",
+"n": "Tweed Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.96986,
+"lng": -84.19172,
+"walk_m": 23.9
+},
+{
+"q": "Q34867172",
+"n": "Twin Creek Park",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.57974,
+"lng": -84.34174,
+"walk_m": 231.7
+},
+{
+"q": "Q34867275",
+"n": "Twin Towers County Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.81922,
+"lng": -83.94468,
+"walk_m": 98.8
+},
+{
+"q": "Q34867302",
+"n": "Twin Towers Horse Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.78669,
+"lng": -84.01016,
+"walk_m": 37.6
+},
+{
+"q": "Q34867841",
+"n": "Valle Greene Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.77654,
+"lng": -84.01028,
+"walk_m": 89.3
+},
+{
+"q": "Q34867881",
+"n": "Valley Forge Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.85837,
+"lng": -84.13569,
+"walk_m": 36.6
+},
+{
+"q": "Q34868001",
+"n": "Van Cleve Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.76443,
+"lng": -84.19028,
+"walk_m": 1.0
+},
+{
+"q": "Q34868177",
+"n": "Waldruhe Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.60324,
+"lng": -84.2247,
+"walk_m": 9.6
+},
+{
+"q": "Q34868466",
+"n": "Walnut Hills Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74109,
+"lng": -84.16128,
+"walk_m": 33.7
+},
+{
+"q": "Q34868651",
+"n": "Walther Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.68383,
+"lng": -84.1808,
+"walk_m": 55.5
+},
+{
+"q": "Q34869654",
+"n": "Whitney Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.49442,
+"lng": -84.40183,
+"walk_m": 33.6
+},
+{
+"q": "Q34869977",
+"n": "Winton Hills Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.30852,
+"lng": -84.53645,
+"walk_m": 66.0
+},
+{
+"q": "Q34870032",
+"n": "Withamsville-Tobasco Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.05749,
+"lng": -84.26928,
+"walk_m": 13.5
+},
+{
+"q": "Q34895484",
+"n": "Beeler Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.40255,
+"lng": -84.57583,
+"walk_m": 34.3
+},
+{
+"q": "Q34912851",
+"n": "Campbell Avenue Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.39801,
+"lng": -84.55169,
+"walk_m": 6.1
+},
+{
+"q": "Q34926377",
+"n": "Cinnamon Creek Park",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.71228,
+"lng": -84.09585,
+"walk_m": 73.2
+},
+{
+"q": "Q34927149",
+"n": "Ciutan Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.36787,
+"lng": -84.30059,
+"walk_m": 75.6
+},
+{
+"q": "Q34927310",
+"n": "Claire Ridge Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.78075,
+"lng": -84.18206,
+"walk_m": 34.9
+},
+{
+"q": "Q34927550",
+"n": "Clark Lake Wildlife Area",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 39.95207,
+"lng": -83.65842,
+"walk_m": 401.0
+},
+{
+"q": "Q34928507",
+"n": "Cleveland Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74386,
+"lng": -84.14833,
+"walk_m": 2.9
+},
+{
+"q": "Q34928602",
+"n": "Cliff Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.92941,
+"lng": -83.81249,
+"walk_m": 26.8
+},
+{
+"q": "Q49472643",
+"n": "Annie Oakley Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.09917,
+"lng": -84.63007,
+"walk_m": 5.9
+},
+{
+"q": "Q49473270",
+"n": "Avalon Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.52859,
+"lng": -84.38351,
+"walk_m": 15.4
+},
+{
+"q": "Q49474440",
+"n": "Berger Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.27593,
+"lng": -84.14984,
+"walk_m": 119.4
+},
+{
+"q": "Q49474627",
+"n": "Bicentennial Commons",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.51777,
+"lng": -84.41062,
+"walk_m": 52.7
+},
+{
+"q": "Q49474955",
+"n": "Blackhawk Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.50194,
+"lng": -83.912,
+"walk_m": 129.7
+},
+{
+"q": "Q49474985",
+"n": "Blair Casey Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.3731,
+"lng": -83.75676,
+"walk_m": 8.6
+},
+{
+"q": "Q49475056",
+"n": "Blue Jacket Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.34852,
+"lng": -83.75102,
+"walk_m": 59.8
+},
+{
+"q": "Q49475933",
+"n": "Brown Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.36333,
+"lng": -83.75666,
+"walk_m": 1.1
+},
+{
+"q": "Q49475977",
+"n": "Brukner Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.04216,
+"lng": -84.20698,
+"walk_m": 7.3
+},
+{
+"q": "Q49477064",
+"n": "Carriage Way Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.18015,
+"lng": -84.28965,
+"walk_m": 15.3
+},
+{
+"q": "Q49477104",
+"n": "Carter Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.36385,
+"lng": -83.73558,
+"walk_m": 25.8
+},
+{
+"q": "Q49478338",
+"n": "Civic Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.28923,
+"lng": -84.13417,
+"walk_m": 24.5
+},
+{
+"q": "Q49478571",
+"n": "Clepper Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.1186,
+"lng": -84.286,
+"walk_m": 9.8
+},
+{
+"q": "Q49478655",
+"n": "Cloverbrook Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.63536,
+"lng": -84.12005,
+"walk_m": 29.9
+},
+{
+"q": "Q49478701",
+"n": "Coach Bud Acus Field",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.2676,
+"lng": -84.3506,
+"walk_m": 51.1
+},
+{
+"q": "Q49485127",
+"n": "East Fork Tailwater State Wildlife Area",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.04816,
+"lng": -84.16577,
+"walk_m": 513.9
+},
+{
+"q": "Q49485129",
+"n": "East Fork Wildlife Area",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.03203,
+"lng": -84.06437,
+"walk_m": 88.6
+},
+{
+"q": "Q49485190",
+"n": "East Loveland Nature Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.26895,
+"lng": -84.25297,
+"walk_m": 41.8
+},
+{
+"q": "Q49485351",
+"n": "East View Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.38534,
+"lng": -84.54058,
+"walk_m": 24.1
+},
+{
+"q": "Q49485753",
+"n": "Edgewater Sport Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.20087,
+"lng": -84.74351,
+"walk_m": 9.6
+},
+{
+"q": "Q49487806",
+"n": "Excello Locks Metropark",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.47918,
+"lng": -84.41837,
+"walk_m": 63.7
+},
+{
+"q": "Q49487866",
+"n": "F L Blankenship Riverside Sanctuary",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 40.09676,
+"lng": -84.35166,
+"walk_m": 25.4
+},
+{
+"q": "Q49489701",
+"n": "Five Oaks Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.77249,
+"lng": -84.20401,
+"walk_m": 64.3
+},
+{
+"q": "Q49489890",
+"n": "Flemming Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.51805,
+"lng": -84.39667,
+"walk_m": 0.8
+},
+{
+"q": "Q49480127",
+"n": "Coppess Nature Sanctuary",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.2168,
+"lng": -84.72639,
+"walk_m": 51.2
+},
+{
+"q": "Q49480877",
+"n": "Crawford Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.5114,
+"lng": -84.39178,
+"walk_m": 33.5
+},
+{
+"q": "Q49480901",
+"n": "Crawford Woods",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.38553,
+"lng": -84.53567,
+"walk_m": 38.5
+},
+{
+"q": "Q49481065",
+"n": "Croftshire Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.67483,
+"lng": -84.13362,
+"walk_m": 18.7
+},
+{
+"q": "Q49481468",
+"n": "Custenborder Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.29182,
+"lng": -84.14584,
+"walk_m": 13.4
+},
+{
+"q": "Q49481769",
+"n": "Damon Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.48387,
+"lng": -84.40133,
+"walk_m": 29.6
+},
+{
+"q": "Q49481938",
+"n": "Darke County Lake Wildlife Area",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 40.11498,
+"lng": -84.52813,
+"walk_m": 53.3
+},
+{
+"q": "Q49482010",
+"n": "Davey Woods Nature Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.13881,
+"lng": -83.90504,
+"walk_m": 201.0
+},
+{
+"q": "Q49482319",
+"n": "Deam Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.3112,
+"lng": -84.15168,
+"walk_m": 102.0
+},
+{
+"q": "Q49482406",
+"n": "Deeds Point MetroPark",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.76881,
+"lng": -84.18522,
+"walk_m": 10.3
+},
+{
+"q": "Q49482608",
+"n": "Delaney-Tewksbury Baseball Diamond",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.4395,
+"lng": -83.8175,
+"walk_m": 25.1
+},
+{
+"q": "Q49483065",
+"n": "Deweese Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.80875,
+"lng": -84.2034,
+"walk_m": 55.4
+},
+{
+"q": "Q49483388",
+"n": "Ditmer Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50633,
+"lng": -84.72669,
+"walk_m": 26.3
+},
+{
+"q": "Q49483430",
+"n": "Dixie Heights Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.54066,
+"lng": -84.35454,
+"walk_m": 97.0
+},
+{
+"q": "Q49483512",
+"n": "Dr. Martin Luther King, Jr. Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.51081,
+"lng": -84.74277,
+"walk_m": 9.7
+},
+{
+"q": "Q49483594",
+"n": "Dogwood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.14282,
+"lng": -84.38347,
+"walk_m": 50.5
+},
+{
+"q": "Q49483757",
+"n": "Donnybrook Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.65646,
+"lng": -84.16093,
+"walk_m": 17.1
+},
+{
+"q": "Q49483840",
+"n": "Dorl Field",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.15799,
+"lng": -84.44412,
+"walk_m": 54.7
+},
+{
+"q": "Q49483915",
+"n": "Doty Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50959,
+"lng": -84.40177,
+"walk_m": 35.9
+},
+{
+"q": "Q49484396",
+"n": "Dudley Woods Metropark",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.43053,
+"lng": -84.42845,
+"walk_m": 238.3
+},
+{
+"q": "Q49484444",
+"n": "Dulle Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.25283,
+"lng": -84.35165,
+"walk_m": 5.3
+},
+{
+"q": "Q49490277",
+"n": "Forest Lake Lane Fields",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.35689,
+"lng": -84.57486,
+"walk_m": 27.5
+},
+{
+"q": "Q49490328",
+"n": "Forest Run Wildlife Preserve Metropark",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.37608,
+"lng": -84.62956,
+"walk_m": 14.2
+},
+{
+"q": "Q49490950",
+"n": "Fountain Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.1589,
+"lng": -84.25832,
+"walk_m": 1.2
+},
+{
+"q": "Q49491028",
+"n": "Four Seasons Recreational Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.40194,
+"lng": -84.3887,
+"walk_m": 15.9
+},
+{
+"q": "Q49491123",
+"n": "Fox Island State Park",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 40.47612,
+"lng": -83.88258,
+"walk_m": 31.2
+},
+{
+"q": "Q49491443",
+"n": "Franklin Lions Club Municipal Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.55277,
+"lng": -84.29549,
+"walk_m": 61.3
+},
+{
+"q": "Q49491500",
+"n": "Franklin Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.68904,
+"lng": -83.94794,
+"walk_m": 50.0
+},
+{
+"q": "Q49492719",
+"n": "Galvin Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.4493,
+"lng": -83.82695,
+"walk_m": 15.2
+},
+{
+"q": "Q49492758",
+"n": "Garbry Big Woods Reserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.13175,
+"lng": -84.13632,
+"walk_m": 380.9
+},
+{
+"q": "Q49492759",
+"n": "Garbry Big Woods Sanctuary",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.13246,
+"lng": -84.14894,
+"walk_m": 583.4
+},
+{
+"q": "Q49492856",
+"n": "Gardner Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.52383,
+"lng": -84.38411,
+"walk_m": 28.8
+},
+{
+"q": "Q49492896",
+"n": "Garfield Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.16998,
+"lng": -84.28471,
+"walk_m": 2.0
+},
+{
+"q": "Q49493101",
+"n": "Gaunt Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.79835,
+"lng": -83.90066,
+"walk_m": 32.7
+},
+{
+"q": "Q49493458",
+"n": "George Rogers Clark Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.91158,
+"lng": -83.90722,
+"walk_m": 26.2
+},
+{
+"q": "Q49493473",
+"n": "George Taylor Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.69013,
+"lng": -84.2357,
+"walk_m": 38.8
+},
+{
+"q": "Q49493569",
+"n": "Germantown MetroPark",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.63987,
+"lng": -84.41994,
+"walk_m": 46.4
+},
+{
+"q": "Q49493600",
+"n": "Gettysburg Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.75278,
+"lng": -84.24933,
+"walk_m": 33.5
+},
+{
+"q": "Q49493809",
+"n": "Gillespie Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74186,
+"lng": -84.22634,
+"walk_m": 21.7
+},
+{
+"q": "Q49493933",
+"n": "Gladell Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50494,
+"lng": -84.37599,
+"walk_m": 99.5
+},
+{
+"q": "Q49494067",
+"n": "Glen Thompson State Reserve",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.70417,
+"lng": -83.99726,
+"walk_m": 3.8
+},
+{
+"q": "Q49494463",
+"n": "Goldman Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50084,
+"lng": -84.38312,
+"walk_m": 18.4
+},
+{
+"q": "Q49494526",
+"n": "Good Neighbors Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.34777,
+"lng": -84.54779,
+"walk_m": 29.4
+},
+{
+"q": "Q49494550",
+"n": "Goode Prairie Reserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.16616,
+"lng": -84.41282,
+"walk_m": 43.7
+},
+{
+"q": "Q49494548",
+"n": "Goode Prairie Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.16604,
+"lng": -84.4061,
+"walk_m": 7.7
+},
+{
+"q": "Q49494829",
+"n": "Government Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.87854,
+"lng": -84.30728,
+"walk_m": 30.5
+},
+{
+"q": "Q49495229",
+"n": "Grangeview Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.76753,
+"lng": -84.08311,
+"walk_m": 52.1
+},
+{
+"q": "Q49495866",
+"n": "Green Tree Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.29499,
+"lng": -84.17801,
+"walk_m": 50.7
+},
+{
+"q": "Q49496138",
+"n": "Greenville City Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.11196,
+"lng": -84.62887,
+"walk_m": 3.1
+},
+{
+"q": "Q49496140",
+"n": "Greenville Falls State Nature Preserve",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 40.10545,
+"lng": -84.3737,
+"walk_m": 375.9
+},
+{
+"q": "Q49496509",
+"n": "Groby Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.64183,
+"lng": -84.26721,
+"walk_m": 17.5
+},
+{
+"q": "Q49496525",
+"n": "Groh Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.02437,
+"lng": -84.2152,
+"walk_m": 10.7
+},
+{
+"q": "Q49496546",
+"n": "Gross Woods Nature Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.46867,
+"lng": -84.05618,
+"walk_m": 209.9
+},
+{
+"q": "Q49496737",
+"n": "Gulf Community Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.1633,
+"lng": -84.75533,
+"walk_m": 65.7
+},
+{
+"q": "Q49497703",
+"n": "Hanover Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.43639,
+"lng": -84.6462,
+"walk_m": 8.0
+},
+{
+"q": "Q49498058",
+"n": "Harmon Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.63633,
+"lng": -84.27954,
+"walk_m": 39.1
+},
+{
+"q": "Q49498061",
+"n": "Harmon Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.67834,
+"lng": -84.25649,
+"walk_m": 100.2
+},
+{
+"q": "Q49498078",
+"n": "Harmon Field Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.3625,
+"lng": -83.77444,
+"walk_m": 0.3
+},
+{
+"q": "Q49498122",
+"n": "Harmon Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.43123,
+"lng": -84.19891,
+"walk_m": 63.5
+},
+{
+"q": "Q49498120",
+"n": "Harmon Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.29659,
+"lng": -84.15864,
+"walk_m": 84.3
+},
+{
+"q": "Q49498153",
+"n": "Harmony Field Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.16844,
+"lng": -84.75302,
+"walk_m": 12.8
+},
+{
+"q": "Q49499390",
+"n": "Heathcliff Wellfield Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.85819,
+"lng": -84.26975,
+"walk_m": 30.5
+},
+{
+"q": "Q49499690",
+"n": "Helke Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.88148,
+"lng": -84.21538,
+"walk_m": 117.4
+},
+{
+"q": "Q49500723",
+"n": "Hickorydale Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.78929,
+"lng": -84.2684,
+"walk_m": 24.7
+},
+{
+"q": "Q49500748",
+"n": "Hidden Creek Park",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.26915,
+"lng": -84.29874,
+"walk_m": 11.7
+},
+{
+"q": "Q49501123",
+"n": "Highland Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.28582,
+"lng": -84.16752,
+"walk_m": 32.5
+},
+{
+"q": "Q49501120",
+"n": "Highland Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74912,
+"lng": -84.15842,
+"walk_m": 55.4
+},
+{
+"q": "Q49501305",
+"n": "Highview Hills Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.72914,
+"lng": -84.24809,
+"walk_m": 26.4
+},
+{
+"q": "Q49501640",
+"n": "Hills and Dales Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.71239,
+"lng": -84.18918,
+"walk_m": 12.4
+},
+{
+"q": "Q49502728",
+"n": "Honey Creek Preserve",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 39.96249,
+"lng": -84.1393,
+"walk_m": 249.6
+},
+{
+"q": "Q49503991",
+"n": "Humphrey Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.29199,
+"lng": -84.16836,
+"walk_m": 6.2
+},
+{
+"q": "Q49505373",
+"n": "Iron City Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.345,
+"lng": -83.76306,
+"walk_m": 0.5
+},
+{
+"q": "Q49505661",
+"n": "Island Park",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 39.77771,
+"lng": -84.19765,
+"walk_m": 13.6
+},
+{
+"q": "Q49506015",
+"n": "Jack Martin Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.35959,
+"lng": -83.74055,
+"walk_m": 14.1
+},
+{
+"q": "Q49506421",
+"n": "Jacot Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50379,
+"lng": -84.35225,
+"walk_m": 42.7
+},
+{
+"q": "Q49506746",
+"n": "Jane Newcom Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.71646,
+"lng": -84.15686,
+"walk_m": 24.4
+},
+{
+"q": "Q49507727",
+"n": "Jill Lane Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.5618,
+"lng": -84.33981,
+"walk_m": 78.4
+},
+{
+"q": "Q49507808",
+"n": "Joan Hiers Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.75811,
+"lng": -84.22077,
+"walk_m": 25.0
+},
+{
+"q": "Q49507920",
+"n": "Joe Weidner Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.67122,
+"lng": -84.2515,
+"walk_m": 15.4
+},
+{
+"q": "Q49507940",
+"n": "John A. Wannemacher Nature Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.00102,
+"lng": -84.23264,
+"walk_m": 195.8
+},
+{
+"q": "Q49508426",
+"n": "John W. Berry Sr. Wright Brothers Aviation Center at Carillon Historical Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.72905,
+"lng": -84.20006,
+"walk_m": 45.2
+},
+{
+"q": "Q49508449",
+"n": "John Wolfe Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.80839,
+"lng": -84.27169,
+"walk_m": 7.3
+},
+{
+"q": "Q49508547",
+"n": "Johnson Nature Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.2604,
+"lng": -84.35602,
+"walk_m": 14.7
+},
+{
+"q": "Q49508729",
+"n": "Jones Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74885,
+"lng": -84.3845,
+"walk_m": 35.6
+},
+{
+"q": "Q49509782",
+"n": "Kelley Nature Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.21026,
+"lng": -84.30859,
+"walk_m": 2.3
+},
+{
+"q": "Q49509960",
+"n": "Kemper Meadow Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.29043,
+"lng": -84.52974,
+"walk_m": 72.3
+},
+{
+"q": "Q49510135",
+"n": "Kennedy Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.67224,
+"lng": -84.12702,
+"walk_m": 33.8
+},
+{
+"q": "Q49510317",
+"n": "Kercher Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.61617,
+"lng": -84.38329,
+"walk_m": 7.6
+},
+{
+"q": "Q49510404",
+"n": "Kessling Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.54584,
+"lng": -84.21476,
+"walk_m": 20.5
+},
+{
+"q": "Q49510439",
+"n": "Kettering Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.77568,
+"lng": -84.19153,
+"walk_m": 133.2
+},
+{
+"q": "Q49510437",
+"n": "Kettering Central Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.69793,
+"lng": -84.1597,
+"walk_m": 14.9
+},
+{
+"q": "Q49511277",
+"n": "Kiser Lake Wetlands Nature Preserve",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 40.17871,
+"lng": -83.95077,
+"walk_m": 177.9
+},
+{
+"q": "Q49511350",
+"n": "Kitty Hawk Menlo Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.83894,
+"lng": -84.12569,
+"walk_m": 107.3
+},
+{
+"q": "Q49511463",
+"n": "Kiwanis Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.27281,
+"lng": -84.26246,
+"walk_m": 35.0
+},
+{
+"q": "Q49512088",
+"n": "Kroger Hills State Reserve",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.15056,
+"lng": -84.32541,
+"walk_m": 71.4
+},
+{
+"q": "Q49512204",
+"n": "Kumler Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.47861,
+"lng": -84.48646,
+"walk_m": 30.5
+},
+{
+"q": "Q49512311",
+"n": "L J Smith Athletic Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.40694,
+"lng": -84.54972,
+"walk_m": 0
+},
+{
+"q": "Q49512821",
+"n": "Lagonda Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.93884,
+"lng": -83.78266,
+"walk_m": 98.5
+},
+{
+"q": "Q49512824",
+"n": "Lagonda Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.938,
+"lng": -83.78984,
+"walk_m": 39.1
+},
+{
+"q": "Q49512937",
+"n": "Lair Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.61074,
+"lng": -84.15446,
+"walk_m": 29.5
+},
+{
+"q": "Q49513228",
+"n": "Lake Forest Park",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.65888,
+"lng": -84.25192,
+"walk_m": 78.7
+},
+{
+"q": "Q49513335",
+"n": "Lake Isabella",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.23546,
+"lng": -84.30183,
+"walk_m": 63.7
+},
+{
+"q": "Q49514016",
+"n": "Lakeside Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74348,
+"lng": -84.25219,
+"walk_m": 46.8
+},
+{
+"q": "Q49514195",
+"n": "Lakewood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.32449,
+"lng": -84.53249,
+"walk_m": 100.4
+},
+{
+"q": "Q49515576",
+"n": "Lefferson Softball Complex",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.49155,
+"lng": -84.35334,
+"walk_m": 13.1
+},
+{
+"q": "Q49515963",
+"n": "Leonard Howell Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.52138,
+"lng": -84.72752,
+"walk_m": 46.1
+},
+{
+"q": "Q49516062",
+"n": "Leston Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.82676,
+"lng": -84.13298,
+"walk_m": 57.2
+},
+{
+"q": "Q49516109",
+"n": "Lever Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.27213,
+"lng": -84.28673,
+"walk_m": 11.2
+},
+{
+"q": "Q49516313",
+"n": "Lewis Ratcliff Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.35968,
+"lng": -83.77613,
+"walk_m": 5.1
+},
+{
+"q": "Q49518033",
+"n": "Little Fenway Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.20723,
+"lng": -84.70161,
+"walk_m": 5.3
+},
+{
+"q": "Q49518541",
+"n": "Lockington Locks Historical Area",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 40.2048,
+"lng": -84.23702,
+"walk_m": 150.4
+},
+{
+"q": "Q49518544",
+"n": "Lockington Reserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.21469,
+"lng": -84.24865,
+"walk_m": 122.4
+},
+{
+"q": "Q49519091",
+"n": "Longfield Acres Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.17782,
+"lng": -84.20943,
+"walk_m": 81.3
+},
+{
+"q": "Q49519233",
+"n": "Loos Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.80365,
+"lng": -84.21899,
+"walk_m": 79.3
+},
+{
+"q": "Q49519456",
+"n": "Lost Creek Reserve and Knoop Agricultural Heritage Center",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 40.02046,
+"lng": -84.15728,
+"walk_m": 72.5
+},
+{
+"q": "Q49520000",
+"n": "Loy Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.71599,
+"lng": -84.17668,
+"walk_m": 13.4
+},
+{
+"q": "Q49520545",
+"n": "Madden Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.72479,
+"lng": -84.23856,
+"walk_m": 39.3
+},
+{
+"q": "Q49520607",
+"n": "Madison Lakes Park",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.75297,
+"lng": -84.29644,
+"walk_m": 22.1
+},
+{
+"q": "Q49520643",
+"n": "Madison Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.14041,
+"lng": -84.44924,
+"walk_m": 47.0
+},
+{
+"q": "Q49521404",
+"n": "Maple Grove Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.02301,
+"lng": -84.20912,
+"walk_m": 25.8
+},
+{
+"q": "Q49521443",
+"n": "Maple Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.52997,
+"lng": -84.37445,
+"walk_m": 36.8
+},
+{
+"q": "Q49521675",
+"n": "Mariemont Gardens Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.13763,
+"lng": -84.3851,
+"walk_m": 82.2
+},
+{
+"q": "Q49521673",
+"n": "Mariemont Concourse",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.14096,
+"lng": -84.37471,
+"walk_m": 14.9
+},
+{
+"q": "Q49522062",
+"n": "Marsh Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.32746,
+"lng": -84.59294,
+"walk_m": 153.5
+},
+{
+"q": "Q49523195",
+"n": "McCabe Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.74299,
+"lng": -84.24445,
+"walk_m": 68.4
+},
+{
+"q": "Q49523387",
+"n": "McCoy Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.26015,
+"lng": -84.25303,
+"walk_m": 27.6
+},
+{
+"q": "Q49523393",
+"n": "McCrabb Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.71809,
+"lng": -84.29012,
+"walk_m": 132.9
+},
+{
+"q": "Q49523398",
+"n": "McCracken-Myrtle Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.37306,
+"lng": -83.7706,
+"walk_m": 27.0
+},
+{
+"q": "Q49523604",
+"n": "McGinnis Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.3536,
+"lng": -84.36604,
+"walk_m": 6.0
+},
+{
+"q": "Q49525792",
+"n": "Miami Meadow Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.18581,
+"lng": -84.20222,
+"walk_m": 2.0
+},
+{
+"q": "Q49527012",
+"n": "Minster Machine Centennial Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.39306,
+"lng": -84.37833,
+"walk_m": 0.4
+},
+{
+"q": "Q49527647",
+"n": "Monroe Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.43821,
+"lng": -84.36082,
+"walk_m": 83.3
+},
+{
+"q": "Q49527853",
+"n": "Montgomery Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.24042,
+"lng": -84.35009,
+"walk_m": 17.6
+},
+{
+"q": "Q49528233",
+"n": "Moraine Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.6848,
+"lng": -84.24582,
+"walk_m": 9.2
+},
+{
+"q": "Q49528750",
+"n": "Mote Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.13886,
+"lng": -84.24825,
+"walk_m": 7.6
+},
+{
+"q": "Q49528881",
+"n": "Mount Carmel Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.10802,
+"lng": -84.30533,
+"walk_m": 6.4
+},
+{
+"q": "Q49529666",
+"n": "Munger Road Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.66747,
+"lng": -84.20979,
+"walk_m": 59.0
+},
+{
+"q": "Q49530181",
+"n": "Nagel Road Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.08122,
+"lng": -84.32966,
+"walk_m": 46.5
+},
+{
+"q": "Q49531223",
+"n": "New Reid Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.90415,
+"lng": -83.75849,
+"walk_m": 13.6
+},
+{
+"q": "Q49531325",
+"n": "Newberry Wildlife Sanctuary",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.24839,
+"lng": -84.61887,
+"walk_m": 285.1
+},
+{
+"q": "Q49531971",
+"n": "Nordale Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.73069,
+"lng": -84.15505,
+"walk_m": 46.6
+},
+{
+"q": "Q49532261",
+"n": "North Broadway Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.80306,
+"lng": -84.30901,
+"walk_m": 46.1
+},
+{
+"q": "Q49532370",
+"n": "North End Athletic Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.40663,
+"lng": -84.54892,
+"walk_m": 4.8
+},
+{
+"q": "Q49533702",
+"n": "Nutt Woods Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.5972,
+"lng": -84.14929,
+"walk_m": 13.4
+},
+{
+"q": "Q49533890",
+"n": "Oak Creek Park",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.66481,
+"lng": -84.12352,
+"walk_m": 19.2
+},
+{
+"q": "Q49533891",
+"n": "Oak Creek South Park",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.62638,
+"lng": -84.17979,
+"walk_m": 6.1
+},
+{
+"q": "Q49534380",
+"n": "Oakland Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50834,
+"lng": -84.39916,
+"walk_m": 23.7
+},
+{
+"q": "Q49534508",
+"n": "Oakwood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.32329,
+"lng": -84.5341,
+"walk_m": 114.1
+},
+{
+"q": "Q49534565",
+"n": "Oberer Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.86299,
+"lng": -84.29956,
+"walk_m": 61.8
+},
+{
+"q": "Q49535022",
+"n": "Old Frigidare Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.81656,
+"lng": -84.21594,
+"walk_m": 18.9
+},
+{
+"q": "Q49535083",
+"n": "Old Lane Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.66268,
+"lng": -84.17762,
+"walk_m": 17.4
+},
+{
+"q": "Q49535196",
+"n": "Old Reid Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.94862,
+"lng": -83.75717,
+"walk_m": 95.9
+},
+{
+"q": "Q49535201",
+"n": "Old River Park",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.73338,
+"lng": -84.19157,
+"walk_m": 10.3
+},
+{
+"q": "Q49535275",
+"n": "Old South Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.51103,
+"lng": -84.4084,
+"walk_m": 10.4
+},
+{
+"q": "Q49535391",
+"n": "Oldaker State Wildlife Area",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.21757,
+"lng": -83.73687,
+"walk_m": 255.7
+},
+{
+"q": "Q49535905",
+"n": "Orbison Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.28394,
+"lng": -84.14168,
+"walk_m": 25.4
+},
+{
+"q": "Q49536632",
+"n": "Overlook Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.64984,
+"lng": -84.26468,
+"walk_m": 45.0
+},
+{
+"q": "Q49536728",
+"n": "Owls Nest Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.13336,
+"lng": -84.46417,
+"walk_m": 3.2
+},
+{
+"q": "Q49539239",
+"n": "Paris Street Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.39,
+"lng": -84.36764,
+"walk_m": 58.2
+},
+{
+"q": "Q49539335",
+"n": "Park Layne Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.74569,
+"lng": -84.10671,
+"walk_m": 25.6
+},
+{
+"q": "Q49539686",
+"n": "Parnell Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.69022,
+"lng": -83.94627,
+"walk_m": 53.2
+},
+{
+"q": "Q49540145",
+"n": "Pater Lake Wildlife Area",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.42039,
+"lng": -84.73318,
+"walk_m": 264.9
+},
+{
+"q": "Q49540497",
+"n": "Paxton Ramsey Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.22168,
+"lng": -84.26999,
+"walk_m": 1.0
+},
+{
+"q": "Q49540889",
+"n": "Peerless Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.28222,
+"lng": -84.18694,
+"walk_m": 0.4
+},
+{
+"q": "Q49541819",
+"n": "Peterson Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.73587,
+"lng": -83.8376,
+"walk_m": 66.5
+},
+{
+"q": "Q49541946",
+"n": "Pfeiffer Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.24835,
+"lng": -84.34557,
+"walk_m": 2.7
+},
+{
+"q": "Q49542125",
+"n": "Phillips Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.27635,
+"lng": -84.26909,
+"walk_m": 39.8
+},
+{
+"q": "Q49542426",
+"n": "Pierce County Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.69465,
+"lng": -83.95859,
+"walk_m": 23.4
+},
+{
+"q": "Q49543050",
+"n": "Pinewood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.75489,
+"lng": -84.12884,
+"walk_m": 52.6
+},
+{
+"q": "Q49544148",
+"n": "Pleasant Hill Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.63348,
+"lng": -84.14541,
+"walk_m": 84.9
+},
+{
+"q": "Q49544181",
+"n": "Pleasant Ridge Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.17965,
+"lng": -84.42915,
+"walk_m": 53.2
+},
+{
+"q": "Q49544193",
+"n": "Pleasant Run Recreation Center",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.3064,
+"lng": -84.54435,
+"walk_m": 153.6
+},
+{
+"q": "Q49544613",
+"n": "Point Pleasant Soccer Fields",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.32172,
+"lng": -84.55209,
+"walk_m": 68.3
+},
+{
+"q": "Q49544881",
+"n": "Pondview Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.65699,
+"lng": -84.11855,
+"walk_m": 42.5
+},
+{
+"q": "Q49545500",
+"n": "Poultry Days Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.21287,
+"lng": -84.47863,
+"walk_m": 68.4
+},
+{
+"q": "Q49545589",
+"n": "Powell Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.36307,
+"lng": -83.76321,
+"walk_m": 12.4
+},
+{
+"q": "Q49545847",
+"n": "Prairie Road Fen State Nature Preserve",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 39.9916,
+"lng": -83.70669,
+"walk_m": 316.8
+},
+{
+"q": "Q49546211",
+"n": "Princeton Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.77104,
+"lng": -84.22861,
+"walk_m": 38.4
+},
+{
+"q": "Q49547108",
+"n": "Quail Run Park",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.60344,
+"lng": -84.14512,
+"walk_m": 82.3
+},
+{
+"q": "Q49547352",
+"n": "Quinn Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.34266,
+"lng": -84.34384,
+"walk_m": 44.3
+},
+{
+"q": "Q49547524",
+"n": "Radio Range Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.15928,
+"lng": -84.34215,
+"walk_m": 19.3
+},
+{
+"q": "Q49547582",
+"n": "Rahn Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.66971,
+"lng": -84.17014,
+"walk_m": 32.0
+},
+{
+"q": "Q49550901",
+"n": "Riverbend Park",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 40.30108,
+"lng": -84.12814,
+"walk_m": 95.5
+},
+{
+"q": "Q49551352",
+"n": "Riverside Park",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.17609,
+"lng": -84.2967,
+"walk_m": 3.0
+},
+{
+"q": "Q49551373",
+"n": "Riverside Park",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 40.27496,
+"lng": -84.15396,
+"walk_m": 18.7
+},
+{
+"q": "Q49551668",
+"n": "Riverview Park",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.76034,
+"lng": -84.20777,
+"walk_m": 37.8
+},
+{
+"q": "Q49552095",
+"n": "Robert Wilson Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.65443,
+"lng": -84.25228,
+"walk_m": 33.1
+},
+{
+"q": "Q49552235",
+"n": "Robinette Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.89861,
+"lng": -84.18556,
+"walk_m": 0.4
+},
+{
+"q": "Q49553507",
+"n": "Roosevelt Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.14856,
+"lng": -84.23471,
+"walk_m": 5.2
+},
+{
+"q": "Q49554455",
+"n": "Routzong Preserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.07357,
+"lng": -84.53524,
+"walk_m": 5.6
+},
+{
+"q": "Q49555062",
+"n": "Rutan Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.36682,
+"lng": -83.75164,
+"walk_m": 13.5
+},
+{
+"q": "Q49556391",
+"n": "Salem Village Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.80671,
+"lng": -84.27168,
+"walk_m": 97.4
+},
+{
+"q": "Q49557326",
+"n": "Sanders Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.42775,
+"lng": -84.57501,
+"walk_m": 4.1
+},
+{
+"q": "Q49557346",
+"n": "Sandhill Road Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.84176,
+"lng": -84.01467,
+"walk_m": 34.4
+},
+{
+"q": "Q49558154",
+"n": "Saville Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.75004,
+"lng": -84.09583,
+"walk_m": 99.2
+},
+{
+"q": "Q49558279",
+"n": "Scarborough Woods",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.13301,
+"lng": -84.47046,
+"walk_m": 26.5
+},
+{
+"q": "Q49558742",
+"n": "Schuster Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.36637,
+"lng": -84.55268,
+"walk_m": 32.9
+},
+{
+"q": "Q49559171",
+"n": "Seaman Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.65458,
+"lng": -83.7558,
+"walk_m": 51.1
+},
+{
+"q": "Q49559274",
+"n": "Sebald Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.52216,
+"lng": -84.45652,
+"walk_m": 14.5
+},
+{
+"q": "Q49559443",
+"n": "Sel Arnovitz Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.6931,
+"lng": -83.93668,
+"walk_m": 4.8
+},
+{
+"q": "Q49560246",
+"n": "Shafor Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.72563,
+"lng": -84.1686,
+"walk_m": 8.1
+},
+{
+"q": "Q49560618",
+"n": "Shayler Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.07102,
+"lng": -84.23858,
+"walk_m": 23.7
+},
+{
+"q": "Q49560832",
+"n": "Shenandoah Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.84611,
+"lng": -84.12641,
+"walk_m": 30.8
+},
+{
+"q": "Q49561083",
+"n": "Sherman Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.50758,
+"lng": -84.38749,
+"walk_m": 9.2
+},
+{
+"q": "Q49561084",
+"n": "Sherman Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.27307,
+"lng": -84.16994,
+"walk_m": 5.1
+},
+{
+"q": "Q49561227",
+"n": "Shiloh Knothole Fields",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.46572,
+"lng": -84.50445,
+"walk_m": 79.5
+},
+{
+"q": "Q49562447",
+"n": "Smalley Playfield",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.41328,
+"lng": -84.61762,
+"walk_m": 35.0
+},
+{
+"q": "Q49562591",
+"n": "Smith Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.93681,
+"lng": -84.03572,
+"walk_m": 19.8
+},
+{
+"q": "Q49562589",
+"n": "Smith Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.5239,
+"lng": -84.3975,
+"walk_m": 1.7
+},
+{
+"q": "Q49562805",
+"n": "Snyder Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.93383,
+"lng": -83.84534,
+"walk_m": 123.9
+},
+{
+"q": "Q49564033",
+"n": "Southside Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.08999,
+"lng": -84.62838,
+"walk_m": 4.2
+},
+{
+"q": "Q49564383",
+"n": "Spicer Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.76107,
+"lng": -84.06796,
+"walk_m": 65.7
+},
+{
+"q": "Q49564498",
+"n": "Sportsman Club Ball Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.40413,
+"lng": -84.62957,
+"walk_m": 82.4
+},
+{
+"q": "Q49564691",
+"n": "Spring Hill Park",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.67221,
+"lng": -83.92826,
+"walk_m": 30.3
+},
+{
+"q": "Q49564731",
+"n": "Spring Lake Park",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.62601,
+"lng": -84.08428,
+"walk_m": 22.2
+},
+{
+"q": "Q49564827",
+"n": "Spring Valley Wildlife Area",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.5771,
+"lng": -84.00798,
+"walk_m": 176.7
+},
+{
+"q": "Q49565163",
+"n": "Stanberry Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.09594,
+"lng": -84.39238,
+"walk_m": 15.8
+},
+{
+"q": "Q49566097",
+"n": "Steer Meadow Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.20778,
+"lng": -84.32843,
+"walk_m": 39.9
+},
+{
+"q": "Q49566153",
+"n": "Stephen Brown Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.27902,
+"lng": -84.15866,
+"walk_m": 32.8
+},
+{
+"q": "Q49566424",
+"n": "Stillwater Prairie Reserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.15732,
+"lng": -84.38616,
+"walk_m": 11.4
+},
+{
+"q": "Q49567757",
+"n": "Sunrise Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.75776,
+"lng": -84.20637,
+"walk_m": 2.8
+},
+{
+"q": "Q49567983",
+"n": "Sunset Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.51516,
+"lng": -84.37931,
+"walk_m": 17.7
+},
+{
+"q": "Q49568188",
+"n": "Sutherland Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.4054,
+"lng": -84.56755,
+"walk_m": 26.6
+},
+{
+"q": "Q49568246",
+"n": "Swaim Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.22852,
+"lng": -84.3606,
+"walk_m": 10.1
+},
+{
+"q": "Q49568601",
+"n": "Sycamore Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.06805,
+"lng": -84.18784,
+"walk_m": 7.5
+},
+{
+"q": "Q49568614",
+"n": "Sycamore Trails Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.63839,
+"lng": -84.2624,
+"walk_m": 62.9
+},
+{
+"q": "Q49568849",
+"n": "Tait Road Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.69637,
+"lng": -84.20013,
+"walk_m": 35.0
+},
+{
+"q": "Q49569416",
+"n": "Tecumseh Boulder Historical Site",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.1022,
+"lng": -84.64078,
+"walk_m": 18.5
+},
+{
+"q": "Q49569430",
+"n": "Tecumseh Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.79576,
+"lng": -84.0247,
+"walk_m": 73.6
+},
+{
+"q": "Q49571459",
+"n": "Tower Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.16672,
+"lng": -84.44689,
+"walk_m": 49.6
+},
+{
+"q": "Q49571577",
+"n": "Townsend Field",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.44046,
+"lng": -83.81801,
+"walk_m": 33.7
+},
+{
+"q": "Q49571801",
+"n": "Treasure Island Park",
+"kind": "park",
+"role": "water",
+"reach": "05080001",
+"lat": 40.04721,
+"lng": -84.21142,
+"walk_m": 2.7
+},
+{
+"q": "Q49571813",
+"n": "Treaty of Greenville State Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.1101,
+"lng": -84.63015,
+"walk_m": 15.2
+},
+{
+"q": "Q49571831",
+"n": "Treeline Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.605,
+"lng": -84.11775,
+"walk_m": 45.2
+},
+{
+"q": "Q49571982",
+"n": "Triangle Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.78305,
+"lng": -84.20128,
+"walk_m": 31.1
+},
+{
+"q": "Q49572146",
+"n": "Trotwood Community Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.79326,
+"lng": -84.31454,
+"walk_m": 11.6
+},
+{
+"q": "Q49572711",
+"n": "Twin Arch Reserve",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.08609,
+"lng": -84.22201,
+"walk_m": 6.8
+},
+{
+"q": "Q49572709",
+"n": "Twin Arch Ball Fields",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.07818,
+"lng": -84.21725,
+"walk_m": 13.0
+},
+{
+"q": "Q49573126",
+"n": "Union Community Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.90336,
+"lng": -84.31633,
+"walk_m": 33.8
+},
+{
+"q": "Q49573408",
+"n": "University Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.52084,
+"lng": -84.37934,
+"walk_m": 14.9
+},
+{
+"q": "Q49575078",
+"n": "Victory Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.88469,
+"lng": -84.20382,
+"walk_m": 6.7
+},
+{
+"q": "Q49575502",
+"n": "Village Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.17858,
+"lng": -84.29336,
+"walk_m": 38.0
+},
+{
+"q": "Q49575507",
+"n": "Village Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.90806,
+"lng": -84.67327,
+"walk_m": 17.6
+},
+{
+"q": "Q49575519",
+"n": "Village South Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.65189,
+"lng": -84.14614,
+"walk_m": 92.8
+},
+{
+"q": "Q49575629",
+"n": "Virgillato Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.73687,
+"lng": -84.0243,
+"walk_m": 85.0
+},
+{
+"q": "Q49575650",
+"n": "Virginia Avenue Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.42871,
+"lng": -84.57493,
+"walk_m": 78.5
+},
+{
+"q": "Q49575829",
+"n": "Voice of America Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.35973,
+"lng": -84.35957,
+"walk_m": 102.8
+},
+{
+"q": "Q49576893",
+"n": "Wartinger Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.75549,
+"lng": -84.04758,
+"walk_m": 18.8
+},
+{
+"q": "Q49577453",
+"n": "Water Works Park",
+"kind": "park",
+"role": "water",
+"reach": "05080002",
+"lat": 39.33969,
+"lng": -84.58578,
+"walk_m": 5.2
+},
+{
+"q": "Q49577638",
+"n": "Waterworks Park",
+"kind": "park",
+"role": "water",
+"reach": "05090202",
+"lat": 39.16162,
+"lng": -84.4428,
+"walk_m": 34.0
+},
+{
+"q": "Q49577663",
+"n": "Watkins Glen Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.60477,
+"lng": -84.1558,
+"walk_m": 21.5
+},
+{
+"q": "Q49577889",
+"n": "Wayne Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.82528,
+"lng": -84.12711,
+"walk_m": 37.2
+},
+{
+"q": "Q49578063",
+"n": "Wedgewood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.79939,
+"lng": -84.01206,
+"walk_m": 39.0
+},
+{
+"q": "Q49578188",
+"n": "Welcome Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.73803,
+"lng": -84.20363,
+"walk_m": 3.4
+},
+{
+"q": "Q49583460",
+"n": "Yankee Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.49098,
+"lng": -84.39585,
+"walk_m": 14.8
+},
+{
+"q": "Q109935979",
+"n": "Tawawa Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.28914,
+"lng": -84.13294,
+"walk_m": 32.8
+},
+{
+"q": "Q111383678",
+"n": "Dominick Lofino Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.70799,
+"lng": -84.08337,
+"walk_m": 21.1
+},
+{
+"q": "Q49578447",
+"n": "Wesleyan Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.77622,
+"lng": -84.24724,
+"walk_m": 135.7
+},
+{
+"q": "Q49579196",
+"n": "Westbrook Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.83528,
+"lng": -84.26718,
+"walk_m": 3.1
+},
+{
+"q": "Q49579201",
+"n": "Westbrooke Village Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.82498,
+"lng": -84.30336,
+"walk_m": 77.6
+},
+{
+"q": "Q49579262",
+"n": "Western Hills Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.75893,
+"lng": -84.27009,
+"walk_m": 98.2
+},
+{
+"q": "Q49579283",
+"n": "Western Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.62082,
+"lng": -84.18922,
+"walk_m": 18.9
+},
+{
+"q": "Q49579442",
+"n": "Westover Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.62645,
+"lng": -84.30041,
+"walk_m": 119.5
+},
+{
+"q": "Q49579642",
+"n": "Westwood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.75867,
+"lng": -84.24599,
+"walk_m": 26.5
+},
+{
+"q": "Q49580407",
+"n": "Wieche Field",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.48142,
+"lng": -84.55861,
+"walk_m": 27.4
+},
+{
+"q": "Q49580737",
+"n": "Wildwood Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.52501,
+"lng": -84.36855,
+"walk_m": 18.8
+},
+{
+"q": "Q49580860",
+"n": "Willa Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.96376,
+"lng": -83.78116,
+"walk_m": 100.4
+},
+{
+"q": "Q49581774",
+"n": "Wilson Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.51005,
+"lng": -84.3681,
+"walk_m": 63.7
+},
+{
+"q": "Q49582661",
+"n": "Woodford Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.17756,
+"lng": -84.41914,
+"walk_m": 89.4
+},
+{
+"q": "Q49582788",
+"n": "Woodland Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.79331,
+"lng": -84.16018,
+"walk_m": 121.8
+},
+{
+"q": "Q49582859",
+"n": "Woodlawn Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.98353,
+"lng": -84.20683,
+"walk_m": 65.5
+},
+{
+"q": "Q49583260",
+"n": "Wright Park",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.71556,
+"lng": -84.17173,
+"walk_m": 4.8
+},
+{
+"q": "Q49583287",
+"n": "Wulsin Triangle",
+"kind": "park",
+"role": "ground",
+"reach": "05090202",
+"lat": 39.13833,
+"lng": -84.45351,
+"walk_m": 8.9
+},
+{
+"q": "Q49583462",
+"n": "Yankee Park",
+"kind": "park",
+"role": "ground",
+"reach": "05080002",
+"lat": 39.6392,
+"lng": -84.19822,
+"walk_m": 13.9
+},
+{
+"q": "Q124719346",
+"n": "Maple Ridge",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 40.16021,
+"lng": -84.40211,
+"walk_m": 1.1
+},
+{
+"q": "Q141640855",
+"n": "Huffman MetroPark",
+"kind": "park",
+"role": "ground",
+"reach": "05080001",
+"lat": 39.80522,
+"lng": -84.09326,
+"walk_m": 2.0
+}
+]

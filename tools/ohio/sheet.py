@@ -20,6 +20,18 @@ def mark(h,w=88):
     return f'<svg width="{w}" height="{w}" viewBox="0 0 {w} {w}" aria-hidden="true"><polygon points="{pts}" fill="none" stroke="#BD95FF" stroke-width="2.2" stroke-linejoin="round"/></svg>'
 E=html.escape
 LORE=json.load(open('reach_lore.json'))
+ET=json.load(open('errtest.json'));EN=json.load(open('errnames.json'))
+TIER=['roles fit','one leg eased','one leg eased','both legs eased','any named place']
+def errsec():
+    ok=[x for x in ET if x['plan'] and 'mi' in x['plan']]
+    rows=''
+    for x in ET:
+        p=x['plan'];e=EN[x['eid']]
+        if not p or 'mi' not in p:
+            rows+=f'<tr class="dim"><td>{E(x["town"])}</td><td>{E(e["name"])}<br><small>{x["size"]}</small></td><td colspan="2">No errand starts here. {"The router did not answer." if p else "No pair of named places fits."}</td></tr>';continue
+        a,c=p['legs'];url='https://map.project-osrm.org/?srv=2&z=15'+''.join(f'&loc={q[0]},{q[1]}' for q in [(json.load(open('starts.json'))[x['town']][:2]),(a['lat'],a['lng']),(c['lat'],c['lng'])])
+        rows+=f'<tr><td>{E(x["town"])}</td><td>{E(e["name"])}<br><small>{x["size"]}, <a href="{url}">{p["mi"]} mi</a></small></td><td><b>{E(e["legs"][0])}</b><br>{E(a["n"])}<br><small>{a["role"]}</small></td><td><b>{E(e["legs"][1])}</b><br>{E(c["n"])}<br><small>{c["role"]} · {TIER[p["tier"]]}</small></td></tr>'
+    return f'<section><h2>Errands: a test from {len(ET)//2} towns</h2><p>Each errand keeps its written story. Its two outward legs are pinned to real places whose role fits the leg, and the third leg brings you home. Every route below was walked by the router; no leg runs more than 1.6 times its straight line.</p><p class="meta">{len(ok)} of {len(ET)} laid · {sum(x["plan"]["fit"] for x in ok)} with both roles exact · {len(ET)-len(ok)} silent</p><table class="err"><tr><th>From</th><th>Errand</th><th>Leg one</th><th>Leg two</th></tr>{rows}</table></section>'
 REL={}
 for x in json.load(open('relics.json')):REL.setdefault(x['reach'],[]).append(x)
 OPEN={'on':'opens at the place','bank':'road bridge: opens from the bank, within 60 m','edge':'opens at the nearest walkable edge'}
@@ -46,7 +58,7 @@ for r,l in sorted(by.items(),key=lambda x:-len(x[1])):
     tot['seals']+=len(l);tot['myth']+=m;tot['pending']+=p
     rows.append(f'<tr><td>{E(re.sub(", Indiana, Ohio","",names[r]))}</td><td>{len(l)}</td><td>{m}</td><td>{len(l)-m}</td><td>{E(", ".join(k.replace(' and ',' & ').replace(' Canal','') for k in CAN.get(r,{})))}</td></tr>')
 tot['cut']=len(cut)
-sec=[]
+sec=[errsec()]
 for r in PILOT:
     l=sorted(by.get(r,[]),key=lambda s:(-(s.get('myth') is not None),-s['score']))
     can=CAN.get(r,{});ct=' '.join(f'<p class="meta">{E(k)}: {E(", ".join(v["towns"]))}. {"Sourced." if v["source"] else "Route not yet verified."}</p>' for k,v in can.items())
@@ -59,7 +71,7 @@ h1{{font-size:34px;line-height:1.1;margin:0 0 6px}}h2{{font-size:24px;margin:0}}
 .myth{{border-left:3px solid #BD95FF;padding-left:12px;margin:10px 0 2px}}.none{{color:#ECE3D099;font:italic 15px/1.45 Georgia,serif}}
 article{{border-top:1px solid #ECE3D022;padding:16px 0}}section{{margin-top:46px}}.reach{{display:flex;gap:16px;align-items:center;margin-bottom:8px}}
 table{{border-collapse:collapse;width:100%;font:14px/1.4 -apple-system,system-ui,sans-serif}}td,th{{border-bottom:1px solid #ECE3D022;padding:6px 4px;text-align:left}}td:nth-child(n+2):not(:last-child),th:nth-child(n+2):not(:last-child){{text-align:right}}
-.lede{{font-size:18px}}details{{margin-top:40px}}.facts{{padding-left:1.1em;margin:.3em 0 .8em}}.facts li{{margin:.35em 0;font-size:.95em}}.lore{{margin-top:.6em}}.relics{{margin:1.4em 0 .4em;padding-top:.8em;border-top:1px solid #3a3550}}.relic h3{{margin:.9em 0 .1em;font-size:1.05em}}</style>
+.lede{{font-size:18px}}details{{margin-top:40px}}.facts{{padding-left:1.1em;margin:.3em 0 .8em}}.facts li{{margin:.35em 0;font-size:.95em}}.lore{{margin-top:.6em}}table.err td,table.err th{{vertical-align:top;font-size:.9em;text-align:left}}table.err small{{opacity:.7}}tr.dim td{{opacity:.55}}.relics{{margin:1.4em 0 .4em;padding-top:.8em;border-top:1px solid #3a3550}}.relic h3{{margin:.9em 0 .1em;font-size:1.05em}}</style>
 <h1>Seals of Ohio: review sheet</h1>
 <p class="meta">Draft generated 17 December 2026. Not in the game yet.</p>
 <p class="lede">Every seal below is a real, documented place that can be walked to. The record comes from Wikidata. The myth is a hand-written motif bound to the place, used at most once in each Reach. Where no motif fits, the seal shows its record and nothing more.</p>

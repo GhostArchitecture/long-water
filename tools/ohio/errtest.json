@@ -1,0 +1,1696 @@
+[
+ {
+  "town": "Arcanum",
+  "reach": "05080001",
+  "eid": "gate",
+  "roles": [
+   "water",
+   "crossing"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Arcanum",
+  "reach": "05080001",
+  "eid": "under",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Bellefontaine",
+  "reach": "05080001",
+  "eid": "drop",
+  "roles": [
+   "ground",
+   "town"
+  ],
+  "size": "short",
+  "plan": {
+   "eid": "drop",
+   "size": "short",
+   "tier": 1,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q49545589",
+     "n": "Powell Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080001",
+     "lat": 40.36307,
+     "lng": -83.76321,
+     "walk_m": 12.4
+    },
+    {
+     "q": "Q49475933",
+     "n": "Brown Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080001",
+     "lat": 40.36333,
+     "lng": -83.75666,
+     "walk_m": 1.1
+    }
+   ],
+   "mi": 1.07,
+   "leg_mi": [
+    0.42,
+    0.41,
+    0.23
+   ],
+   "ratio": [
+    1.35,
+    1.2,
+    1.23
+   ]
+  }
+ },
+ {
+  "town": "Bellefontaine",
+  "reach": "05080001",
+  "eid": "sight",
+  "roles": [
+   "ground",
+   "crossing"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "sight",
+   "size": "long",
+   "tier": 4,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q49545589",
+     "n": "Powell Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080001",
+     "lat": 40.36307,
+     "lng": -83.76321,
+     "walk_m": 12.4
+    },
+    {
+     "q": "Q49498078",
+     "n": "Harmon Field Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080001",
+     "lat": 40.3625,
+     "lng": -83.77444,
+     "walk_m": 0.3
+    }
+   ],
+   "mi": 2.03,
+   "leg_mi": [
+    0.42,
+    0.67,
+    0.94
+   ],
+   "ratio": [
+    1.35,
+    1.14,
+    1.08
+   ]
+  }
+ },
+ {
+  "town": "Christiansburg",
+  "reach": "05080001",
+  "eid": "crate",
+  "roles": [
+   "water",
+   "town"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Christiansburg",
+  "reach": "05080001",
+  "eid": "face",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Dayton",
+  "reach": "05080002",
+  "eid": "map",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "short",
+  "plan": {
+   "eid": "map",
+   "size": "short",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q597355",
+     "n": "Dayton Art Institute",
+     "kind": "museum",
+     "role": "town",
+     "reach": "05080002",
+     "lat": 39.76573,
+     "lng": -84.20099,
+     "walk_m": 15.5
+    },
+    {
+     "q": "Q49489701",
+     "n": "Five Oaks Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080002",
+     "lat": 39.77249,
+     "lng": -84.20401,
+     "walk_m": 64.3
+    }
+   ],
+   "mi": 1.36,
+   "leg_mi": [
+    0.12,
+    0.67,
+    0.57
+   ],
+   "ratio": [
+    1.41,
+    1.37,
+    1.25
+   ]
+  }
+ },
+ {
+  "town": "Dayton",
+  "reach": "05080002",
+  "eid": "razor",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "razor",
+   "size": "long",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q597355",
+     "n": "Dayton Art Institute",
+     "kind": "museum",
+     "role": "town",
+     "reach": "05080002",
+     "lat": 39.76573,
+     "lng": -84.20099,
+     "walk_m": 15.5
+    },
+    {
+     "q": "Q34824926",
+     "n": "Cooper Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080002",
+     "lat": 39.76103,
+     "lng": -84.18801,
+     "walk_m": 10.2
+    }
+   ],
+   "mi": 2.2,
+   "leg_mi": [
+    0.12,
+    1.06,
+    1.02
+   ],
+   "ratio": [
+    1.41,
+    1.39,
+    1.37
+   ]
+  }
+ },
+ {
+  "town": "Eaton",
+  "reach": "05080002",
+  "eid": "sound",
+  "roles": [
+   "water",
+   "water"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Eaton",
+  "reach": "05080002",
+  "eid": "chair",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Fairborn",
+  "reach": "05080001",
+  "eid": "pell",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Fairborn",
+  "reach": "05080001",
+  "eid": "five",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Franklin",
+  "reach": "05080002",
+  "eid": "last",
+  "roles": [
+   "town",
+   "water"
+  ],
+  "size": "short",
+  "plan": {
+   "eid": "last",
+   "size": "short",
+   "tier": 4,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q24061429",
+     "n": "Mackinaw Historic District",
+     "kind": "district",
+     "role": "town",
+     "reach": "05080002",
+     "lat": 39.56391,
+     "lng": -84.30727,
+     "walk_m": 4.4
+    },
+    {
+     "q": "Q5491765",
+     "n": "Old Log Post Office",
+     "kind": "museum",
+     "role": "town",
+     "reach": "05080002",
+     "lat": 39.55966,
+     "lng": -84.30639,
+     "walk_m": 14.0
+    }
+   ],
+   "mi": 1.23,
+   "leg_mi": [
+    0.36,
+    0.44,
+    0.42
+   ],
+   "ratio": [
+    1.06,
+    1.49,
+    1.51
+   ]
+  }
+ },
+ {
+  "town": "Franklin",
+  "reach": "05080002",
+  "eid": "gate",
+  "roles": [
+   "water",
+   "crossing"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "gate",
+   "size": "long",
+   "tier": 4,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q49491443",
+     "n": "Franklin Lions Club Municipal Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080002",
+     "lat": 39.55277,
+     "lng": -84.29549,
+     "walk_m": 61.3
+    },
+    {
+     "q": "Q5491765",
+     "n": "Old Log Post Office",
+     "kind": "museum",
+     "role": "town",
+     "reach": "05080002",
+     "lat": 39.55966,
+     "lng": -84.30639,
+     "walk_m": 14.0
+    }
+   ],
+   "mi": 2.31,
+   "leg_mi": [
+    0.97,
+    0.92,
+    0.42
+   ],
+   "ratio": [
+    1.42,
+    1.23,
+    1.51
+   ]
+  }
+ },
+ {
+  "town": "Germantown",
+  "reach": "05080002",
+  "eid": "under",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Germantown",
+  "reach": "05080002",
+  "eid": "drop",
+  "roles": [
+   "ground",
+   "town"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "drop",
+   "size": "long",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q34822724",
+     "n": "Barker Field",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080002",
+     "lat": 39.63033,
+     "lng": -84.37479,
+     "walk_m": 76.6
+    },
+    {
+     "q": "Q138634736",
+     "n": "Shuey's Mill",
+     "kind": "building",
+     "role": "town",
+     "reach": "05080002",
+     "lat": 39.62102,
+     "lng": -84.3701,
+     "walk_m": 16.8
+    }
+   ],
+   "mi": 2.11,
+   "leg_mi": [
+    0.66,
+    0.81,
+    0.64
+   ],
+   "ratio": [
+    1.26,
+    1.17,
+    1.32
+   ]
+  }
+ },
+ {
+  "town": "Greenville",
+  "reach": "05080001",
+  "eid": "sight",
+  "roles": [
+   "ground",
+   "crossing"
+  ],
+  "size": "short",
+  "plan": {
+   "eid": "sight",
+   "size": "short",
+   "tier": 2,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q49496149",
+     "n": "Greenville South Broadway Commercial Historic District",
+     "kind": "district",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 40.101,
+     "lng": -84.63196,
+     "walk_m": 29.2
+    },
+    {
+     "q": "Q16974182",
+     "n": "Broadway Bridge",
+     "kind": "bridge",
+     "role": "crossing",
+     "reach": "05080001",
+     "lat": 40.10419,
+     "lng": -84.63525,
+     "walk_m": 2.8
+    }
+   ],
+   "mi": 1.22,
+   "leg_mi": [
+    0.29,
+    0.35,
+    0.58
+   ],
+   "ratio": [
+    1.25,
+    1.26,
+    1.47
+   ]
+  }
+ },
+ {
+  "town": "Greenville",
+  "reach": "05080001",
+  "eid": "crate",
+  "roles": [
+   "water",
+   "town"
+  ],
+  "size": "long",
+  "plan": {
+   "err": "no route service"
+  }
+ },
+ {
+  "town": "Hamilton",
+  "reach": "05080002",
+  "eid": "face",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "short",
+  "plan": {
+   "eid": "face",
+   "size": "short",
+   "tier": 1,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q142293146",
+     "n": "Hamilton Downtown Historic District",
+     "kind": "district",
+     "role": "town",
+     "reach": "05080002",
+     "lat": 39.3992,
+     "lng": -84.5613,
+     "walk_m": 3.1
+    },
+    {
+     "q": "Q5645000",
+     "n": "Hamilton Historic Civic Center",
+     "kind": "district",
+     "role": "town",
+     "reach": "05080002",
+     "lat": 39.4011,
+     "lng": -84.56471,
+     "walk_m": 0.6
+    }
+   ],
+   "mi": 1.09,
+   "leg_mi": [
+    0.36,
+    0.26,
+    0.47
+   ],
+   "ratio": [
+    1.17,
+    1.17,
+    1.28
+   ]
+  }
+ },
+ {
+  "town": "Hamilton",
+  "reach": "05080002",
+  "eid": "map",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "map",
+   "size": "long",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q5757190",
+     "n": "High Street Commercial Block",
+     "kind": "district",
+     "role": "town",
+     "reach": "05080002",
+     "lat": 39.39963,
+     "lng": -84.56088,
+     "walk_m": 10.9
+    },
+    {
+     "q": "Q34912851",
+     "n": "Campbell Avenue Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080002",
+     "lat": 39.39801,
+     "lng": -84.55169,
+     "walk_m": 6.1
+    }
+   ],
+   "mi": 1.99,
+   "leg_mi": [
+    0.4,
+    0.61,
+    0.98
+   ],
+   "ratio": [
+    1.17,
+    1.21,
+    1.34
+   ]
+  }
+ },
+ {
+  "town": "Lebanon",
+  "reach": "05090202",
+  "eid": "razor",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Lebanon",
+  "reach": "05090202",
+  "eid": "sound",
+  "roles": [
+   "water",
+   "water"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Lockington",
+  "reach": "05080001",
+  "eid": "chair",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Lockington",
+  "reach": "05080001",
+  "eid": "pell",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Loveland",
+  "reach": "05090202",
+  "eid": "five",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Loveland",
+  "reach": "05090202",
+  "eid": "last",
+  "roles": [
+   "town",
+   "water"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "last",
+   "size": "long",
+   "tier": 4,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q49511463",
+     "n": "Kiwanis Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05090202",
+     "lat": 39.27281,
+     "lng": -84.26246,
+     "walk_m": 35.0
+    },
+    {
+     "q": "Q7496149",
+     "n": "Shield's Crossing",
+     "kind": "building",
+     "role": "town",
+     "reach": "05090202",
+     "lat": 39.26693,
+     "lng": -84.26237,
+     "walk_m": 31.4
+    }
+   ],
+   "mi": 2.13,
+   "leg_mi": [
+    0.8,
+    0.61,
+    0.72
+   ],
+   "ratio": [
+    1.56,
+    1.5,
+    1.58
+   ]
+  }
+ },
+ {
+  "town": "Ludlow Falls",
+  "reach": "05080001",
+  "eid": "gate",
+  "roles": [
+   "water",
+   "crossing"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Ludlow Falls",
+  "reach": "05080001",
+  "eid": "under",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Miamisburg",
+  "reach": "05080002",
+  "eid": "drop",
+  "roles": [
+   "ground",
+   "town"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Miamisburg",
+  "reach": "05080002",
+  "eid": "sight",
+  "roles": [
+   "ground",
+   "crossing"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Middletown",
+  "reach": "05080002",
+  "eid": "crate",
+  "roles": [
+   "water",
+   "town"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Middletown",
+  "reach": "05080002",
+  "eid": "face",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Milford",
+  "reach": "05090202",
+  "eid": "map",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Milford",
+  "reach": "05090202",
+  "eid": "razor",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "razor",
+   "size": "long",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q7249855",
+     "n": "Promont",
+     "kind": "museum",
+     "role": "town",
+     "reach": "05090202",
+     "lat": 39.17737,
+     "lng": -84.27924,
+     "walk_m": 14.5
+    },
+    {
+     "q": "Q49575502",
+     "n": "Village Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05090202",
+     "lat": 39.17858,
+     "lng": -84.29336,
+     "walk_m": 38.0
+    }
+   ],
+   "mi": 2.12,
+   "leg_mi": [
+    0.44,
+    0.91,
+    0.77
+   ],
+   "ratio": [
+    1.38,
+    1.19,
+    1.38
+   ]
+  }
+ },
+ {
+  "town": "Morrow",
+  "reach": "05090202",
+  "eid": "sound",
+  "roles": [
+   "water",
+   "water"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Morrow",
+  "reach": "05090202",
+  "eid": "chair",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Oxford",
+  "reach": "05080002",
+  "eid": "pell",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "short",
+  "plan": {
+   "eid": "pell",
+   "size": "short",
+   "tier": 2,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q34837858",
+     "n": "Inloes Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080002",
+     "lat": 39.51028,
+     "lng": -84.74931,
+     "walk_m": 11.5
+    },
+    {
+     "q": "Q49483512",
+     "n": "Dr. Martin Luther King, Jr. Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080002",
+     "lat": 39.51081,
+     "lng": -84.74277,
+     "walk_m": 9.7
+    }
+   ],
+   "mi": 1.15,
+   "leg_mi": [
+    0.3,
+    0.4,
+    0.44
+   ],
+   "ratio": [
+    1.28,
+    1.14,
+    1.43
+   ]
+  }
+ },
+ {
+  "town": "Oxford",
+  "reach": "05080002",
+  "eid": "five",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "five",
+   "size": "long",
+   "tier": 3,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q49483512",
+     "n": "Dr. Martin Luther King, Jr. Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080002",
+     "lat": 39.51081,
+     "lng": -84.74277,
+     "walk_m": 9.7
+    },
+    {
+     "q": "Q7599617",
+     "n": "Stanley G. McKie Field at Joseph P. Hayden Jr. Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080002",
+     "lat": 39.51269,
+     "lng": -84.73312,
+     "walk_m": 35.9
+    }
+   ],
+   "mi": 2.08,
+   "leg_mi": [
+    0.44,
+    0.64,
+    1.0
+   ],
+   "ratio": [
+    1.43,
+    1.2,
+    1.24
+   ]
+  }
+ },
+ {
+  "town": "Piqua",
+  "reach": "05080001",
+  "eid": "last",
+  "roles": [
+   "town",
+   "water"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Piqua",
+  "reach": "05080001",
+  "eid": "gate",
+  "roles": [
+   "water",
+   "crossing"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "gate",
+   "size": "long",
+   "tier": 4,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q49553507",
+     "n": "Roosevelt Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080001",
+     "lat": 40.14856,
+     "lng": -84.23471,
+     "walk_m": 5.2
+    },
+    {
+     "q": "Q49543580",
+     "n": "Piqua-Caldwell Historic District",
+     "kind": "district",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 40.15181,
+     "lng": -84.24165,
+     "walk_m": 46.1
+    }
+   ],
+   "mi": 1.96,
+   "leg_mi": [
+    0.78,
+    0.57,
+    0.6
+   ],
+   "ratio": [
+    1.1,
+    1.34,
+    1.33
+   ]
+  }
+ },
+ {
+  "town": "Sidney",
+  "reach": "05080001",
+  "eid": "under",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "short",
+  "plan": {
+   "eid": "under",
+   "size": "short",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q7509403",
+     "n": "Sidney Walnut Avenue Historic District",
+     "kind": "district",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 40.2867,
+     "lng": -84.16022,
+     "walk_m": 7.0
+    },
+    {
+     "q": "Q49561573",
+     "n": "Sidney Courthouse Square Historic District",
+     "kind": "district",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 40.28479,
+     "lng": -84.15579,
+     "walk_m": 23.4
+    }
+   ],
+   "mi": 1.21,
+   "leg_mi": [
+    0.25,
+    0.36,
+    0.61
+   ],
+   "ratio": [
+    1.15,
+    1.34,
+    1.38
+   ]
+  }
+ },
+ {
+  "town": "Sidney",
+  "reach": "05080001",
+  "eid": "drop",
+  "roles": [
+   "ground",
+   "town"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "drop",
+   "size": "long",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q49501123",
+     "n": "Highland Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080001",
+     "lat": 40.28582,
+     "lng": -84.16752,
+     "walk_m": 32.5
+    },
+    {
+     "q": "Q7165551",
+     "n": "People's Federal Savings and Loan Association",
+     "kind": "building",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 40.28389,
+     "lng": -84.15663,
+     "walk_m": 3.2
+    }
+   ],
+   "mi": 1.9,
+   "leg_mi": [
+    0.63,
+    0.64,
+    0.63
+   ],
+   "ratio": [
+    1.45,
+    1.09,
+    1.35
+   ]
+  }
+ },
+ {
+  "town": "Spring Valley",
+  "reach": "05090202",
+  "eid": "sight",
+  "roles": [
+   "ground",
+   "crossing"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Spring Valley",
+  "reach": "05090202",
+  "eid": "crate",
+  "roles": [
+   "water",
+   "town"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Springfield",
+  "reach": "05080001",
+  "eid": "face",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "short",
+  "plan": {
+   "eid": "face",
+   "size": "short",
+   "tier": 1,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q137607029",
+     "n": "Lagonda National Bank",
+     "kind": "building",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 39.92466,
+     "lng": -83.81009,
+     "walk_m": 10.0
+    },
+    {
+     "q": "Q137607195",
+     "n": "Edward Wren Company Building",
+     "kind": "building",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 39.92314,
+     "lng": -83.8089,
+     "walk_m": 15.9
+    }
+   ],
+   "mi": 1.15,
+   "leg_mi": [
+    0.48,
+    0.17,
+    0.5
+   ],
+   "ratio": [
+    1.37,
+    1.41,
+    1.38
+   ]
+  }
+ },
+ {
+  "town": "Springfield",
+  "reach": "05080001",
+  "eid": "map",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "map",
+   "size": "long",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q137606982",
+     "n": "Thomas Manufacturing Company Warehouse",
+     "kind": "building",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 39.91997,
+     "lng": -83.80848,
+     "walk_m": 18.1
+    },
+    {
+     "q": "Q34928602",
+     "n": "Cliff Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080001",
+     "lat": 39.92941,
+     "lng": -83.81249,
+     "walk_m": 26.8
+    }
+   ],
+   "mi": 2.41,
+   "leg_mi": [
+    0.75,
+    0.98,
+    0.68
+   ],
+   "ratio": [
+    1.41,
+    1.43,
+    1.44
+   ]
+  }
+ },
+ {
+  "town": "Tipp City",
+  "reach": "05080001",
+  "eid": "razor",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Tipp City",
+  "reach": "05080001",
+  "eid": "sound",
+  "roles": [
+   "water",
+   "water"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "sound",
+   "size": "long",
+   "tier": 4,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q138589478",
+     "n": "Detrick Milling and Distilling Company",
+     "kind": "building",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 39.9591,
+     "lng": -84.17367,
+     "walk_m": 18.8
+    },
+    {
+     "q": "Q34834567",
+     "n": "Hathaway Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05080001",
+     "lat": 39.9579,
+     "lng": -84.18342,
+     "walk_m": 75.4
+    }
+   ],
+   "mi": 2.04,
+   "leg_mi": [
+    0.88,
+    0.62,
+    0.54
+   ],
+   "ratio": [
+    1.42,
+    1.18,
+    1.31
+   ]
+  }
+ },
+ {
+  "town": "Trenton",
+  "reach": "05080002",
+  "eid": "chair",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Trenton",
+  "reach": "05080002",
+  "eid": "pell",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Troy",
+  "reach": "05080001",
+  "eid": "five",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "short",
+  "plan": {
+   "eid": "five",
+   "size": "short",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q28153361",
+     "n": "Troy Public Square",
+     "kind": "district",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 40.03957,
+     "lng": -84.20355,
+     "walk_m": 20.1
+    },
+    {
+     "q": "Q49501973",
+     "n": "Hobart Circle Historic District",
+     "kind": "district",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 40.04095,
+     "lng": -84.20971,
+     "walk_m": 17.4
+    }
+   ],
+   "mi": 0.93,
+   "leg_mi": [
+    0.37,
+    0.42,
+    0.14
+   ],
+   "ratio": [
+    1.22,
+    1.23,
+    1.78
+   ]
+  }
+ },
+ {
+  "town": "Troy",
+  "reach": "05080001",
+  "eid": "last",
+  "roles": [
+   "town",
+   "water"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "last",
+   "size": "long",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q28153364",
+     "n": "Overfield Tavern",
+     "kind": "district",
+     "role": "town",
+     "reach": "05080001",
+     "lat": 40.03987,
+     "lng": -84.20058,
+     "walk_m": 13.3
+    },
+    {
+     "q": "Q49571801",
+     "n": "Treasure Island Park",
+     "kind": "park",
+     "role": "water",
+     "reach": "05080001",
+     "lat": 40.04721,
+     "lng": -84.21142,
+     "walk_m": 2.7
+    }
+   ],
+   "mi": 1.85,
+   "leg_mi": [
+    0.52,
+    0.83,
+    0.49
+   ],
+   "ratio": [
+    1.18,
+    1.09,
+    1.2
+   ]
+  }
+ },
+ {
+  "town": "Urbana",
+  "reach": "05080001",
+  "eid": "gate",
+  "roles": [
+   "water",
+   "crossing"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Urbana",
+  "reach": "05080001",
+  "eid": "under",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Waynesville",
+  "reach": "05090202",
+  "eid": "drop",
+  "roles": [
+   "ground",
+   "town"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Waynesville",
+  "reach": "05090202",
+  "eid": "sight",
+  "roles": [
+   "ground",
+   "crossing"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "West Milton",
+  "reach": "05080001",
+  "eid": "crate",
+  "roles": [
+   "water",
+   "town"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "West Milton",
+  "reach": "05080001",
+  "eid": "face",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "long",
+  "plan": null
+ },
+ {
+  "town": "Wilmington",
+  "reach": "05090202",
+  "eid": "map",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Wilmington",
+  "reach": "05090202",
+  "eid": "razor",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "razor",
+   "size": "long",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q142293801",
+     "n": "South South Street Historic District",
+     "kind": "district",
+     "role": "town",
+     "reach": "05090202",
+     "lat": 39.44144,
+     "lng": -83.82896,
+     "walk_m": 1.7
+    },
+    {
+     "q": "Q49571577",
+     "n": "Townsend Field",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05090202",
+     "lat": 39.44046,
+     "lng": -83.81801,
+     "walk_m": 33.7
+    }
+   ],
+   "mi": 2.15,
+   "leg_mi": [
+    0.35,
+    0.82,
+    0.98
+   ],
+   "ratio": [
+    1.16,
+    1.39,
+    1.4
+   ]
+  }
+ },
+ {
+  "town": "Xenia",
+  "reach": "05090202",
+  "eid": "sound",
+  "roles": [
+   "water",
+   "water"
+  ],
+  "size": "short",
+  "plan": {
+   "eid": "sound",
+   "size": "short",
+   "tier": 4,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q8043486",
+     "n": "Xenia Station",
+     "kind": "station",
+     "role": "town",
+     "reach": "05090202",
+     "lat": 39.68019,
+     "lng": -83.93127,
+     "walk_m": 12.8
+    },
+    {
+     "q": "Q49577573",
+     "n": "Waterstreet Historic District",
+     "kind": "district",
+     "role": "town",
+     "reach": "05090202",
+     "lat": 39.68446,
+     "lng": -83.93306,
+     "walk_m": 1.9
+    }
+   ],
+   "mi": 1.33,
+   "leg_mi": [
+    0.56,
+    0.44,
+    0.33
+   ],
+   "ratio": [
+    1.28,
+    1.43,
+    1.19
+   ]
+  }
+ },
+ {
+  "town": "Xenia",
+  "reach": "05090202",
+  "eid": "chair",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "chair",
+   "size": "long",
+   "tier": 0,
+   "fit": true,
+   "legs": [
+    {
+     "q": "Q5329339",
+     "n": "East Second Street Historic District",
+     "kind": "district",
+     "role": "town",
+     "reach": "05090202",
+     "lat": 39.68319,
+     "lng": -83.92523,
+     "walk_m": 46.0
+    },
+    {
+     "q": "Q8043486",
+     "n": "Xenia Station",
+     "kind": "station",
+     "role": "town",
+     "reach": "05090202",
+     "lat": 39.68019,
+     "lng": -83.93127,
+     "walk_m": 12.8
+    }
+   ],
+   "mi": 1.83,
+   "leg_mi": [
+    0.84,
+    0.44,
+    0.56
+   ],
+   "ratio": [
+    1.22,
+    1.15,
+    1.28
+   ]
+  }
+ },
+ {
+  "town": "Yellow Springs",
+  "reach": "05090202",
+  "eid": "pell",
+  "roles": [
+   "town",
+   "ground"
+  ],
+  "size": "short",
+  "plan": null
+ },
+ {
+  "town": "Yellow Springs",
+  "reach": "05090202",
+  "eid": "five",
+  "roles": [
+   "town",
+   "town"
+  ],
+  "size": "long",
+  "plan": {
+   "eid": "five",
+   "size": "long",
+   "tier": 1,
+   "fit": false,
+   "legs": [
+    {
+     "q": "Q8051834",
+     "n": "Yellow Springs Historic District",
+     "kind": "district",
+     "role": "town",
+     "reach": "05090202",
+     "lat": 39.80295,
+     "lng": -83.88979,
+     "walk_m": 37.5
+    },
+    {
+     "q": "Q49493101",
+     "n": "Gaunt Park",
+     "kind": "park",
+     "role": "ground",
+     "reach": "05090202",
+     "lat": 39.79835,
+     "lng": -83.90066,
+     "walk_m": 32.7
+    }
+   ],
+   "mi": 1.81,
+   "leg_mi": [
+    0.23,
+    0.86,
+    0.71
+   ],
+   "ratio": [
+    1.29,
+    1.31,
+    1.49
+   ]
+  }
+ }
+]
