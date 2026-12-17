@@ -26,6 +26,7 @@ public class StriddentPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDele
     ]
 
     private let cloudKey = "save.v1"
+    private let group = "group.com.ghostarchitecture.striddent"
     private let dayStartsAt = 5                       // the game day turns at 5 am, as in the game file
     private let health = HKHealthStore()
     private let distance = HKQuantityType(.distanceWalkingRunning)
@@ -45,15 +46,20 @@ public class StriddentPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDele
         let cloud = NSUbiquitousKeyValueStore.default
         cloud.synchronize()
         let local = (try? saveFile()).flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
-        call.resolve(["local": local, "cloud": cloud.string(forKey: cloudKey) ?? ""])
+        call.resolve(["local": local, "cloud": cloud.string(forKey: cloudKey) ?? "",
+                      "cloudOn": FileManager.default.ubiquityIdentityToken != nil])
     }
 
     /// `local` is the whole save. `cloud` is the game without daily miles: health information must not go to iCloud.
     @objc func writeSave(_ call: CAPPluginCall) {
         do {
             if let local = call.getString("local") {
-                try Data(local.utf8).write(to: saveFile(),
-                                           options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+                var file = try saveFile()
+                try Data(local.utf8).write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+                // The whole save holds daily miles, so it stays out of the phone's iCloud backup too
+                var keep = URLResourceValues()
+                keep.isExcludedFromBackup = true
+                try? file.setResourceValues(keep)
             }
             if let copy = call.getString("cloud") {
                 let cloud = NSUbiquitousKeyValueStore.default
@@ -71,6 +77,8 @@ public class StriddentPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDele
         let cloud = NSUbiquitousKeyValueStore.default
         cloud.removeObject(forKey: cloudKey)
         cloud.synchronize()
+        UserDefaults(suiteName: group)?.removePersistentDomain(forName: group)
+        WidgetCenter.shared.reloadTimelines(ofKind: "Sextant")
         call.resolve()
     }
 
@@ -167,6 +175,7 @@ public class StriddentPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDele
     }
 
     private func follow() {
+        UIApplication.shared.isIdleTimerDisabled = true      // the walker reads the map with the phone in hand
         locator?.startUpdatingLocation()
         if CLLocationManager.headingAvailable() { locator?.startUpdatingHeading() }
     }
@@ -267,7 +276,7 @@ public class StriddentPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDele
 
     /// What the widget shows besides miles from Apple Health: the player's colors, rank, and the game's own count for today
     @objc func glance(_ call: CAPPluginCall) {
-        guard let shared = UserDefaults(suiteName: "group.com.ghostarchitecture.striddent") else { return call.resolve() }
+        guard let shared = UserDefaults(suiteName: group) else { return call.resolve() }
         for key in ["flame", "ground", "ink", "line", "rank"] { if let value = call.getString(key) { shared.set(value, forKey: key) } }
         shared.set(call.getDouble("miles") ?? 0, forKey: "miles")
         shared.set(Date(), forKey: "at")
