@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The Long Water</title>
+<title>Striddent</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Long Water">
+<meta name="apple-mobile-web-app-title" content="Striddent">
 <meta name="theme-color" content="#07191E">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -41,9 +41,9 @@ small,.dim{color:var(--dim)}small{font-size:14px}
 #rankbox{flex:1;text-align:left;display:block;min-height:0;font-weight:500}
 #rankbox b{font:600 21px/1 var(--head)}
 .bar{height:5px;background:var(--line);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--paint)}
-#milebox{display:grid;justify-items:end;align-content:center;min-height:0}
+#milebox{display:flex;align-items:center;gap:8px;min-height:0}
 #miles{font-size:21px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-#blz{display:flex;gap:4px;margin-top:6px}#blz i{width:7px;height:14px;background:var(--line);position:relative;overflow:hidden}#blz i::after{content:"";position:absolute;inset:auto 0 0;height:var(--f,0%);background:var(--paint)}
+#blz svg{display:block}
 #side{position:fixed;right:12px;top:calc(92px + var(--t));display:grid;gap:8px}
 #side button{width:48px;height:48px;padding:0;background:var(--glass)}
 #card{position:fixed;left:12px;right:12px;bottom:calc(70px + var(--b) - var(--gap));background:var(--glass);border:1px solid var(--line);border-radius:4px;padding:14px}
@@ -69,9 +69,9 @@ small,.dim{color:var(--dim)}small{font-size:14px}
 .record{margin:22px 0;padding-top:14px;border-top:1px solid var(--line)}.record strong{color:var(--rubric)}.record p{margin:4px 0 8px}a{color:var(--paint)}
 #toast{position:fixed;left:12px;right:12px;top:calc(10px + var(--t));min-height:66px;display:grid;place-content:center;background:var(--bone);color:var(--deep);font-weight:800;padding:11px 18px;border-radius:4px;text-align:center;pointer-events:none;transition:opacity .25s}
 #gate{position:fixed;inset:0 0 calc(0px - var(--gap));background:var(--deep);display:flex;flex-direction:column;overflow-y:auto}
-#gate .pic{flex:1 1 300px;min-height:250px;position:relative}#gate .pic svg{position:absolute;inset:0;width:100%;height:100%}
+#gate .pic{flex:1 1 300px;min-height:calc(250px + env(safe-area-inset-top,0px));position:relative;overflow:hidden}#gate .pic svg{position:absolute;left:0;bottom:0;width:100%;height:calc(100% - env(safe-area-inset-top,0px));overflow:visible}
 #gate .txt{padding:0 22px calc(22px + var(--b));max-width:560px;width:100%;margin:0 auto}
-#gate h1{font-size:clamp(46px,14vw,68px)}#gate p{margin:8px 0 16px}#gate .stack button{min-height:54px;font-size:18px}
+#gate h1{font-size:clamp(46px,14vw,68px)}.serif #gate h1{font-size:clamp(44px,14vw,68px)}#gate h1 span{color:var(--paint)}#gate .book{font:600 24px/1.2 var(--head);margin:2px 0 0}#gate p{margin:8px 0 16px}#gate .stack button{min-height:54px;font-size:18px}
 .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:calc(250px + var(--b))!important}
 .mk{cursor:pointer;display:grid;place-items:center;width:44px;height:60px}.mk svg{width:15px;height:40px;overflow:visible}.mk path{fill:var(--idle);stroke:var(--deep);stroke-width:5;paint-order:stroke}.mk.lit path,.mk.on path{fill:var(--paint)}.mk.on svg{width:21px;height:56px;filter:drop-shadow(0 0 2px var(--bone)) drop-shadow(0 0 2px var(--bone))}.ghostly .mk:not(.relic) path{stroke:var(--paint);stroke-width:3}
 .mk.relic svg{width:22px;height:60px}.mk.relic path{fill:var(--rubric)}
@@ -83,6 +83,7 @@ body.serif{--head:"Codex Head",Georgia,serif;--body:"Codex Read",Georgia,serif}.
 .dyes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dyes button{flex-direction:column;height:84px;padding:8px;font-size:15px;background:none}.dyes span{display:flex;width:100%;height:34px}.dyes i{flex:1}.dyes i:first-child{flex:2}
 button[aria-pressed=true]{border-color:var(--bone);border-width:2px}.tune label{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:9px 0}.tune small{display:block}.tune input{width:74px;height:46px;padding:3px;flex:none;cursor:pointer}
 .paints svg,#read .paints svg{width:17px;height:44px;margin:0}.paints path{fill:var(--paint)}.f1{font:600 21px/1 "Grenze Gotisch",serif}.f2{font:600 19px/1 "Codex Head",serif}.two{flex-wrap:wrap}.two button{padding:0 10px}
+.dial{text-align:center;margin:22px 0 0}.dial svg{width:min(100%,300px);height:auto}.dial p{margin:4px 0 0}.dial b{font:600 26px/1 var(--head)}
 .who{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;margin-bottom:14px}.who h2{overflow-wrap:anywhere}.who p{margin:4px 0}
 </style>
 </head>
@@ -92,7 +93,7 @@ button[aria-pressed=true]{border-color:var(--bone);border-width:2px}.tune label{
 
 <div id="hud" hidden>
   <button id="rankbox" aria-label="Open your rank"><b id="rk"></b> <small id="deg"></small><div class="bar"><i id="xpbar"></i></div></button>
-  <div id="milebox"><span id="miles"></span><div id="blz" aria-hidden="true"></div></div>
+  <div id="milebox"><div id="blz" aria-hidden="true"></div><span id="miles"></span></div>
 </div>
 <div id="side" hidden>
   <button id="center" aria-label="Center on me"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M11 1v5M11 16v5M1 11h5M16 11h5"/></svg></button>
@@ -110,13 +111,8 @@ button[aria-pressed=true]{border-color:var(--bone);border-width:2px}.tune label{
 <div id="toast" role="status" style="opacity:0"></div>
 
 <section id="gate">
-  <div class="pic" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" fill="none" stroke="var(--bone)">
-    <g id="rings"></g>
-    <path d="M0 322H400" stroke-width="1.5"/>
-    <g stroke="var(--paint)" stroke-width="2"><path d="M166 336h68M150 350h100M172 364h56M138 378h124M180 392h40" opacity=".75"/></g>
-    <path d="M178 322V134h44v188z" fill="var(--paint)" stroke="none"/><path d="M188 322V146h24v176z" fill="var(--glow)" stroke="none"/>
-  </svg></div>
-  <div class="txt"><h1>The Long Water</h1><p id="greet" style="margin:6px 0 0" hidden></p><p class="lore">The canal was drained. The river under it was not. Find the seals on foot and bring it back to level.</p>
+  <div class="pic" aria-hidden="true"><svg viewBox="30 36 340 364" preserveAspectRatio="xMidYMax meet" fill="none" stroke="var(--bone)"><path d="M-1200 322H1600" stroke-width="1.5"/><g stroke="var(--paint)" stroke-width="2" opacity=".75"><path d="M172 338h56M156 352h88M178 366h44M144 380h112M184 394h32"/></g><g id="inst" transform="translate(200 322)"></g></svg></div>
+  <div class="txt"><h1 aria-label="Striddent">Strid<span>dent</span></h1><p class="book">The Long Water</p><p id="greet" style="margin:6px 0 0" hidden></p><p class="lore">The canal was drained. The river under it was not. Find the seals on foot and bring it back to level.</p>
     <div class="stack"><button class="main" id="go">Begin the walk</button><button id="practice">Try it from your chair</button></div>
     <p><small id="gatenote">Uses your location, compass and camera. They stay on this phone, except that nearby points go to a public walking-route service. Stop walking before you look through the camera, and keep to public ground.</small></p></div>
 </section>
@@ -128,7 +124,7 @@ const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,mod=(a,n)=>((a%n)+n)%n,clamp=(v,
 const MI=1609.344,FLOOR=3,DECL=-5,KEY='longwater.v1';               // DECL: compass to true north in southwest Ohio, about 5 degrees west
 
 /* ---------- The world ---------- */
-const COURTS={water:'Court of Water',masks:'Court of Masks',air:'Court of Air',own:'Your own marks'};
+const COURTS={water:'Court of Water',masks:'Court of Masks',air:'Court of Air',razor:'Court of the Razor',own:'Your own marks'};
 const STOPS=[
 {id:'cut',court:'water',name:'The First Cut',place:'Verity Parkway at Yankee Road, Middletown',lat:39.506183,lng:-84.407433,
  myth:'Here the Order broke ground, and the ground did not object, which troubled them. A river that has to be asked for always sends a bill. The seal on this spot is the receipt. Light it, and the Water knows that somebody has come about the account.',
@@ -177,6 +173,12 @@ const ERR=[
  ['The Bent Grass','The trail stops here, a foot above the ground. The air has a dent in it, as a cushion does when somebody is about to sit.']],
  ask:'Why has it not landed?',opts:['It is caught in the wires','Nobody has come to receive it','It is simply very light'],ans:1,
  right:'And now somebody has. Just above you, very softly, a latch clicks shut.',wrong:'It was waiting for a pair of hands. Yours will do. Just above you, a latch clicks shut.'},
+{id:'sight',court:'razor',name:'The Borrowed Horizon',open:'The Order kept a sextant in a town with no sea. Somebody used it every night. Walk the three sights that stand in its log.',
+ legs:[['First Sight','The log is in one hand throughout, signed OCCVM. The first entry gives the angle between a chimney and the sun, to the minute. Under purpose, it says: practice.'],
+ ['Second Sight','The second gives the angle between the water tower and the curb, every night for a month. It never changed. Under purpose, it says: to be sure.'],
+ ['Third Sight','The third has no sun and no tower. It gives the angle between where the writer stood and where the writer had meant to be. It is small. Under purpose, it says: correct course.']],
+ ask:'What was the sextant measuring?',opts:['The height of the town','How far off the writer was','The distance to the sea'],ans:1,
+ right:'Every sight in the log asks that. The last angle is about the width of a thumb, and it is yours to close.',wrong:'There was never a sea in it. The writer wanted to know how far off course they were, and by the third sight they could say.'},
 {id:'crate',court:'water',name:'Cargo Without a Name',open:'A crate was entered in the register and never claimed. The entry says only: warm, do not stack. Carry the entry back along its route.',
  legs:[['The Loading Stone','The porter was Tam Hollis. He wrote that the crate weighed more when he put it down than when he picked it up, and that his back had stopped hurting.'],
  ['The Halfway Post','By the halfway post it took three men to shift it. All three were in fine spirits and could not say why.'],
@@ -195,6 +197,12 @@ const ERR=[
  ['The Edge of the Sheet','In the margin, very small, he wrote: when a man says that he has walked Fenn Lane, you will know how to read his other reports.']],
  ask:'What was the false lane for?',opts:['To catch people who lied about looking','To hide a real lane','To fill an empty corner'],ans:0,
  right:'You went and looked, and you found nothing there. The Court files your report under True.',wrong:'There was never a lane to hide. There were three inspectors, and now he knew about them.'},
+{id:'razor',court:'razor',name:'The Keeper of the Razor',open:'Beside the Level hung a razor that had never touched a chin. One keeper at a time was allowed to carry it. Find out what was cut.',
+ legs:[['The Strop','Each winter the keeper went through the Order’s book of rules and took out whatever no longer did anything. It began at nine hundred pages.'],
+ ['The Cuttings','The cuttings were swept up and read aloud once, so that nobody could say they had been hidden. Most of them were about hats.'],
+ ['The Edge','The last keeper of the razor brought the book down to a single line. She tried the edge against that line too. Then she folded the razor and hung it up.']],
+ ask:'Why did she stop?',opts:['The blade had gone dull','What was left was needed','She ran out of winter'],ans:1,
+ right:'One line, and it holds up everything else. You have been walking on it all this time.',wrong:'The blade was never sharper. She stopped because the last line was doing all of the work.'},
 {id:'sound',court:'water',name:'The Fifth Knot',open:'Every spring the Order measured the Water with a knotted cord. One year the cord came up with a knot that nobody had tied. Find the place where it went down.',
  legs:[['First Sounding','Four feet. The cord came up wet to the fourth knot, as it should. The sounder was Ines Marrow, the most exact person the Order ever hired.'],
  ['Second Sounding','Four feet again. Above the fourth knot was a fifth, dry and neatly made. Ines untied it. She noted that it was a better knot than hers.'],
@@ -213,6 +221,12 @@ const ERR=[
  ['Forty Steps Short','She set the sack down here in the eleventh year, forty steps from his door, and went home. It did not help. The sack stayed, and the weight went with her.']],
  ask:'What would have ended the argument?',opts:['A better scale','Forty more steps','A smaller sack'],ans:1,
  right:'Both wardens accept this. Pell adds that he would have settled for a note.',wrong:'The sack was never the heavy part. Forty more steps would have done it.'},
+{id:'five',court:'razor',name:'Five Letters',open:'Five letters are cut into the oldest things the Order owns: OCCVM. They are on the lamp, the razor, and the limb of the sextant. Nobody ever signed for them. Go and ask the letters.',
+ legs:[['The First Letter','A clerk took it for a maker’s name and wrote to every workshop on the river. He had eleven replies. Each was sorry, and each asked whether the piece was for sale.'],
+ ['The Fourth Letter','A mason saw that the V is cut deeper than the rest, and wider than a V has any need to be. He laid the sextant over it. The arms matched, and so did the angle: sixty degrees.'],
+ ['The Chalk Copy','A child was asked to copy the mark in chalk. She drew the V first, very large, and fitted the other four letters around it where there was room. That was obviously the order they went in, she said.']],
+ ask:'What is the mark for?',opts:['To name the maker','To show where the sextant sits','To keep thieves away'],ans:1,
+ right:'It was a place to stand before it was a letter. Put yourself at the point, open the arms to sixty, and look at what is between them.',wrong:'It was a seat for the sextant, cut where anyone could find it. The other letters came later, to keep it company.'},
 {id:'last',court:'water',final:1,name:'The Last Keeper’s Distance',open:'The last keeper left no heir and no key. She left a distance, written on the back of a ferry ticket. It is less than you would guess.',
  legs:[['The Ticket','She was tired when she wrote this. You can see where the pencil rested. The first number is crossed out. It was larger.'],
  ['The Second Number','The second number is crossed out too. Beside it she wrote: who am I trying to impress?'],
@@ -229,6 +243,10 @@ const FRAGS=['The Long Water was dug by hand, so it remembers hands. It has neve
 'Blue is the color of the gap between the two rivers. Cut a mark of that shape and the lower one shows through.',
 'A mark sleeps until someone arrives on foot. Wheels pass too quickly to be noticed.',
 'The Court of Water keeps what was carried. The Court of Masks keeps what was pretended. The Court of Air keeps what was dropped and did not fall.',
+'The keepers hung two tools by the door. The Level says when. The Razor says what to leave.',
+'A sextant has no idea where you are. It knows the angle between two things that are not you, and that is enough to get home by.',
+'Open the V to sixty. Past that the limb is blank, and the maker meant it.',
+'The old word is strid: a river narrow enough to step across, and deep enough to keep you. The Order built on top of one. That was the joke, and later it was the job.',
 'Each court held its seals. Each seal was a question with the answer filed off.',
 'The last keeper left no heir. She left a distance, and trusted that somebody would walk it.',
 'To read a seal, stand where its maker stood. The rest is patience, which the Glut cannot digest.',
@@ -398,20 +416,25 @@ function drawAR(){const[g,W,H]=size($('ar')),f=Math.max(W,H)/2/Math.tan(rad(31))
  for(const{s,d}of T){const o=off(pos,s),base=pr(o.e,o.n,-1.5*Math.max(1,d/60));if(!base)continue;const[x,y]=base;if(x<-120||x>W+120)continue;const act=s.id===S.active,h=clamp(f*(act?2.2:1.3)/Math.pow(Math.max(d,2),.55),act?(d>900?58:84):46,Math.max(60,(y-top0-84)/1.76)),c=s.kind!=null?C.relic:s.leg!=null||lit(s.id)||act?P:C.idle;
   g.lineWidth=3;g.strokeStyle=C.deep;if(s.kind!=null){const q=h*.3,cy=y-h*.75;g.fillStyle=c;g.beginPath();g.moveTo(x,cy-q);g.lineTo(x+q*.8,cy);g.lineTo(x,cy+q);g.lineTo(x-q*.8,cy);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(x-q*.8,cy);g.lineTo(x+q*.8,cy);g.stroke()}
   else{markOn(g,x,y,h,c,3);const z=sigil(s.id,h*.62),ox=x-h*.31,oy=y-h*1.72;g.strokeStyle=C.panel;g.lineWidth=Math.max(3,h/22)+2;for(const pass of[0,1]){if(pass){g.strokeStyle=c;g.lineWidth=Math.max(1.6,h/44)}g.beginPath();g.arc(ox+z.c,oy+z.c,z.R,0,7);g.stroke();for(const l of z.lines){g.beginPath();g.moveTo(ox+l[0][0],oy+l[0][1]);g.lineTo(ox+l[1][0],oy+l[1][1]);g.stroke()}}}
-  const t1=s.name,t2=say(d);g.font='700 15px "Alegreya Sans",sans-serif';const w=Math.max(g.measureText(t1).width,60)+20;let bx=clamp(x-w/2,8,W-w-8),by=y+8;while(boxes.some(b=>bx<b[0]+b[2]&&bx+w>b[0]&&by<b[1]+b[3]+2&&by+42>b[1]))by+=8;if(by+44>floor)continue;boxes.push([bx,by,w,42]);g.fillStyle=C.panel;g.fillRect(bx,by,w,42);g.fillStyle=C.bone;g.textAlign='center';g.fillText(t1,bx+w/2,by+17);g.fillStyle=C.dim;g.font='500 14px "Alegreya Sans",sans-serif';g.fillText(t2,bx+w/2,by+34)}
+  if(near&&near.id===s.id)continue;const t1=s.name,t2=say(d);g.font='700 15px "Alegreya Sans",sans-serif';const w=Math.max(g.measureText(t1).width,60)+20;let bx=clamp(x-w/2,8,W-w-8),by=y+8;while(boxes.some(b=>bx<b[0]+b[2]&&bx+w>b[0]&&by<b[1]+b[3]+2&&by+42>b[1]))by+=8;if(by+44>floor)continue;boxes.push([bx,by,w,42]);g.fillStyle=C.panel;g.fillRect(bx,by,w,42);g.fillStyle=C.bone;g.textAlign='center';g.fillText(t1,bx+w/2,by+17);g.fillStyle=C.dim;g.font='500 14px "Alegreya Sans",sans-serif';g.fillText(t2,bx+w/2,by+34)}
  /* The arrow follows the road, not the crow */
  const t=goal();if(t){const fw=[-m[2],-m[5]],hd=deg(Math.atan2(fw[0],fw[1]));let to=t;if(route&&!route.straight&&route.id===t.id&&dist(pos,t)>35){const a=along();let i=a.i;while(i<route.pts.length-1&&route.c[i]<a.s+18)i++;to=route.pts[i];if(dist(pos,to)<8)to=t}
-  const a=mod(bear(pos,to)-hd+180,360)-180;if(Math.abs(a)>18){const r=a>0,x=r?W-28:28,y=floor-34,s=Math.abs(a)>140?'The road is behind you':'The road is to your '+(r?'right':'left');g.font='700 16px "Alegreya Sans",sans-serif';const w=g.measureText(s).width+64;g.fillStyle=C.panel;g.fillRect(r?W-w-8:8,y-22,w,44);g.fillStyle=P;g.beginPath();g.moveTo(x+(r?9:-9),y);g.lineTo(x-(r?8:-8),y-13);g.lineTo(x-(r?8:-8),y+13);g.closePath();g.fill();g.fillStyle=C.bone;g.textAlign=r?'right':'left';g.fillText(s,r?W-50:50,y+5)}}
+  const a=mod(bear(pos,to)-hd+180,360)-180;if(Math.abs(a)>18&&!near){const r=a>0,x=r?W-28:28,y=floor-34,s=Math.abs(a)>140?'The road is behind you':'The road is to your '+(r?'right':'left');g.font='700 16px "Alegreya Sans",sans-serif';const w=g.measureText(s).width+64;g.fillStyle=C.panel;g.fillRect(r?W-w-8:8,y-22,w,44);g.fillStyle=P;g.beginPath();g.moveTo(x+(r?9:-9),y);g.lineTo(x-(r?8:-8),y-13);g.lineTo(x-(r?8:-8),y+13);g.closePath();g.fill();g.fillStyle=C.bone;g.textAlign=r?'right':'left';g.fillText(s,r?W-50:50,y+5)}}
+ /* A sight: hold the thing in the V for a moment and it lights. The button does the same */
+ if(near&&$('read').hidden&&!(S.err&&S.err.asked)){const o=off(pos,near),q=pr(o.e,o.n,0),on=q&&Math.abs(q[0]-W/2)<W*.12,now=performance.now();if(on){if(!sightAt)sightAt=now}else sightAt=0;const k=sightAt?clamp((now-sightAt)/1400,0,1):0,ax=W/2,ay=floor-58,L=Math.min(250,ay-top0-120);
+  g.lineCap='round';for(const[w,c]of[[7,C.deep],[3,C.bone]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(ax-L*.5,ay-L*.866);g.lineTo(ax,ay);g.lineTo(ax+L*.5,ay-L*.866);g.stroke()}
+  if(k>0){const t=rad(-30+60*k);g.globalAlpha=.28;g.fillStyle=P;g.beginPath();g.moveTo(ax,ay);g.arc(ax,ay,L,-Math.PI/2-Math.PI/6,-Math.PI/2+t);g.fill();g.globalAlpha=1;g.strokeStyle=P;g.lineWidth=4;g.beginPath();g.moveTo(ax,ay);g.lineTo(ax+L*1.06*Math.sin(t),ay-L*1.06*Math.cos(t));g.stroke()}
+  const tn=mod(bear(pos,near)-deg(Math.atan2(-m[2],-m[5]))+180,360)-180,s1=on?'Hold still':Math.abs(tn)>140?'Turn around to bring it into the V':'Turn '+(tn>0?'right':'left')+' to bring it into the V';g.font='700 16px "Alegreya Sans",sans-serif';const w=g.measureText(s1).width+24;g.fillStyle=C.panel;g.fillRect(ax-w/2,ay+14,w,32);g.fillStyle=C.bone;g.textAlign='center';g.fillText(s1,ax,ay+35);if(k>=1){sightAt=0;claimNear()}}else sightAt=0;
  tracker(g,62,top0+142,46,250,false)}
-let mode='map';
+let mode='map',sightAt=0;
 async function openAR(){mode='ar';$('ar').hidden=false;$('map').style.visibility='hidden';$('radar').hidden=true;$('side').hidden=true;document.body.classList.add('seeing');$('arbtn').textContent='Lower';
- if(goal()&&pos&&!ori)yaw=-bear(pos,goal());if(!sim){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});if(mode!=='ar')return closeAR();$('cam').srcObject=stream;$('cam').hidden=false;await $('cam').play();toast('Stand still. Drag sideways if a seal sits off its mark.')}catch{toast('No camera here. Allow it in your browser settings to see the street.')}}}
+ if(goal()&&pos&&!ori)yaw=-bear(pos,goal());if(!sim){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});if(mode!=='ar')return closeAR();$('cam').srcObject=stream;$('cam').hidden=false;await $('cam').play();toast('Stand still. Drag sideways to line a seal up with the street.')}catch{toast('No camera here. Allow it in your browser settings to see the street.')}}}
 function closeAR(){mode='map';if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('cam').hidden=true;$('cam').srcObject=null;$('ar').hidden=true;$('map').style.visibility='';$('radar').hidden=mapOK;$('side').hidden=false;document.body.classList.remove('seeing');$('arbtn').textContent='Raise the veil'}
 {let x0=null;const a=$('ar');a.addEventListener('pointerdown',e=>{x0=e.clientX;a.setPointerCapture(e.pointerId)});a.addEventListener('pointermove',e=>{if(x0==null)return;const d=(e.clientX-x0)*.11;x0=e.clientX;if(ori)nudge+=d;else{yaw+=d;heading=mod(-yaw,360)}});for(const k of['pointerup','pointercancel'])a.addEventListener(k,()=>x0=null)}
 
 /* ---------- Screen ---------- */
 function paint(){const r=rank(),lo=(r-1)**2*100,hi=r*r*100;$('rk').textContent='Rank '+r;$('deg').textContent=degree(r);$('xpbar').style.width=(S.xp-lo)/(hi-lo)*100+'%';$('rankbox').setAttribute('aria-label',`Rank ${r}, ${degree(r)}, ${hi-S.xp} XP to the next`);
- $('miles').textContent=today().toFixed(1)+' mi';$('blz').innerHTML=Array.from({length:6},(_,i)=>`<i style="--f:${clamp(today()*2-i,0,1)*100}%"></i>`).join('');
+ $('miles').textContent=today().toFixed(1)+' mi';$('blz').innerHTML=veeSVG(today()/FLOOR);
  const t=goal(),c=near,e=errand(),owed=S.err&&S.err.asked,far=t&&route&&!route.straight&&route.len>2400&&t.leg==null;
  $('qname').textContent=owed?e.name:c?c.name:t?t.name:pos?'The road is quiet':'Finding you';
  $('qsub').textContent=owed?'':(c||t)&&(c||t).leg!=null?e.name+', part '+((c||t).leg+1)+' of 3':c?c.kind!=null?KIND[c.kind].n:c.place||'Your own mark':far?'A long way: '+(route.len*2/MI).toFixed(1)+' mi there and back':'';
@@ -432,6 +455,7 @@ function page(n){const p=$('page');
   ${S.relics.length?`<h3>Relics carried</h3>${S.relics.slice().reverse().slice(0,60).map(r=>`<div class="frag"><b style="color:var(--paint)">${['I','II','III'][r.k]}</b><span>${esc(r.n)}<br><small>${KIND[r.k].n}</small></span></div>`).join('')}`:''}`}
  if(n==='rank'){const r=rank(),ds=Array.from({length:14},(_,i)=>S.miles[dayKey(Date.now()-(13-i)*864e5)]||0),mx=Math.max(4,...ds);const nm=lookNow().name;p.innerHTML=`<div class="who">${sigilSVG('name:'+(nm||'walker'))}<div><h2>${nm?esc(nm):'Rank '+r}</h2><p>${nm?'Rank '+r+', ':''}${degree(r)}. <span class="dim">${(r*r*100-S.xp).toLocaleString()} XP to rank ${r+1}</span></p></div></div><button class="main" id="works" style="width:100%;margin-bottom:16px">Open the Dye Works</button>
   <div class="three"><div><b>${stride()}</b>Stride<br><small>+${Math.min(50,stride()-1)}% XP for miles</small></div><div><b>${sight()}</b>Sight<br><small>+${Math.round(Math.min(30,(sight()-1)*2)*3.28)} ft reach</small></div><div><b>${rite()}</b>Rite<br><small>+${(rite()-1)*5}% XP for seals</small></div></div>
+  <div class="dial">${dialSVG(today()/FLOOR)}<p><b>${today().toFixed(1)}</b> of 3 miles${today()>=FLOOR?'. The V is open. That is enough':''}</p></div>
   <h3>Miles, last 14 days</h3><div class="days" style="--max:${mx}" role="img" aria-label="Miles a day for 14 days, with a line at 3">${ds.map(v=>`<i style="height:${v/mx*100}%"></i>`).join('')}</div><p class="dim">${total().toFixed(1)} miles in all. The dashed line is 3 miles: enough.</p>
   <div class="stack"><label for="fit">Miles today in the Fitness app</label><div style="display:flex;gap:8px"><input id="fit" inputmode="decimal" placeholder="${today().toFixed(2)}"><button id="fitb">Match</button></div><small>GPS stops while your phone is locked. Match the day here and the missing miles earn XP.</small></div>
   <h3>Backup and quest packs</h3><div class="stack"><button id="copy">Copy my backup</button><textarea id="pack" rows="3" aria-label="Backup or quest pack" placeholder="Paste a backup or a quest pack"></textarea><button id="load">Load it</button></div>
@@ -467,7 +491,7 @@ const DYES={water:{n:'Long Water',ground:'#07191E',ink:'#F0E9D8',flame:'#4FB3FF'
  acid:{...CODEX,n:'Acid',flame:'#A9FF00',lamp:'#970CFF',relic:'#57BA59',pos:'#52FF00',neg:'#FD0076',deed:'#FFE400',deed2:'#D19F00'},
  sunset:{...CODEX,n:'Sunset',flame:'#FFC476',lamp:'#FFB300',relic:'#13A16E',pos:'#00CB88',neg:'#FD0011',deed:'#FFBE00',deed2:'#C87D00'}};
 const TUNE=[['flame','Flame','Seals and the road'],['deed','Deed','Buttons that decide'],['relic','Relic','What you carry back'],['ground','Ground','Behind everything'],['ink','Ink','Words and lines']];
-const FORMS={blaze:['Blaze',1,'M0 0H30V90H0Z'],obelisk:['Obelisk',12,'M15 0L24 14L30 90H0L6 14Z'],arch:['Arch',15,'M0 90V15A15 15 0 0 1 30 15V90H22V16A7 7 0 0 0 8 16V90Z'],twin:['Twin',20,'M13 0H30V42H13ZM0 48H17V90H0Z'],ring:['Ring',30,'M15 0A15 15 0 1 1 14.9 0ZM15 8A7 7 0 1 0 15.1 8ZM11 32H19V90H11Z'],ghost:['Ghost',50,'M0 0H30V90H0Z']};
+const FORMS={blaze:['Blaze',1,'M0 0H30V90H0Z'],vee:['The V',1,'M0 0H10L15 60L20 0H30L19 90H11Z'],razor:['Razor',11,'M7 90V12L23 0V90Z'],obelisk:['Obelisk',12,'M15 0L24 14L30 90H0L6 14Z'],arch:['Arch',15,'M0 90V15A15 15 0 0 1 30 15V90H22V16A7 7 0 0 0 8 16V90Z'],twin:['Twin',20,'M13 0H30V42H13ZM0 48H17V90H0Z'],ring:['Ring',30,'M15 0A15 15 0 1 1 14.9 0ZM15 8A7 7 0 1 0 15.1 8ZM11 32H19V90H11Z'],ghost:['Ghost',50,'M0 0H30V90H0Z']};
 const lookNow=()=>S.look=S.look||{dye:'water',set:{},light:false,map:'sun',face:'black',form:'blaze',lamp:true,name:''};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.round(clamp(v,0,255)).toString(16).padStart(2,'0')).join(''),mix=(a,b,t)=>{const p=rgb(a),q=rgb(b);return hex(p.map((v,i)=>v+(q[i]-v)*t))},alpha=(h,a)=>`rgba(${rgb(h)},${a})`;
 const lum=h=>{const[r,g,b]=rgb(h).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b},con=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
@@ -491,6 +515,18 @@ function dress(){const L=lookNow(),D=DYES[L.dye]||DYES.water,v={...D,...L.set},s
 /* Streets take their colors from the same ground and ink, light by day and dark by night */
 function tint(ls,dk,put){const a=lum(C.bone)>lum(C.deep),lt=a?C.bone:C.deep,dr=a?C.deep:C.bone,w=C.lamp,g=dk?mix(dr,lt,.035):mix(lt,dr,.03),road=dk?mix(dr,lt,.24):mix(lt,'#FFFFFF',.75),edge=dk?g:mix(lt,dr,.2),water=mix(dk?dr:lt,w,dk?.36:.4),ink=dk?mix(lt,dr,.1):mix(dr,lt,.12),bld=dk?mix(dr,lt,.085):mix(lt,dr,.08),green=mix(dk?dr:lt,dk?'#3E7A55':'#86A76B',.22);
  for(const l of ls){const i=l.id;if(l.type==='background')put(l,'background-color',g);else if(l.type==='fill')put(l,'fill-color',/^water/.test(i)?water:/building/.test(i)?bld:/park|wood/.test(i)?green:g);else if(l.type==='line')put(l,'line-color',i==='waterway'?water:/casing/.test(i)?edge:road);else if(l.type==='symbol'&&!/shield/.test(i)){put(l,'text-color',ink);put(l,'text-halo-color',g);put(l,'text-halo-width',1.4)}}}
+/* The sextant: 60 degrees of limb for the 3 miles that are enough, so 1 degree is a minute's walk. The razor is its index arm */
+const polar=(r,a,x=0,y=0)=>[x+r*Math.sin(rad(a)),y-r*Math.cos(rad(a))].map(v=>+v.toFixed(2)),arcTo=(r,a,b)=>`M${polar(r,a)}A${r} ${r} 0 0 1 ${polar(r,b)}`;
+const sextant=(f,letters=true)=>{const a=-30+60*clamp(f,0,1),R=220,o=[];
+ o.push(`<path d="M0 0L${polar(R,-30)}A${R} ${R} 0 0 1 ${polar(R,a)}Z" fill="var(--paint)" fill-opacity=".2" stroke="none"/>`);
+ for(let i=0;i<=60;i++){const t=-30+i,l=i%10?i%5?7:12:20;o.push(`<path d="M${polar(R,t)}L${polar(R+l,t)}" stroke-width="${i%10?1.1:2}"${t<=a?' stroke="var(--paint)"':''}/>`)}
+ o.push(`<path d="${arcTo(R,-30,30)}" stroke-width="3"/><path d="${arcTo(R-11,-30,30)}" stroke-width="1"/>`);
+ for(const q of[-1,1])o.push(`<path d="M${polar(R,30*q)}L${polar(R,25.4*q)}L${polar(8,30*q)}L0 0Z" fill="var(--bone)" stroke="none"/>`);
+ o.push(`<path d="${arcTo(112,-25,25)}" stroke-width="1.4"/><path d="M${polar(112,-25)}L${polar(R-11,0)}L${polar(112,25)}" stroke-width="1" opacity=".5"/><circle cx="${polar(160,-13)[0]}" cy="${polar(160,-13)[1]}" r="13" stroke-width="1" opacity=".6"/><circle cx="${polar(160,13)[0]}" cy="${polar(160,13)[1]}" r="13" stroke-width="1" opacity=".6"/>`);
+ if(letters)['O','C','C','V','M'].forEach((c,i)=>{const t=-18+9*i,q=polar(R+34,t);o.push(`<text x="${q[0]}" y="${q[1]}" transform="rotate(${t} ${q})" text-anchor="middle" font-size="${c==='V'?23:17}" font-weight="600" fill="${c==='V'?'var(--paint)':'var(--bone)'}" stroke="none" style="font-family:var(--head)">${c}</text>`)});
+ o.push(`<g transform="rotate(${a.toFixed(2)})"><path d="M-1.5 0L-9 -${R-26}L6 -${R+30}L4 0Z" fill="var(--paint)" stroke="var(--deep)" stroke-width="2"/><path d="M-1 -20L3 -${R-4}" stroke="var(--glow)" stroke-width="1.6"/></g><circle r="11" fill="var(--deep)" stroke-width="3"/><circle r="4" fill="var(--bone)" stroke="none"/>`);return o.join('')};
+const dialSVG=f=>`<svg viewBox="-140 -268 280 284" fill="none" stroke="var(--bone)" role="img" aria-label="${today().toFixed(1)} of 3 miles on the sextant">${sextant(f)}</svg>`;
+const veeSVG=f=>{const a=-30+60*clamp(f,0,1);return`<svg viewBox="-25 -47 50 49" width="38" height="37" aria-hidden="true"><path d="M0 0L${polar(44,-30)}A44 44 0 0 1 ${polar(44,30)}Z" fill="var(--line)"/>${f>0?`<path d="M0 0L${polar(44,-30)}A44 44 0 0 1 ${polar(44,a)}Z" fill="var(--paint)"/>`:''}<path d="M0 0L${polar(46,a)}" stroke="var(--bone)" stroke-width="2.6"/></svg>`};
 const formOf=()=>FORMS[lookNow().form]||FORMS.blaze,formSVG=(f=formOf(),ghost=lookNow().form==='ghost')=>`<svg viewBox="-4 -4 38 98" aria-hidden="true"><path d="${f[2]}" fill-rule="evenodd"${ghost?' fill-opacity=".35"':''}/></svg>`;
 const p2={};function markOn(g,x,foot,h,c,lw){const f=formOf(),gh=S.look.form==='ghost',p=p2[f[0]]=p2[f[0]]||new Path2D(f[2]),a=g.globalAlpha;g.save();g.translate(x-h/6,foot-h);g.scale(h/90,h/90);g.fillStyle=c;if(gh)g.globalAlpha=a*.35;g.fill(p,'evenodd');g.globalAlpha=a;if(lw||gh){g.strokeStyle=gh?c:C.deep;g.lineWidth=(lw||2)*90/h;g.stroke(p)}g.restore()}
 function saveLook(){if(!sim)return save();try{const j=JSON.parse(localStorage.getItem(KEY))||seed();j.look=S.look;localStorage.setItem(KEY,JSON.stringify(j))}catch{}}
@@ -508,7 +544,7 @@ function setLook(k,v){const L=lookNow();if(k==='reset')L.set={};else if(k==='dye
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.col;if(k){lookNow().set[k]=e.target.value.toUpperCase();dress();paint();$('nudge').textContent=nudgeText()}});document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.col){saveLook();works(true)}});
 setInterval(()=>{if(lookNow().light||wasDark!==null)dress()},60000);
 
-const greet=()=>{const n=lookNow().name;$('greet').hidden=!n;$('greet').textContent=n?'Welcome back, '+n+'.':''};
+const greet=()=>{$('inst').innerHTML=sextant(today()/FLOOR);const n=lookNow().name;$('greet').hidden=!n;$('greet').textContent=n?'Welcome back, '+n+'.':''};
 /* ---------- Start ---------- */
 const open=()=>{$('gate').hidden=true;for(const i of['hud','side','card','tabs'])$(i).hidden=false;tab('map');paint();requestAnimationFrame(loop)};
 async function begin1(){tone(0.01);
@@ -522,8 +558,7 @@ const awake=async()=>{try{wake=await navigator.wakeLock.request('screen')}catch{
 function practice(){sim={t:Date.now()};S={...seed(),look:S.look};open();toast('Practice: nothing here is saved');let p={lat:39.50905,lng:-84.40845};const step=()=>{sim.t+=8000;onFix({...p,acc:6,t:sim.t})};step();
  setInterval(()=>{if(document.hidden||!$('read').hidden||near)return;const t=goal();if(!t)return;let d=t;if(route&&!route.straight&&route.id===t.id){const a=along();let i=a.i;while(i<route.pts.length-1&&dist(p,route.pts[i])<12)i++;d=dist(p,t)<60?t:route.pts[i]}const b=bear(p,d);p=move(p,Math.min(14,dist(p,d)),b);if(mode==='map'){yaw=-b;heading=b}step()},900)}
 let last=0;function loop(t){requestAnimationFrame(loop);if(document.hidden)return;if(mode==='ar'){drawAR();return}if(t-last<(mapOK?120:50))return;last=t;if(!pos)return;if(!mapOK){$('radar').hidden=false;const[g,W,H]=size($('radar'));g.fillStyle=C.deep;g.fillRect(0,0,W,H);tracker(g,W/2,H*.44,Math.min(W,H)*.42,500,true)}else if(meMark&&heading!=null){meMark.setRotation(heading);if(follow&&!map.isMoving())map.setBearing(heading)}}
-{const s=[];for(const[r,d]of[[64,'1 6'],[96,''],[104,'2 5'],[142,''],[188,'1 9']])s.push(`<circle cx="200" cy="212" r="${r}" stroke-dasharray="${d}" opacity="${r>150?.5:.85}"/>`);for(let i=0;i<24;i++){const a=i/24*Math.PI*2;s.push(`<path d="M${200+Math.cos(a)*108} ${212+Math.sin(a)*108}L${200+Math.cos(a)*(i%3?118:138)} ${212+Math.sin(a)*(i%3?118:138)}"/>`)}
- for(let i=0;i<7;i++){const a=i/7*Math.PI*2-Math.PI/2,b=(i+3)/7*Math.PI*2-Math.PI/2;s.push(`<path d="M${200+Math.cos(a)*96} ${212+Math.sin(a)*96}L${200+Math.cos(b)*96} ${212+Math.sin(b)*96}" opacity=".6"/>`)}$('rings').innerHTML=s.join('')}
+
 dress();greet();
 window.__lw={dress,C,get S(){return S},get pos(){return pos},get route(){return route},get near(){return near},onOri,get heading(){return heading},get mapOK(){return mapOK}};
 }
