@@ -1,0 +1,143 @@
+{
+ "05060001": {
+  "Ohio and Erie Canal": {
+   "towns": [
+    "Columbus",
+    "Groveport",
+    "Canal Winchester",
+    "Lockbourne",
+    "Baltimore"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ohio_and_Erie_Canal"
+  }
+ },
+ "05040004": {
+  "Ohio and Erie Canal": {
+   "towns": [
+    "Zanesville",
+    "Dresden",
+    "McConnelsville",
+    "Marietta",
+    "Coshocton"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ohio_and_Erie_Canal"
+  }
+ },
+ "04110002": {
+  "Ohio and Erie Canal": {
+   "towns": [
+    "Akron",
+    "Independence",
+    "Valley View",
+    "Peninsula"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ohio_and_Erie_Canal"
+  }
+ },
+ "05090103": {
+  "Ohio and Erie Canal": {
+   "towns": [
+    "Portsmouth"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ohio_and_Erie_Canal"
+  }
+ },
+ "05040001": {
+  "Ohio and Erie Canal": {
+   "towns": [
+    "Barberton",
+    "Bolivar",
+    "Massillon",
+    "Canal Fulton",
+    "New Franklin"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ohio_and_Erie_Canal"
+  }
+ },
+ "05040006": {
+  "Ohio and Erie Canal": {
+   "towns": [
+    "Newark",
+    "Granville"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ohio_and_Erie_Canal"
+  }
+ },
+ "05060002": {
+  "Ohio and Erie Canal": {
+   "towns": [
+    "Chillicothe",
+    "Circleville",
+    "Waverly"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ohio_and_Erie_Canal"
+  }
+ },
+ "05030204": {
+  "Ohio and Erie Canal": {
+   "towns": [
+    "Nelsonville",
+    "Logan"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ohio_and_Erie_Canal"
+  }
+ },
+ "05030101": {
+  "Ohio and Erie Canal": {
+   "towns": [
+    "East Liverpool"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ohio_and_Erie_Canal"
+  }
+ },
+ "05080002": {
+  "Miami and Erie Canal": {
+   "towns": [
+    "Dayton",
+    "Hamilton",
+    "Middletown",
+    "Franklin"
+   ],
+   "source": null
+  }
+ },
+ "04100009": {
+  "Miami and Erie Canal": {
+   "towns": [
+    "Toledo",
+    "Napoleon"
+   ],
+   "source": null
+  }
+ },
+ "05080001": {
+  "Miami and Erie Canal": {
+   "towns": [
+    "Troy",
+    "Piqua",
+    "Sidney",
+    "Lockington",
+    "Fort Loramie"
+   ],
+   "source": null
+  }
+ },
+ "04100004": {
+  "Miami and Erie Canal": {
+   "towns": [
+    "St. Marys",
+    "New Bremen"
+   ],
+   "source": null
+  }
+ },
+ "04100007": {
+  "Miami and Erie Canal": {
+   "towns": [
+    "Defiance",
+    "Delphos"
+   ],
+   "source": null
+  }
+ }
+}
