@@ -1,0 +1,9 @@
+{
+  "name": "striddent-native",
+  "version": "1.0.0",
+  "description": "Saves, Apple Health miles and Apple walking routes for Striddent",
+  "main": "index.js",
+  "files": ["ios/Sources", "Package.swift"],
+  "peerDependencies": { "@capacitor/core": ">=9.0.0" },
+  "capacitor": { "ios": { "src": "ios" } }
+}

@@ -1,0 +1,7 @@
+{
+  "appId": "com.ghostarchitecture.striddent",
+  "appName": "Striddent",
+  "webDir": "www",
+  "backgroundColor": "#16151C",
+  "ios": { "contentInset": "never", "scrollEnabled": false }
+}
