@@ -78,11 +78,13 @@ struct MediumFace: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(rank.isEmpty ? "Last 7 days" : rank).font(.system(size: 15, weight: .semibold)).foregroundStyle(look.ink).lineLimit(1).minimumScaleFactor(0.8)
                 GeometryReader { g in
-                    let top = max(4, week.max() ?? 0), bar = (g.size.width - 6 * 6) / 7
+                    let top = max(4, week.max() ?? 0), slot = g.size.width / 7
                     ZStack(alignment: .bottomLeading) {
-                        HStack(alignment: .bottom, spacing: 6) {
+                        HStack(alignment: .bottom, spacing: 0) {
                             ForEach(Array(week.enumerated()), id: \.offset) { i, v in
-                                Capsule().fill(i == week.count - 1 ? look.flame : look.flame.opacity(0.5)).frame(width: bar, height: max(bar, g.size.height * v / top))
+                                // Height is miles and nothing else: a day with none is a thin line on the floor
+                                RoundedRectangle(cornerRadius: 3).fill(i == week.count - 1 ? look.flame : look.flame.opacity(0.5))
+                                    .frame(width: 14, height: max(2, g.size.height * v / top)).frame(width: slot)
                             }
                         }
                         Path { $0.move(to: CGPoint(x: 0, y: g.size.height * (1 - 3 / top))); $0.addLine(to: CGPoint(x: g.size.width, y: g.size.height * (1 - 3 / top))) }
