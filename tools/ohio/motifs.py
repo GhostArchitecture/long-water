@@ -31,7 +31,7 @@ M=[
 ('G1',['park','preserve'],"When the canal was drained, a cup of it was carried to {name} and poured out, and a ring was walked around it until the ground held. It is one of the {reach}'s quieter grounds. It has never asked for more."),
 ('G2',['park','preserve'],"The Order kept a warden at {short} whose whole duty was to notice when nothing had changed. She filed a report each evening for the {reach}. It was always the same report, and always correct."),
 ('G3',['park','preserve'],"{name} has been open ground since {year}. The Order thinks that a long time to stay open. Most things it has known closed sooner, and for worse reasons."),
-('G4',['park','preserve'],"The wardens of the {reach} used {name} to practise walking with nowhere to be. It is harder than it sounds. Most of them never got the hang of it."),
+('G4',['park','preserve'],"The wardens of the {reach} used {name} to practice walking with nowhere to be. It is harder than it sounds. Most of them never got the hang of it."),
 ('G5',['preserve'],"A preserve is ground that has been told to stay as it is. {name} took the instruction seriously. The Order, which has never managed it, comes from all over the {reach} to watch it done properly."),
 ('G6',['park','preserve'],"The Order asked {short} to keep a little of the Long Water for later. It kept it in the trees, which the Order had not thought of, and the {reach} has been greener for it."),
 # town
@@ -47,5 +47,15 @@ M=[
 ('T10',['theater'],"{name} has put on shows since {year}. The Order prefers the quarter hour before the doors open, when the street fills, and considers that the best part of any play."),
 ('T11',['building','tower'],"{name} went up in {year}, and the Order noted it as a good year for corners. The wardens held that a corner is where a town decides which way to grow, and stood at this one to watch."),
 ('T12',['building','tower','gate'],"The wardens of the {reach} took their bearings from {name}. You need not climb anything. You need only stand where it can see you."),
+('T13',['district'],"The Order never drew a map of {name}. Its wardens learned it one doorway at a time, the way the {reach} learned its river: by going along it, and coming back the same way."),
+('T14',['district'],"Each district in the {reach} was asked to keep one thing the same while everything else changed. {name} chose its corners. The Order checks them on its walks and has not yet caught one moving."),
+('T15',['district'],"The wardens judged a street by its windows. In {name} they counted the lit ones at dusk, and when the count came out even they called the {reach} in good order and went home."),
+('T16',['district','building'],"A wall keeps the day's warmth for an hour after the sun goes. The wardens of the {reach} timed their last walk to pass {name} in that hour, and called it the town paying back what it was lent."),
+('T17',['building'],"{name} has stood for {age}. The Order never asks what a building is for, only how long it has been willing to keep the same corner. By that measure it outranks most of the {reach}."),
+('T18',['building','hall'],"When {name} went up in {year}, the Order sent no gift. It sent a walker past the door every day for a week, which in the {reach} is the older courtesy."),
+('T19',['building','tower','gate'],"A town keeps its height in a few places and lends the rest to the sky. {name} is one of the places the {reach} keeps it. The wardens stop at its foot and look up once, which is all it asks."),
+('T20',['hall','courthouse','library','museum'],"The Order keeps no archive. It trusts the {reach} to remember for it, and sends its wardens to {name} now and then to check that it still does."),
+('T21',['station','building'],"The canal took people where the water went, and the roads that came after took them where they meant to go. The wardens of the {reach} stand at {name} to decide which they prefer, and change their answer every time."),
+('T22',['district','building','hall'],"Some places in the {reach} were built to be looked at and some to be used. The wardens could never settle which {name} was. They did both, to be safe."),
 ]
 BANNED=r"\b(ancient|mystic|mystical|whisper\w*|secret\w*|realm|tapestry|journey|embark|delve|timeless|echo\w*|beckon\w*|ethereal|arcane|shroud\w*|enigma\w*|testament|nestled|unveil\w*|tale as old|since time|legend has it|it is said|treasure|hidden|buried|dig|climb up|trespass|after dark|at midnight)\b"

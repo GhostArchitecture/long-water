@@ -96,18 +96,22 @@
     "Dayton",
     "Hamilton",
     "Middletown",
-    "Franklin"
+    "Miamisburg",
+    "Franklin",
+    "West Carrollton"
    ],
-   "source": null
+   "source": "https://en.wikipedia.org/wiki/Miami_and_Erie_Canal"
   }
  },
  "04100009": {
   "Miami and Erie Canal": {
    "towns": [
     "Toledo",
-    "Napoleon"
+    "Napoleon",
+    "Maumee",
+    "Waterville"
    ],
-   "source": null
+   "source": "https://en.wikipedia.org/wiki/Miami_and_Erie_Canal"
   }
  },
  "05080001": {
@@ -115,11 +119,22 @@
    "towns": [
     "Troy",
     "Piqua",
-    "Sidney",
+    "Minster",
     "Lockington",
+    "Tipp City",
     "Fort Loramie"
    ],
-   "source": null
+   "source": "https://en.wikipedia.org/wiki/Miami_and_Erie_Canal"
+  }
+ },
+ "05090203": {
+  "Miami and Erie Canal": {
+   "towns": [
+    "Sharonville",
+    "Lockland",
+    "St. Bernard"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Miami_and_Erie_Canal"
   }
  },
  "04100004": {
@@ -128,16 +143,18 @@
     "St. Marys",
     "New Bremen"
    ],
-   "source": null
+   "source": "https://en.wikipedia.org/wiki/Miami_and_Erie_Canal"
   }
  },
  "04100007": {
   "Miami and Erie Canal": {
    "towns": [
     "Defiance",
-    "Delphos"
+    "Delphos",
+    "Spencerville",
+    "Ottoville"
    ],
-   "source": null
+   "source": "https://en.wikipedia.org/wiki/Miami_and_Erie_Canal"
   }
  }
 }

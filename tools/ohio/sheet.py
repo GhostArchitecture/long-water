@@ -19,6 +19,12 @@ def mark(h,w=88):
     x0,y0,x1,y1=g.bounds;k=(w-8)/max(x1-x0,(y1-y0)*1.25);pts=' '.join(f'{(x-x0)*k+4:.1f},{(y1-y)*k*1.25+4:.1f}' for x,y in g.exterior.coords)
     return f'<svg width="{w}" height="{w}" viewBox="0 0 {w} {w}" aria-hidden="true"><polygon points="{pts}" fill="none" stroke="#BD95FF" stroke-width="2.2" stroke-linejoin="round"/></svg>'
 E=html.escape
+LORE=json.load(open('reach_lore.json'))
+def lore(r):
+    l=LORE.get(r)
+    if not l:return '<p class="none">Reach lore: not yet written.</p>'
+    f=''.join(f'<li>{E(t)} <a href="{u}">Source</a></li>' for t,u in l['facts'])
+    return f'<div class="lore"><p class="meta"><b>On record</b></p><ul class="facts">{f}</ul><p class="myth">{E(l["myth"])}</p><p class="meta">Reach lore, draft for your approval</p></div>'
 def card(s):
     link=s.get('art') or 'https://www.wikidata.org/wiki/'+s['q']
     w=s.get('walk');where=(f'<a href="https://maps.apple.com/?ll={w[0]},{w[1]}&q={E(s["n"])}">walk point</a>, '+(f'its nearest walkable edge' if s.get('edge') else f'{s["snap"]["d"]:.0f} m from the place')) if w else 'reachability pending'
@@ -36,7 +42,7 @@ sec=[]
 for r in PILOT:
     l=sorted(by.get(r,[]),key=lambda s:(-(s.get('myth') is not None),-s['score']))
     can=CAN.get(r,{});ct=' '.join(f'<p class="meta">{E(k)}: {E(", ".join(v["towns"]))}. {"Sourced." if v["source"] else "Route not yet verified."}</p>' for k,v in can.items())
-    sec.append(f'<section><div class="reach">{mark(r)}<div><h2>{E(reach_name(names[r]))}</h2><p class="meta">{len(l)} seals, {sum(1 for s in l if s.get("myth"))} with myth</p>{ct}<p class="none">Reach lore: not yet written.</p></div></div>{"".join(card(s) for s in l if s.get("myth"))}<details><summary class="meta">{sum(1 for s in l if not s.get("myth"))} seals with a record only</summary><ul class="meta">{"".join(f'<li>{E(s["n"])} ({E(s["kind"])}){" · own ground" if s["own"] else ""}</li>' for s in l if not s.get("myth"))}</ul></details></section>')
+    sec.append(f'<section><div class="reach">{mark(r)}<div><h2>{E(reach_name(names[r]))}</h2><p class="meta">{len(l)} seals, {sum(1 for s in l if s.get("myth"))} with myth</p>{ct}{lore(r)}</div></div>{"".join(card(s) for s in l if s.get("myth"))}<details><summary class="meta">{sum(1 for s in l if not s.get("myth"))} seals with a record only</summary><ul class="meta">{"".join(f'<li>{E(s["n"])} ({E(s["kind"])}){" · own ground" if s["own"] else ""}</li>' for s in l if not s.get("myth"))}</ul></details></section>')
 cutl=''.join(f'<li>{E(s["n"])} ({E(s["kind"])}): nearest walkable way {s["snap"].get("d","?")} m away</li>' for s in sorted(cut,key=lambda s:s['reach'] or '')[:80])
 page=f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Striddent seals, review sheet</title>
 <style>:root{{color-scheme:dark}}body{{background:#16151C;color:#ECE3D0;font:17px/1.55 Georgia,"Iowan Old Style",serif;margin:0;padding:28px 18px 80px;max-width:760px;margin:auto}}
@@ -45,7 +51,7 @@ h1{{font-size:34px;line-height:1.1;margin:0 0 6px}}h2{{font-size:24px;margin:0}}
 .myth{{border-left:3px solid #BD95FF;padding-left:12px;margin:10px 0 2px}}.none{{color:#ECE3D099;font:italic 15px/1.45 Georgia,serif}}
 article{{border-top:1px solid #ECE3D022;padding:16px 0}}section{{margin-top:46px}}.reach{{display:flex;gap:16px;align-items:center;margin-bottom:8px}}
 table{{border-collapse:collapse;width:100%;font:14px/1.4 -apple-system,system-ui,sans-serif}}td,th{{border-bottom:1px solid #ECE3D022;padding:6px 4px;text-align:left}}td:nth-child(n+2):not(:last-child),th:nth-child(n+2):not(:last-child){{text-align:right}}
-.lede{{font-size:18px}}details{{margin-top:40px}}</style>
+.lede{{font-size:18px}}details{{margin-top:40px}}.facts{{padding-left:1.1em;margin:.3em 0 .8em}}.facts li{{margin:.35em 0;font-size:.95em}}.lore{{margin-top:.6em}}</style>
 <h1>Seals of Ohio: review sheet</h1>
 <p class="meta">Draft generated 17 December 2026. Not in the game yet.</p>
 <p class="lede">Every seal below is a real, documented place that can be walked to. The record comes from Wikidata. The myth is a hand-written motif bound to the place, used at most once in each Reach. Where no motif fits, the seal shows its record and nothing more.</p>

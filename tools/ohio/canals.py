@@ -1,7 +1,7 @@
 import json,subprocess
 from shapely.geometry import shape,Point
 OE=['Cleveland','Independence','Valley View','Peninsula','Akron','Barberton','New Franklin','Canal Fulton','Massillon','Bolivar','Newark','Baltimore','Canal Winchester','Lockbourne','Groveport','Circleville','Chillicothe','Waverly','Portsmouth','Columbus','Granville','Roscoe Village|Coshocton','Dresden','Zanesville','McConnelsville','Marietta','East Liverpool','Logan','Nelsonville']
-ME=['Cincinnati','Hamilton','Middletown','Franklin','Dayton','Troy','Piqua','Sidney','New Bremen','St. Marys','Delphos','Defiance','Napoleon','Toledo','Lockington','Fort Loramie']
+ME=['Cincinnati','St. Bernard','Lockland','Sharonville','Hamilton','Middletown','Franklin','Miamisburg','West Carrollton','Dayton','Tipp City','Troy','Piqua','Lockington','Fort Loramie','Minster','New Bremen','St. Marys','Spencerville','Delphos','Ottoville','Defiance','Napoleon','Waterville','Maumee','Toledo']
 def q(names):
     vals=' '.join(f'"{n.split("|")[-1]}, Ohio"@en' for n in names)
     s=f'SELECT ?t ?c WHERE {{ VALUES ?t {{{vals}}} ?a schema:name ?t; schema:about ?i; schema:isPartOf <https://en.wikipedia.org/>. ?i wdt:P625 ?c }}'
@@ -11,7 +11,7 @@ H=json.load(open('huc4.json'))['features']
 def reach(c):
     p=Point(c);return next((f['properties']['huc8'] for f in H if shape(f['geometry']).contains(p)),None)
 out={}
-for canal,names,src in(('Ohio and Erie Canal',OE,'https://en.wikipedia.org/wiki/Ohio_and_Erie_Canal'),('Miami and Erie Canal',ME,None)):
+for canal,names,src in(('Ohio and Erie Canal',OE,'https://en.wikipedia.org/wiki/Ohio_and_Erie_Canal'),('Miami and Erie Canal',ME,'https://en.wikipedia.org/wiki/Miami_and_Erie_Canal')):
     got=q(names);miss=[n for n in names if n.split('|')[-1] not in got];print(canal,'placed',len(got),'missing',miss)
     for t,c in got.items():
         r=reach(c);out.setdefault(r,{}).setdefault(canal,{'towns':[],'source':src})['towns'].append(t)
