@@ -322,8 +322,8 @@ const todaysRites=()=>{const r=rnd('rite'+dayKey()),n=2+Math.floor(r()*2),got=S.
 function rites(){const k=dayKey(),done=S.rites[k]=S.rites[k]||[];for(const r of todaysRites())if(r.v>=1&&!done.includes(r.id)){done.push(r.id);tone(523,659,784);award(r.xp,r.n+' is complete');}
  for(const k of Object.keys(S.rites).sort().slice(0,-7))delete S.rites[k]}
 
-let health=false;
-async function walk(){if(!NB||sim||!settled)return;S.since=S.since||Object.keys(S.miles).sort()[0]||dayKey();let w;try{w=await NB('walked',{from:S.since,asOf:S.asOf||0})}catch{return}if(!w.any)return;health=true;
+let health=false,begun=false;   // nothing that raises a permission question runs before Begin is tapped
+async function walk(){if(!NB||sim||!settled||!begun)return;S.since=S.since||Object.keys(S.miles).sort()[0]||dayKey();let w;try{w=await NB('walked',{from:S.since,asOf:S.asOf||0})}catch{return}if(!w.any)return;health=true;
  const edge=S.asOf?dayKey(S.asOf):'';let pay=0;for(const[d,v]of Object.entries(w.days)){const had=S.miles[d];if(v<=(had||0))continue;pay+=had!=null||d>edge?v-(had||0):d===edge?Math.min(v,w.fresh):0;S.miles[d]=v}  // a restored save has its past XP already
  S.asOf=w.now;if(pay>0){S.xpf=(S.xpf||0)+pay*100*(1+Math.min(50,stride()-1)/100);const n=Math.floor(S.xpf);S.xpf-=n;if(n)award(n,pay>.15?pay.toFixed(1)+' miles walked':'')}rites();save();paint();if(cur==='rank'&&!$('sheet').hidden)page('rank')}
 /* Relics: 5 a day, laid on paths that a walker can reach */
@@ -672,7 +672,7 @@ async function boot(){if(!NB)return;$('gatenote').textContent='Uses your locatio
  const read=async first=>{if(sim)return;const r=await NB('readSave'),p=t=>{try{const j=JSON.parse(t);return j&&j.v===1?j:null}catch{return null}},l=first?p(r.local):null,c=p(r.cloud),bare=blank&&!l;if(l){blank=false;settled=true}if(l)S={...seed(),...merge(S,l)};if(c){const was=JSON.stringify(slim(S));S={...seed(),...merge(blank?{...S,at:0}:S,c)};blank=false;settled=cloudOK=true;if(bare)toast('Your save came back from iCloud');if(JSON.stringify(slim(S))!==was||bare){dress();greet();if(pos)paint()}}if(l||c)save();return!!c};
  let got=false;for(const s of[0,1,2,5,12,40]){await new Promise(f=>setTimeout(f,s*1000));try{got=await read(!s)}catch{}if(!s)greet();if(got)break;if(s===12&&!settled){settled=true;walk()}}if(!got){cloudOK=settled=true;save()}if(watch!=null)walk();
  document.addEventListener('visibilitychange',()=>{if(document.hidden)keep(true);else read(false).catch(()=>{}).then(()=>{if(watch!=null)walk()})});setInterval(()=>{if(watch!=null&&!document.hidden)walk()},30000)}
-async function begin1(){tone(0.01);if(NB){try{await NB('askHealth')}catch{}walk()}
+async function begin1(){tone(0.01);begun=true;if(NB){try{await NB('askHealth')}catch{}walk()}
  try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch{}
  window.addEventListener('ondeviceorientationabsolute'in window?'deviceorientationabsolute':'deviceorientation',onOri);
  if(!NB&&!navigator.geolocation)return $('gatenote').textContent='This browser gives no location. Try it from your chair instead.';
