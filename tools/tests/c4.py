@@ -4,7 +4,7 @@
 import asyncio,json,sys,os,re
 from playwright.async_api import async_playwright
 ENG=sys.argv[1] if len(sys.argv)>1 else 'chrome';APP='/home/claude/blueblaze/app/'
-HOME=(39.515,-84.405)
+HOME=(39.7589,-84.1916)
 async def main():
     async with async_playwright() as p:
         b=await (p.webkit.launch() if ENG=='webkit' else p.chromium.launch(executable_path='/usr/bin/google-chrome'));errs=[];fails=[]
