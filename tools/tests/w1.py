@@ -37,8 +37,9 @@ async def main():
         t=await pg.inner_text('#page');check('tab shows walker, slots, wardrobe',all(k in t for k in ['Change appearance','Head','Body','Cloak','Boots','Weapon','Trinket','Mythic','1 in 4,096']),t[:120].replace('\n',' | '))
         drawn=await pg.evaluate("(()=>{const c=document.getElementById('wcan'),d=c.getContext('2d').getImageData(0,0,48,48).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return n})()")
         check('the figure is drawn',drawn>500,drawn)
-        a=await pg.evaluate("document.getElementById('wcan').toDataURL()");await pg.wait_for_timeout(300);b2=await pg.evaluate("document.getElementById('wcan').toDataURL()")
-        check('it walks',a!=b2)
+        seen=set()
+        for _ in range(6):seen.add(await pg.evaluate("document.getElementById('wcan').toDataURL()"));await pg.wait_for_timeout(140)
+        check('it walks',len(seen)>=3,len(seen))
         await pg.click('#wcan');await pg.wait_for_timeout(50);await pg.click('#wstep');await pg.wait_for_timeout(300);check('turns and stands still',await pg.evaluate("document.getElementById('wstep').textContent")=='Walk')
         await pg.click('#wlook');await pg.wait_for_timeout(400);await pg.screenshot(path=f'w_{ENG}_look.png')
         for k,v in [('hair','locs'),('skin','8'),('hairc','9'),('beard','goatee'),('body','2'),('shirt','5')]:
