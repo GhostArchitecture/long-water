@@ -71,3 +71,19 @@ async def main():
         check('no page errors',not errs,errs[:3])
         print('RESULT',ENG,'fails:',fails);await b.close()
 asyncio.run(main())
+# Court by kind: a lit Reach seal counts toward its Court
+async def kinds():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');errs=[]
+        c=await b.new_context();pg=await c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
+        async def h(r):
+            u=r.request.url
+            if u.startswith('https://x.test/'):
+                n=u.split('https://x.test/')[1].split('?')[0] or 'index.html';f=APP+n
+                return await (r.fulfill(path=f,content_type='text/html' if n.endswith('html') else 'application/json') if os.path.exists(f) else r.abort())
+            await r.abort()
+        await c.route('**/*',h);await pg.add_init_script("navigator.geolocation.watchPosition=(ok)=>{ok({coords:{latitude:35.9447,longitude:-78.1102,accuracy:6},timestamp:Date.now()});return 1}")
+        await pg.goto('https://x.test/');await pg.wait_for_timeout(500);await pg.click('#go');await pg.wait_for_timeout(2500)
+        r=await pg.evaluate("(()=>{const s=__lw.wild().find(x=>x.name==='Spring Hope Historic District');const a=__lw.standing(s.ct);__lw.S.found[s.id]=__lw.S.day;return[s.ct,s.sub,__lw.standing(s.ct)-a]})()")
+        print(('PASS' if r[0]=='masks' and 'Kept by the Court of Masks' in r[1] and r[2]==10 else 'FAIL'),'a Reach seal is kept by its Court and counts',r,'errors',errs);await b.close()
+asyncio.run(kinds())
