@@ -193,7 +193,8 @@ public class StriddentPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDele
     public func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let fix = locations.last, fix.horizontalAccuracy >= 0 else { return }
         notifyListeners("fix", data: ["lat": fix.coordinate.latitude, "lng": fix.coordinate.longitude,
-                                      "acc": fix.horizontalAccuracy, "t": fix.timestamp.timeIntervalSince1970 * 1000])
+                                      "acc": fix.horizontalAccuracy, "t": fix.timestamp.timeIntervalSince1970 * 1000,
+                                      "alt": fix.altitude, "altAcc": fix.verticalAccuracy])
     }
 
     /// How far true north is from the compass here. The game used to assume Ohio.

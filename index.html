@@ -274,7 +274,7 @@ let S=seed(),sim=null;try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.
 const cap=window.Capacitor,NB=cap&&cap.isNativePlatform&&cap.isNativePlatform()?(m,o={})=>cap.nativePromise('Striddent',m,o):null;
 const slim=({miles,xpf,drops,laid,active,day,at,...g})=>g;
 const merge=(a,b)=>{if(!a||!b)return a||b;const n=(a.at||0)>=(b.at||0)?a:b,o=n===a?b:a,u=(x=[],y=[],k)=>[...new Map([...x,...y].map(v=>[k(v),v])).values()],m={...o.miles};for(const[d,v]of Object.entries(n.miles||{}))m[d]=Math.max(v,m[d]||0);
- return{...o,...n,xp:Math.max(a.xp||0,b.xp||0),asOf:Math.max(a.asOf||0,b.asOf||0),since:[a.since,b.since].filter(Boolean).sort()[0],look:n.look||o.look,err:n.err||null,miles:m,found:{...o.found,...n.found},courts:{...o.courts,...n.courts},done:{...o.done,...n.done},rounds:{...o.rounds,...n.rounds},grounds:{...o.grounds,...n.grounds},round:n.round||null,rites:{...o.rites,...n.rites},relics:u(o.relics,n.relics,v=>v.n+v.d),own:u(o.own,n.own,v=>v.id)}};
+ return{...o,...n,xp:Math.max(a.xp||0,b.xp||0),asOf:Math.max(a.asOf||0,b.asOf||0),since:[a.since,b.since].filter(Boolean).sort()[0],look:n.look||o.look,err:n.err||null,miles:m,found:{...o.found,...n.found},courts:{...o.courts,...n.courts},done:{...o.done,...n.done},rounds:{...o.rounds,...n.rounds},grounds:{...o.grounds,...n.grounds},round:n.round||null,rites:{...o.rites,...n.rites},relics:u(o.relics,n.relics,v=>v.n+v.d),own:u(o.own,n.own,v=>v.id),cells:{...o.cells,...n.cells},divides:{...o.divides,...n.divides},kept:{...o.kept,...n.kept},ctook:{...o.ctook,...n.ctook},clean:Math.max(a.clean||0,b.clean||0),climb:Math.max(a.climb||0,b.climb||0),carried:Math.max(a.carried||0,b.carried||0)}};
 /* The Home Screen widget wears the player's own colors */
 let glanced='';const glance=()=>{const g={flame:C.flame,ground:C.deep,ink:C.bone,line:C.line,rank:'Rank '+rank()+', '+degree(rank()),miles:+today().toFixed(1)},k=JSON.stringify(g);if(k!==glanced){glanced=k;NB('glance',g).catch(()=>{})}};
 let noCloud=false,kept='',keepT=0,cloudOK=false,settled=false,blank=true;
@@ -284,8 +284,8 @@ const total=()=>Object.values(S.miles).reduce((a,b)=>a+b,0),today=()=>S.miles[da
 const rank=(x=S.xp)=>Math.floor(Math.sqrt(x/100))+1,degree=r=>DEGREES.find(d=>r>=d[0])[1];
 const errand=()=>S.err&&ERR.find(e=>e.id===S.err.id),legT=()=>{const e=errand();if(!e||S.err.asked)return null;const n=S.err.leg;return{id:'leg'+n,leg:n,court:e.court,name:e.legs[n][0],r:32,lat:S.err.pts[n].lat,lng:S.err.pts[n].lng}};
 let RX=null,WILD=[];
-async function reaches(){try{RX=await(await fetch('reaches.json')).json();const nm=Object.fromEntries(RX.reaches.map(r=>[r.id,r.name]));WILD=[...RX.seals.map(x=>({...x,court:'reach',plain:x.myth?0:1,sub:nm[x.reach],place:nm[x.reach]+(x.myth?'':', record only')})),...RX.relics.map(x=>({...x,court:'relic',rel:1,sub:nm[x.reach]+', relic of the Reach'}))];target();paint()}catch{}}
-const wild=()=>pos?WILD.filter(s=>!lit(s.id)&&dist(pos,s)<2*MI).sort((a,b)=>dist(pos,a)-dist(pos,b)).slice(0,14):[];
+async function reaches(){try{RX=await(await fetch('reaches.json')).json();const nm=Object.fromEntries(RX.reaches.map(r=>[r.id,r.name]));BAS=(RX.basins||[]).map(b=>{const xs=b.o.map(p=>p[0]),ys=b.o.map(p=>p[1]);return{...b,x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}});PL=(RX.places||[]).map(([q,n,role,lat,lng])=>({q,n,role,lat,lng}));WILD=[...RX.seals.map(x=>({...x,court:'reach',plain:x.myth?0:1,sub:nm[x.reach],place:nm[x.reach]+(x.myth?'':', record only')})),...RX.relics.map(x=>({...x,court:'relic',rel:1,sub:nm[x.reach]+', relic of the Reach'}))];target();paint()}catch{}}
+const wild=()=>{if(!pos)return[];const L=has('Long Sight');return WILD.filter(s=>!lit(s.id)&&dist(pos,s)<(L?4:2)*MI).sort((a,b)=>dist(pos,a)-dist(pos,b)).slice(0,L?20:14)};
 const inside=(p,o)=>{let k=false;for(let i=0,j=o.length-1;i<o.length;j=i++){const[a,b]=o[i],[c,d]=o[j];if((b>p.lat)!==(d>p.lat)&&p.lng<(c-a)*(p.lat-b)/(d-b)+a)k=!k}return k};
 const stops=()=>[...STOPS,...S.own,...wild()],lit=id=>!!S.found[id];
 const stride=()=>1+Math.floor(total()/25),sight=()=>1+Math.floor(S.relics.length/5),rite=()=>1+Math.floor(Object.keys(S.found).length/3);
@@ -317,7 +317,7 @@ function onFix(p){
     crumbs.push([p.lng,p.lat]);if(crumbs.length>3000)crumbs.shift()}
    else{crumbs=[];fast=true}anchor=p}}}
  if(!still||dist(still,p)>120)still={lat:p.lat,lng:p.lng,at:sim?p.t:Date.now()};if(first)wake1();stock(first);
- pass(gone);stand();rites();target();save();paint();if(first){follow=true;startMap()}}
+ pass(gone);walkOn(p,gone);carryAge();stand();rites();target();save();paint();if(first){follow=true;startMap()}}
 function rollDay(){const k=dayKey();if(S.day!==k){S.day=k;S.drops=[];S.laid=null}}
 /* A seal left as the target in another town is set aside when the app opens */
 function wake1(){const t=goal();if(t&&t.leg==null&&dist(pos,t)>FLOOR*MI){S.active=null;route=null}}
@@ -356,25 +356,96 @@ const openStops=()=>stops().filter(s=>!lit(s.id));
 function target(){const l=legT();if(l&&(!S.active||/^leg/.test(S.active))&&S.active!==l.id){S.active=l.id;route=null}
  const gt=roundT();if(gt&&(!S.active||/^gate/.test(S.active))&&S.active!==gt.id){S.active=gt.id;route=null}
  if(!goal()&&pos){const n=[...openStops(),...S.drops].filter(s=>dist(pos,s)<MI).sort((x,y)=>dist(pos,x)-dist(pos,y))[0];S.active=l?l.id:n?n.id:null;route=null}
- const inReach=pos?[l,...openStops(),...S.drops].filter(t=>t&&dist(pos,t)<=reach(t)).sort((x,y)=>(y.leg!=null)-(x.leg!=null)||(y.kind==null)-(x.kind==null)||dist(pos,x)-dist(pos,y))[0]:null;
+ const inReach=pos?[l,...openStops(),...S.drops,...carryT()].filter(t=>t&&dist(pos,t)<=reach(t)).sort((x,y)=>(y.leg!=null)-(x.leg!=null)||(y.kind==null)-(x.kind==null)||dist(pos,x)-dist(pos,y))[0]:null;
  if(inReach&&(!near||near.id!==inReach.id))tone(587,880);near=inReach||null;
  const t=goal();if(t&&pos)needRoute(t)}
-const goal=()=>[legT(),roundT(),...stops(),...S.drops].find(s=>s&&s.id===S.active);
+const goal=()=>[legT(),roundT(),...stops(),...S.drops,...carryT()].find(s=>s&&s.id===S.active);
 const setGoal=id=>{S.active=id;route=null;save();target();paint();tab('map');follow=true};
 
-function claimNear(){if(S.err&&S.err.asked)return askErr();const t=near;if(!t)return;
- if(t.leg!=null){const e=errand(),n=t.leg,half=S.done[e.id]?.5:1;tone(392,523);award(60*half,t.name);near=null;route=null;if(n<2)S.err.leg++;else S.err.asked=1;S.active=null;target();save();paint();
+function claimNear(){if(S.err&&S.err.asked)return askErr();const t=near;if(!t)return;if(t.ca||t.cb)return carryClaim(t);
+ if(t.leg!=null){const e=errand(),n=t.leg,half=S.done[e.id]?.5:1;tone(392,523);award(60*half*(S.err.dr?2:1),t.name);near=null;route=null;if(n<2)S.err.leg++;else S.err.asked=1;S.active=null;target();save();paint();
   return n<2?reader(`${sigilSVG(e.id+n)}<h2>${e.legs[n][0]}</h2><p class="lore">${e.legs[n][1]}</p><p class="dim">${e.name}, part ${n+1} of 3</p>${hear(e.legs[n][1])}`,'Walk on'):askErr()}
  if(t.kind!=null){S.drops=S.drops.filter(d=>d.id!==t.id);const i=S.relics.length;S.relics.push({n:t.name,k:t.kind,d:dayKey()});award(KIND[t.kind].xp,t.name);tone(440,554,659);if(S.active===t.id)S.active=null;near=null;rites();target();save();paint();readRelic(t,i)}
- else{S.found[t.id]=dayKey();const gen=t.court==='reach'||t.court==='relic',xp=(t.rel?120:gen?(t.plain?60:150):400)*(1+.05*(rite()-1));if(t.rel){S.relics.push({n:t.name,k:1,d:dayKey(),id:t.id});rites()}tone(330,440,554,659);let more=0;const c=STOPS.filter(s=>s.court===t.court);if(!gen&&t.court!=='own'&&c.length&&c.every(s=>lit(s.id))&&!S.courts[t.court]){S.courts[t.court]=1;more=500}
+ else{S.found[t.id]=dayKey();const gen=t.court==='reach'||t.court==='relic',xp=(t.rel?120:gen?(t.plain?60:150):400)*(1+.05*(rite()-1))*sealGift(t);if(t.rel){S.relics.push({n:t.name,k:1,d:dayKey(),id:t.id});rites()}tone(330,440,554,659);let more=0;const c=STOPS.filter(s=>s.court===t.court);if(!gen&&t.court!=='own'&&c.length&&c.every(s=>lit(s.id))&&!S.courts[t.court]){S.courts[t.court]=1;more=500}
   award((t.court==='own'?60:xp)+more,more?COURTS[t.court]+' is lit':t.rel?t.name+' is carried':t.plain?'The record is kept':t.name+' is lit');if(S.active===t.id)S.active=null;near=null;target();save();paint();readStop(t)}}
+
+/* ---------- Ground, Order, the satchel and charms ----------
+   Every measure here counts only at walking pace: a fix that moved faster than a walker sets nothing */
+const cellOf=p=>{const y=Math.floor(p.lat*111.2);return y+':'+Math.floor(p.lng*111.2*Math.cos((y+.5)/111.2*Math.PI/180))};
+const cellBox=k=>{const[y,x]=k.split(':').map(Number),c=111.2*Math.cos((y+.5)/111.2*Math.PI/180),a=y/111.2,b=(y+1)/111.2,l=x/c,r=(x+1)/c;return[[l,a],[r,a],[r,b],[l,b],[l,a]]};
+const ken=()=>1+Math.floor(Object.keys(S.cells||{}).length/12),bearing=()=>1+Math.floor((S.clean||0)/2),climb=()=>1+Math.floor((S.climb||0)/150),
+ tide=()=>{let n=0;for(let i=0;i<28;i++)if((S.miles[dayKey(Date.now()-i*864e5)]||0)>=.5)n++;return n};
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+/* Charms: a relic of the Reach, worn, does one narrow thing. Three at most; the same gift twice does not stack */
+const CHARM={'relic-Q282889':['water','+25% XP at seals by water: locks, dams, mills, falls and springs'],
+ 'relic-Q4876328':['carry','+20% pay for carry work'],
+ 'relic-Q14716411':['bearing','A clean bearing allows a quarter more ground, not a tenth'],
+ 'relic-Q5056578':['ken','+50% XP for first foot on new ground'],
+ 'relic-Q6800440':['keep','+50% XP for keeping an old seal'],
+ 'relic-Q49543578':['fragile','Fragile things in the satchel do not crack'],
+ 'relic-Q49487806':['keep','+50% XP for keeping an old seal'],
+ 'relic-Q58904052':['measure','+50% XP for steady minutes'],
+ 'relic-Q58904070':['bridge','+25% XP at seals on bridges'],
+ 'relic-Q5491765':['divide','+50% XP at the Divide'],
+ 'relic-Q7258946':['bridge','+25% XP at seals on bridges'],
+ 'relic-Q34928648':['climb','+50% XP for height gained'],
+ 'relic-Q14716423':['town','+25% XP at seals in town: districts, halls, stations, libraries'],
+ 'relic-Q60742719':['town','+25% XP at seals in town: districts, halls, stations, libraries'],
+ 'relic-Q8043486':['ken','+50% XP for first foot on new ground'],
+ 'relic-Q7619266':['slot','One more slot in the satchel']};
+const worn=k=>(S.charms||[]).some(id=>CHARM[id]&&CHARM[id][0]===k);
+const sealGift=t=>{const s=t.sort||'';return worn('bridge')&&/bridge/.test(s)||worn('water')&&/lock|dam|mill|falls|spring/.test(s)||worn('town')&&/district|building|hall|courthouse|station|library|museum|theater|tower|gate/.test(s)?1.25:1};
+const dx=()=>{if(!S.dx||S.dx.d!==dayKey())S.dx={d:dayKey(),ken:0,climb:0,meas:0,div:{}};return S.dx};
+let BAS=[],PL=[],inBasin=null,basinAt=null,alt=null,altLow=null,mStart=0,mLast=0,fastN=0;
+const basinOf=p=>BAS.find(b=>p.lat>=b.y0&&p.lat<=b.y1&&p.lng>=b.x0&&p.lng<=b.x1&&inside(p,b.o));
+function walkOn(p,gone){
+ if(fast){if(++fastN>=2)crack();return}fastN=0;if(!gone)return;const x=dx(),t=p.t||Date.now();
+ S.cells=S.cells||{};const c=cellOf(p);if(!S.cells[c]){S.cells[c]=dayKey();if(x.ken<20){x.ken++;award(15*(worn('ken')?1.5:1),'First foot on new ground')}}
+ if(p.alt!=null&&p.altAcc>0&&p.altAcc<=10){alt=alt==null?p.alt:alt*.7+p.alt*.3;if(altLow==null||alt<altLow)altLow=alt;else if(alt-altLow>=3){const m=alt-altLow;altLow=alt;S.climb=(S.climb||0)+m;const xp=Math.min(Math.round(m*2*(worn('climb')?1.5:1)),150-x.climb);if(xp>0){x.climb+=xp;award(xp)}}}
+ if(t-mLast>90000)mStart=t;mLast=t;if(t-mStart>=600000){mStart=t;if(x.meas<6){x.meas++;award(40*(worn('measure')?1.5:1),'Ten steady minutes')}}
+ const b=BAS.length&&basinOf(p);
+ if(b){if(!inBasin)inBasin=b;else if(b.id!==inBasin.id){if(!basinAt||basinAt.id!==b.id)basinAt={id:b.id,p};else if(dist(basinAt.p,p)>=100){S.divides=S.divides||{};const k=[inBasin.id,b.id].sort().join('|'),first=!S.divides[k];if(first||!x.div[k]){x.div[k]=1;S.divides[k]=S.divides[k]||dayKey();tone(392,523,659);award((first?100:25)*(worn('divide')?1.5:1),'The Divide: from the '+inBasin.name.replace(/ Reach$/,'')+' into the '+b.name.replace(/ Reach$/,''))}inBasin=b;basinAt=null}}else basinAt=null}
+ if(S.err&&!S.err.asked)S.err.w=(S.err.w||0)+gone;
+ S.kept=S.kept||{};for(const s of[...STOPS,...WILD])if(S.found[s.id]&&days(S.kept[s.id]||S.found[s.id],dayKey())>=30&&dist(p,s)<=reach(s)){S.kept[s.id]=dayKey();award(60*(worn('keep')?1.5:1),'Kept: '+s.name)}
+}
+/* Carry work: something taken up at one named place and handed over at another of a different kind.
+   Paid only on delivery. Set down, or left past three days, it goes back where it came from; nothing else is lost */
+const ITEMS={water:[['A stoppered jar of millrace water',1,1],['A coil of wet towline',2,0],["A lock-keeper's spare key",1,0],['A bucket of river sand',2,0]],
+ crossing:[['A numbered bridge plank',2,0],['A tin of truss pegs',1,0],['A lantern with no oil',1,1],['An unpaid toll ledger',1,0]],
+ town:[['A sealed letter for the Order',1,0],['A minute hand from a clock',1,1],['A bundle of handbills',1,0],['A pane of window glass',2,1]],
+ ground:[['A pressed leaf in a book',1,1],["A surveyor's chain",2,0],['An unlabeled seed packet',1,0],['A boundary stake',2,0]]};
+const slots=()=>3+Math.floor(stride()/2)+(worn('slot')?1:0),used=()=>(S.sat||[]).reduce((a,s)=>a+s.sz,0);
+function offers(){if(!PL.length||!pos)return[];const r=rnd('carry'+dayKey()+cellOf(pos)),mix=l=>l.map(v=>[r(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]),out=[];
+ for(const a of mix(PL.filter(p=>dist(pos,p)<.6*MI))){if(out.length>=3)break;const k=dayKey()+a.q;if((S.ctook||{})[k]||(S.sat||[]).some(s=>s.a.q===a.q)||S.cgo&&S.cgo.a.q===a.q&&S.cgo.k!==k)continue;
+  const bad=S.cno&&S.cno.d===dayKey()?S.cno:{},l2=mix(PL.filter(q=>q.role!==a.role&&(bad[q.q]||0)<2&&dist(a,q)>.4*MI&&dist(a,q)<1.6*MI)),b=l2.find(q=>dist(a,q)<1.1*MI)||l2[0];if(!b)continue;const l=ITEMS[a.role],free=l.filter(i=>!out.some(o=>o.it===i[0])),it=(free.length?free:l)[Math.floor(rnd(a.q+dayKey())()*(free.length||l.length))];
+  out.push({k,a,b,it:it[0],sz:it[1],fr:it[2],mi:+(dist(a,b)/MI).toFixed(2)})}return out}
+async function carryAsk(k){const o=offers().find(x=>x.k===k)||(S.cgo&&S.cgo.k===k&&S.cgo);if(!o)return;
+ if(used()+o.sz>slots())return toast('The satchel is full. Hand something over or set it down first.');
+ toast('Asking the ground for a way between them');try{const j=await ways([o.a,o.b])||await(await fetch(API+`route/v1/foot/${o.a.lng},${o.a.lat};${o.b.lng},${o.b.lat}?overview=false`)).json(),m=j.routes[0].distance;
+  if(m>1.6*dist(o.a,o.b)){S.ctook=S.ctook||{};S.ctook[k]=dayKey();if(!S.cno||S.cno.d!==dayKey())S.cno={d:dayKey()};S.cno[o.b.q]=(S.cno[o.b.q]||0)+1;save();page('quests');return toast('No fair walking way joins those two. That one is withdrawn.')}o.wmi=+(m/MI).toFixed(2)}catch{if(!sim)return toast('The road needs a connection to check this one.')}
+ S.cgo=o;setGoal('ca'+k)}
+const carryT=()=>[...(S.sat||[]).map(s=>({id:'cb'+s.k,cb:s,name:s.it,place:'Hand it over at '+s.b.n,lat:s.b.lat,lng:s.b.lng,r:40})),
+ ...(S.cgo&&!(S.sat||[]).some(s=>s.k===S.cgo.k)?[{id:'ca'+S.cgo.k,ca:S.cgo,name:S.cgo.it,place:'Take it up at '+S.cgo.a.n,lat:S.cgo.a.lat,lng:S.cgo.a.lng,r:40}]:[])];
+function carryClaim(t){near=null;
+ if(t.ca){const o=t.ca;if(used()+o.sz>slots()){toast('The satchel is full');return}S.sat=S.sat||[];S.sat.push({...o,cr:0,d:dayKey(),until:(sim?pos.t:Date.now())+3*864e5});S.ctook=S.ctook||{};S.ctook[o.k]=dayKey();S.cgo=null;tone(440,554);award(10,'Taken up: '+o.it);setGoal('cb'+o.k);return}
+ const s=t.cb;S.sat=S.sat.filter(x=>x.k!==s.k);const pay=(40+80*s.mi)*(s.fr&&!s.cr?1.25:1)*(worn('carry')?1.2:1);S.carried=(S.carried||0)+1;tone(392,523,659,784);
+ award(pay,'Handed over at '+s.b.n+(s.fr?s.cr?'. It arrived cracked':'. It arrived whole':''));if(S.active===t.id)S.active=null;target();save();paint()}
+function crack(){if(worn('fragile'))return;let n=0;for(const s of S.sat||[])if(s.fr&&!s.cr){s.cr=1;n++}if(n){toast('Too fast for fragile things. '+(n>1?'They have':'It has')+' cracked.');save()}}
+function carryAge(){const t=sim&&pos?pos.t:Date.now(),back=(S.sat||[]).filter(s=>t>s.until);if(!back.length)return;S.sat=S.sat.filter(s=>t<=s.until);for(const s of back)toast(s.it+' went back to '+s.a.n);save()}
+/* Abilities: each changes how the game is played, not only a number */
+const ABIL=[['Fieldcraft','ken',3,'Ground you have walked is shaded on the map, so new ground stands out'],['Dead Reckoning','bearing',2,'Take an errand with no route line, only a bearing and a distance, for double pay'],['Long Sight','sight',3,'Seals and relics of the Reach show from 4 miles, not 2'],
+ ['Metronome','app',0,'A beat in your pocket at a pace you set. In the iPhone app, from Apple Health'],['Gait Ledger','app',0,'Your walking speed, step length and balance over months. In the iPhone app, from Apple Health']];
+const STAT={ken,bearing,sight:()=>sight()};const has=n=>{const a=ABIL.find(x=>x[0]===n);return a&&a[1]!=='app'&&STAT[a[1]]()>=a[2]};
+function cellsPaint(){if(!mapOK)return;const on=has('Fieldcraft'),k=on?Object.keys(S.cells||{}).length+C.flame:'off';if(cellsPaint.k===k)return;cellsPaint.k=k;
+ const g={type:'FeatureCollection',features:on?Object.keys(S.cells||{}).map(c=>({type:'Feature',geometry:{type:'Polygon',coordinates:[cellBox(c)]}})):[]};
+ if(!map.getSource('cells')){map.addSource('cells',{type:'geojson',data:g});map.addLayer({id:'cells-l',type:'fill',source:'cells',paint:{'fill-color':C.flame,'fill-opacity':.1}},'casing')}else map.getSource('cells').setData(g)}
 
 const hear=t=>'speechSynthesis'in window?`<button data-say="${esc(t)}" style="margin:14px 0">Hear it</button>`:'';
 function askErr(){const e=errand();reader(`${sigilSVG(e.id+2)}<h2>${e.legs[2][0]}</h2><p class="lore">${e.legs[2][1]}</p><h3 style="font-size:26px;margin-top:26px">${e.ask}</h3><div class="opts">${e.opts.map((o,i)=>`<button data-ans="${i}">${o}</button>`).join('')}</div>`,'Answer later')}
-function answer(i){const e=errand(),ok=i===e.ans,old=S.done[e.id];S.done[e.id]={d:dayKey(),ok:ok||!!(old&&old.ok)};S.err=null;S.active=null;if(ok)tone(392,494,587,784);else tone(392,349);award((ok?250:120)*(old?.5:1),ok?'Read truly':'The errand is done');rites();target();save();paint();
+function answer(i){const e=errand(),ok=i===e.ans,old=S.done[e.id],c=S.err,clean=!!(c&&c.mi&&c.w/MI<=c.mi*(worn('bearing')?1.25:1.1)&&c.w/MI>=c.mi*.6);if(clean)S.clean=(S.clean||0)+1;S.done[e.id]={d:dayKey(),ok:ok||!!(old&&old.ok)};S.err=null;S.active=null;if(ok)tone(392,494,587,784);else tone(392,349);award((ok?250:120)*(old?.5:1)*(c&&c.dr?2:1)*(clean?1.5:1),(ok?'Read truly':'The errand is done')+(clean?'. A clean bearing':''));rites();target();save();paint();
  reader(`${sigilSVG(e.id)}<h2>${e.name}</h2><p class="lore">${ok?e.right:e.wrong}</p><p class="dim">${ok?'Read truly.':'Walked, and misread.'} It is in your codex.</p>${e.final?'<p class="lore">The Long Water is level.</p>':''}`)}
 function offer(id,msg){const e=ERR.find(x=>x.id===id),ready=plan&&plan.id===id&&!busy&&!msg;reader(`${sigilSVG(id,!!S.done[id])}<h2>${e.name}</h2><p class="lore">${e.open}</p><p class="dim">${COURTS[e.court]}. Three places and one question. It ends where you take it up.</p>
- ${ready?`<p><b>${plan.mi.toFixed(1)} miles</b> by the streets around you.</p><div class="opts"><button class="main" data-take="${id}">Take the errand</button><button data-lay="${id}" data-long="${plan.mi>1.45?1:''}">Lay it another way</button></div>`
+ ${ready?`<p><b>${plan.mi.toFixed(1)} miles</b> by the streets around you.</p><div class="opts"><button class="main" data-take="${id}">Take the errand</button>${has('Dead Reckoning')?`<button data-take="${id}" data-dr="1">By dead reckoning, double pay</button>`:''}<button data-lay="${id}" data-long="${plan.mi>1.45?1:''}">Lay it another way</button></div>`
  :`${msg?`<p aria-live="polite"><b>${msg}</b></p>`:''}${busy?'':`<div class="two" style="margin:16px 0"><button class="main" data-lay="${id}">About 1 mile</button><button data-lay="${id}" data-long="1">About 2 miles</button></div>`}`}`,'Not today')}
 const offered=()=>{const l=ERR.filter(e=>!e.final&&!S.done[e.id]);return l.length?l.slice(0,3):ERR.filter(e=>e.final&&!S.done[e.id])};
 
@@ -478,7 +549,7 @@ function openWide(){$('read').hidden=true;tab('map');if(!mapOK)return toast('The
 
 /* ---------- Walking directions ---------- */
 let route=null,asking=0,astray=0;
-async function needRoute(t){if(t.gate!=null){const w=ringWay(t);if(w){route=w;return}}
+async function needRoute(t){if(t.leg!=null&&S.err&&S.err.dr){route=null;return}if(t.gate!=null){const w=ringWay(t);if(w){route=w;return}}
  if(route&&route.id===t.id){if(route.pts&&!route.straight){const a=along();if(a.off>45){if(++astray>3&&Date.now()-route.at>20000){route=null;astray=0}else return}else{astray=0;return}}else if(Date.now()-route.at<60000)return}
  if(Date.now()-asking<4000)return;asking=Date.now();const p=pos;const line={id:t.id,at:Date.now(),straight:true,pts:[p,t],steps:[]};
  if(!route||route.id!==t.id)route=line;
@@ -501,7 +572,7 @@ function startMap(){if(map)return;const css=document.createElement('link'),js=do
   map.on('load',()=>{mapOK=true;$('radar').hidden=true;for(const[id,w,o]of[['court',3,.5],['trail',4,.55],['casing',11,.85],['route',7,1]]){map.addSource(id,{type:'geojson',data:geo([])});map.addLayer({id,type:'line',source:id,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':id==='casing'?C.deep:C.flame,'line-width':w,'line-opacity':o,...(id==='court'?{'line-dasharray':[1,2]}:{})}})}paint()});
   map.on('dragstart',()=>{follow=false});}catch{NOMAP()}}}
 const geo=ls=>({type:'FeatureCollection',features:ls.filter(l=>l.length>1).map(c=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c}}))});
-function mapPaint(){if(!mapOK||!pos)return;const want={};for(const s of stops())want[s.id]=[s,'mk'+(lit(s.id)?' lit':'')+(S.active===s.id?' on':'')+(s.rel?' relic':''),s.name];const lt=legT();if(lt)want[lt.id]=[lt,'mk'+(S.active===lt.id?' on':' lit'),lt.name];{const r=rd(),g=roundT();if(r&&g)for(const q of r.l?gates(r):[g]){const id='gate'+(q.i||0);want[id]=[{lat:q.lat,lng:q.lng,id},'mk'+(S.round.hit.includes(q.i)?' lit':'')+(S.active===id?' on':''),'Gate']}}for(const d of S.drops)want[d.id]=[d,'mk relic'+(S.active===d.id?' on':''),d.name];
+function mapPaint(){if(!mapOK||!pos)return;const want={};for(const s of stops())want[s.id]=[s,'mk'+(lit(s.id)?' lit':'')+(S.active===s.id?' on':'')+(s.rel?' relic':''),s.name];const lt=legT();if(lt)want[lt.id]=[lt,'mk'+(S.active===lt.id?' on':' lit'),lt.name];{const r=rd(),g=roundT();if(r&&g)for(const q of r.l?gates(r):[g]){const id='gate'+(q.i||0);want[id]=[{lat:q.lat,lng:q.lng,id},'mk'+(S.round.hit.includes(q.i)?' lit':'')+(S.active===id?' on':''),'Gate']}}for(const d of S.drops)want[d.id]=[d,'mk relic'+(S.active===d.id?' on':''),d.name];for(const c of carryT())want[c.id]=[c,'mk carry'+(S.active===c.id?' on':''),c.name+'. '+c.place];cellsPaint();
  for(const id in marks)if(!want[id]){marks[id].remove();delete marks[id]}
  for(const id in want){const[s,c,n]=want[id];if(!marks[id]){const e=document.createElement('div');e.innerHTML=s.kind!=null||s.rel?'<svg viewBox="-4 -4 38 98" aria-hidden="true"><path d="M15 24L30 45L15 66L0 45Z"/></svg>':formSVG();e.addEventListener('click',ev=>{ev.stopPropagation();const q=stops().find(x=>x.id===id);if(q&&lit(id))readStop(q);else setGoal(id)});e.setAttribute('role','button');e.setAttribute('aria-label',n);marks[id]=new maplibregl.Marker({element:e,anchor:'center'}).setLngLat([s.lng,s.lat]).addTo(map)}
   const e=marks[id].getElement();for(const k of['mk','lit','on','relic'])e.classList.toggle(k,c.split(' ').includes(k))}
@@ -564,9 +635,9 @@ function paint(){const r=rank(),lo=(r-1)**2*100,hi=r*r*100;$('rk').textContent='
  $('miles').textContent=today().toFixed(1)+' mi';$('blz').innerHTML=veeSVG(today()/FLOOR);
  const t=goal(),c=near,e=errand(),owed=S.err&&S.err.asked,far=t&&route&&!route.straight&&route.len>2400&&t.leg==null;
  $('qname').textContent=owed?e.name:c?c.name:t?t.name:pos?'The road is quiet':'Finding you';
- $('qsub').textContent=owed?'':!c&&t&&t.gate!=null?rd().n+', '+AT.g[rd().g].n:(c||t)&&(c||t).leg!=null?e.name+', part '+((c||t).leg+1)+' of 3':c?c.kind!=null?KIND[c.kind].n:c.rel?'Relic of the Reach':c.sub||c.place||'Your own mark':far?'A long way: '+(route.len*2/MI).toFixed(1)+' mi there and back':'';
+ $('qsub').textContent=owed?'':!c&&t&&t.gate!=null?rd().n+', '+AT.g[rd().g].n:(c||t)&&(c||t).leg!=null?e.name+', part '+((c||t).leg+1)+' of 3':c?c.ca||c.cb?c.place:c.kind!=null?KIND[c.kind].n:c.rel?'Relic of the Reach':c.sub||c.place||'Your own mark':far?'A long way: '+(route.len*2/MI).toFixed(1)+' mi there and back':'';
  $('turn').innerHTML=owed?'The errand is walked. <span>An answer is owed.</span>':c?'Within reach':t?turnText():pos?'<span>The Order has an errand for you. It starts and ends where you stand.</span>':'<span>Waiting for a location.</span>';
- $('claim').hidden=!(c||owed);$('pick').hidden=!!(c||owed);$('pick').textContent=t?'Change course':'Take an errand';$('pick').classList.toggle('main',!t&&!!pos);if(owed)$('claim').textContent='Answer it';else if(c)$('claim').textContent=c.leg!=null?'Read this place':c.kind!=null||c.rel?'Take it up':c.plain?'Read the record':'Light the seal';mapPaint()}
+ $('claim').hidden=!(c||owed);$('pick').hidden=!!(c||owed);$('pick').textContent=t?'Change course':'Take an errand';$('pick').classList.toggle('main',!t&&!!pos);if(owed)$('claim').textContent='Answer it';else if(c)$('claim').textContent=c.ca?'Take it up':c.cb?'Hand it over':c.leg!=null?'Read this place':c.kind!=null||c.rel?'Take it up':c.plain?'Read the record':'Light the seal';mapPaint()}
 let cur='map';
 function tab(n){cur=n;for(const b of $('tabs').children)b.setAttribute('aria-current',b.dataset.tab===n);const on=n!=='map';if(on&&mode==='ar')closeAR();$('sheet').hidden=!on;if(on){page(n);$('sheet').scrollTop=0}}
 const row=s=>{const d=pos?dist(pos,s):null,l=s.kind==null&&lit(s.id);return`<button class="item" data-go="${esc(s.id)}"><span>${s.kind!=null?'<svg viewBox="0 0 100 100"><path d="M50 14 80 50 50 86 20 50z" fill="var(--rubric)"/></svg>':sigilSVG(s.id,l)}</span><span><b>${esc(s.name)}</b><small>${s.kind!=null?KIND[s.kind].n+', '+KIND[s.kind].xp+' XP':l?'Lit. Tap to read it again':esc(s.place||'Marked by you')}</small></span><span class="x">${d==null?'':say(d)}</span></button>`};
@@ -575,14 +646,22 @@ function page(n){const p=$('page');
   ${e?`<div class="item"><span>${sigilSVG(e.id)}</span><span><b>${e.name}</b><small>${S.err.asked?'An answer is owed':'In hand, part '+(S.err.leg+1)+' of 3. Next: '+e.legs[S.err.leg][0]}</small></span><span></span></div><div class="two"><button class="main" id="resume">${S.err.asked?'Answer it':'Walk it'}</button><button id="setdown">Set it down</button></div>${!S.err.asked&&pos&&dist(pos,legT())>1.5*MI?`<p class="dim" style="margin:14px 0 8px">It was laid ${say(dist(pos,legT()))} from here.</p><button data-err="${e.id}" style="width:100%">Lay it where I stand</button>`:''}`
   :of.map(x=>`<button class="item" data-err="${x.id}"><span>${sigilSVG(x.id,false)}</span><span><b>${x.name}</b><small>${COURTS[x.court]}</small></span><span class="x">${x.final?'The last':'Read'}</span></button>`).join('')+(left>3?`<p class="dim">${left-3} more wait behind these.</p>`:of.length?'':'<p class="lore">The Long Water is level. Any errand can be walked again from the codex.</p>')}
   ${AT?`<h3>Rounds near you</h3><p class="dim">Real trails in real parks that close on themselves.</p>${rd()?`<div class="item"><span>${shape(rd(),1)}</span><span><b>${esc(rd().n)}</b><small>${rd().l?S.round.hit.length+' of '+gates(rd()).length+' gates open':S.round.out?'Open. Go around and come back':'Not started'}</small></span><span></span></div><div class="two" style="margin-bottom:14px"><button class="main" data-go="gate">Walk it</button><button data-round="${rd().id}">Read it</button></div>`:''}${nearRounds(4).map(roundRow).join('')}<button data-all="1" style="width:100%;margin-top:12px">All the Grounds</button>`:''}
+  ${PL.length||(S.sat||[]).length?`<h3>The satchel</h3><p class="dim">${used()} of ${slots()} slots. Carry work pays on delivery. Set down, or left three days, a thing goes back where it came from.</p>
+  ${(S.sat||[]).map(c=>`<div class="item"><span>${sigilSVG('c'+c.k)}</span><span><b>${esc(c.it)}</b><small>To ${esc(c.b.n)}${pos?', '+say(dist(pos,c.b)):''}. ${c.fr?(c.cr?'Cracked. ':'Fragile. '):''}${Math.max(1,Math.ceil((c.until-Date.now())/864e5))} days left</small></span><span></span></div><div class="two" style="margin-bottom:12px"><button class="main" data-go="cb${c.k}">Carry it</button><button data-putdown="${c.k}">Set it down</button></div>`).join('')}
+  ${S.cgo&&!(S.sat||[]).some(c=>c.k===S.cgo.k)?`<p class="dim">Next: take up ${esc(S.cgo.it.toLowerCase())} at ${esc(S.cgo.a.n)}.</p>`:''}
+  <h3>Carry work near you</h3>${(()=>{const o=offers();return o.length?o.map(c=>`<button class="item" data-carry="${c.k}"><span>${sigilSVG('c'+c.k,false)}</span><span><b>${esc(c.it)}</b><small>From ${esc(c.a.n)} to ${esc(c.b.n)}, ${c.mi.toFixed(1)} mi${c.fr?'. Fragile':''}${c.sz>1?'. Two slots':''}</small></span><span class="x">${Math.round((40+80*c.mi)*(c.fr?1.25:1)*(worn('carry')?1.2:1))} XP</span></button>`).join(''):'<p class="dim">No named places near here to carry between. More come with the map data.</p>'})()}`:''}
   <h3>Rites of the day</h3>${todaysRites().map(r=>`<div class="item"><span>${sigilSVG(r.id,done.includes(r.id))}</span><span><b>${r.n}</b><small>${r.t}</small><div class="bar"><i style="width:${done.includes(r.id)?100:clamp(r.v,0,1)*100}%"></i></div></span><span class="x">${done.includes(r.id)?'Done':r.xp+' XP'}</span></div>`).join('')}
   ${done.length===3?'<p class="lore">All three rites are done. That is enough for today.</p>':''}
   <h3>Relics near you</h3>${laying&&S.drops.length&&pos&&S.drops.every(d=>dist(pos,d)>1.5*MI)?'<p class="dim">Being laid here now.</p>':S.drops.length?S.drops.map(row).join(''):`<p class="dim">${laying?'Being laid now.':S.laid?'You have them all. New ones are laid at 5 am, or when you stop in another part of town.':'None yet. They need a connection to be laid.'}</p>`}
   <h3 style="font-size:32px;margin-top:40px">Seals</h3><p class="dim">${Object.keys(S.found).filter(i=>STOPS.some(s=>s.id===i)).length} of ${STOPS.length} lit. These stand at real places. Some are worth a drive first.</p>${Object.keys(COURTS).map(c=>{const l=stops().filter(s=>s.court===c);return l.length?`<h3>${COURTS[c]}</h3>${l.map(row).join('')}`:''}).join('')}`}
  if(n==='codex'){const k=Math.min(S.relics.length,FRAGS.length);const dn=ERR.filter(x=>S.done[x.id]);p.innerHTML=`<h2>Codex</h2>${RX?`<h3>The Reaches</h3>${RX.reaches.map(r=>{const l=RX.seals.filter(x=>x.reach===r.id),q=RX.relics.filter(x=>x.reach===r.id),here=pos&&inside(pos,r.outline);return`<button class="item" data-reach="${r.id}"><span>${reachSVG(r)}</span><span><b>${esc(r.name)}</b><small>${here?'You are in it. ':''}${l.filter(x=>lit(x.id)).length} of ${l.length} seals, ${q.filter(x=>lit(x.id)).length} of ${q.length} relics</small></span><span class="x">Read</span></button>`}).join('')}`:''}${dn.length?`<h3>Errands walked</h3>${dn.map(x=>`<button class="item" data-tale="${x.id}"><span>${sigilSVG(x.id,S.done[x.id].ok?2:3)}</span><span><b>${x.name}</b><small>${S.done[x.id].ok?'Read truly':'Misread'}</small></span><span></span></button>`).join('')}<h3>Fragments</h3>`:''}<p class="dim">${k} of ${FRAGS.length} fragments. Each relic gives up one.</p>${k?FRAGS.slice(0,k).map((f,i)=>`<div class="frag"><b>${i+1}</b><p class="lore">${f}</p></div>`).reverse().join(''):'<p class="lore" style="margin-top:20px">The pages are blank until you carry something back.</p>'}
-  ${S.relics.length?`<h3>Relics carried</h3>${S.relics.slice().reverse().slice(0,60).map(r=>`<div class="frag"><b style="color:var(--paint)">${['I','II','III'][r.k]}</b><span>${esc(r.n)}<br><small>${KIND[r.k].n}</small></span></div>`).join('')}`:''}`}
+  ${S.relics.length?`<h3>Relics carried</h3>${S.relics.some(r=>r.id&&CHARM[r.id])?`<p class="dim">${(S.charms||[]).length} of 3 charms worn. A relic of the Reach can be worn for one small gift.</p>`:''}${S.relics.slice().reverse().slice(0,60).map(r=>`${r.id&&CHARM[r.id]?`<button class="item" data-charm="${r.id}" aria-pressed="${(S.charms||[]).includes(r.id)}"><span>${sigilSVG(r.id,(S.charms||[]).includes(r.id))}</span><span><b>${esc(r.n)}</b><small>Relic of the Reach. As a charm: ${CHARM[r.id][1]}</small></span><span class="x">${(S.charms||[]).includes(r.id)?'Worn':'Wear'}</span></button>`:`<div class="frag"><b style="color:var(--paint)">${['I','II','III'][r.k]}</b><span>${esc(r.n)}<br><small>${KIND[r.k].n}</small></span></div>`}`).join('')}`:''}`}
  if(n==='rank'){const r=rank(),ds=Array.from({length:14},(_,i)=>S.miles[dayKey(Date.now()-(13-i)*864e5)]||0),mx=Math.max(4,...ds);const nm=lookNow().name;p.innerHTML=`<div class="who">${sigilSVG('name:'+(nm||'walker'))}<div><h2>${nm?esc(nm):'Rank '+r}</h2><p>${nm?'Rank '+r+', ':''}${degree(r)}. <span class="dim">${(r*r*100-S.xp).toLocaleString()} XP to rank ${r+1}</span></p></div></div><button class="main" id="works" style="width:100%;margin-bottom:16px">Open the Dye Works</button>
-  <div class="three"><div><b>${stride()}</b>Stride<br><small>+${Math.min(50,stride()-1)}% XP for miles</small></div><div><b>${sight()}</b>Sight<br><small>+${Math.round(Math.min(30,(sight()-1)*2)*3.28)} ft reach</small></div><div><b>${rite()}</b>Rite<br><small>+${(rite()-1)*5}% XP for seals</small></div></div>
+  <h3>Body</h3><div class="three"><div><b>${stride()}</b>Stride<br><small>+${Math.min(50,stride()-1)}% XP for miles</small></div><div><b>–</b>Cadence<br><small>Needs the iPhone app</small></div><div><b>–</b>Keel<br><small>Needs the iPhone app</small></div></div>
+  <h3>Ground</h3><div class="three"><div><b>${ken()}</b>Ken<br><small>${Object.keys(S.cells||{}).length} squares walked</small></div><div><b>${bearing()}</b>Bearing<br><small>${S.clean||0} clean errands</small></div><div><b>${climb()}</b>Climb<br><small>${Math.round((S.climb||0)*3.28).toLocaleString()} ft gained</small></div></div>
+  <h3>Order</h3><div class="three"><div><b>${sight()}</b>Sight<br><small>+${Math.round(Math.min(30,(sight()-1)*2)*3.28)} ft reach</small></div><div><b>${rite()}</b>Rite<br><small>+${(rite()-1)*5}% XP for seals</small></div><div><b>${tide()}</b>Tide<br><small>days walked of the last 28</small></div></div>
+  <h3>Abilities</h3>${ABIL.map(a=>{const on=has(a[0]);return`<div class="item"><span>${sigilSVG('ab'+a[0],on)}</span><span><b>${a[0]}</b><small>${a[3]}${a[1]==='app'||on?'':'. Opens at '+{ken:'Ken',bearing:'Bearing',sight:'Sight'}[a[1]]+' '+a[2]}</small></span><span class="x">${a[1]==='app'?'App':on?'Open':'Shut'}</span></div>`}).join('')}
+  <h3>Ledger</h3><p class="dim">${(()=>{const b=pos&&BAS.length&&basinOf(pos);return b?'You stand in the '+esc(b.name)+'. ':''})()}${[[Object.keys(S.divides||{}).length,'divide','divides','crossed'],[S.carried||0,'thing','things','carried'],[Object.keys(S.kept||{}).length,'seal','seals','kept'],[(S.charms||[]).length,'charm','charms','worn']].map(([n,a,b,c])=>n+' '+(n===1?a:b)+' '+c).join('. ')}.</p>
   <div class="dial">${dialSVG(today()/FLOOR)}<p><b>${today().toFixed(1)}</b> of 3 miles${today()>=FLOOR?'. The V is open. That is enough':''}</p></div>
   <h3>Miles, last 14 days</h3><div class="days" style="--max:${mx}" role="img" aria-label="Miles a day for 14 days, with a line at 3">${ds.map(v=>`<i style="height:${v/mx*100}%"></i>`).join('')}</div><p class="dim">${total().toFixed(1)} miles in all. The dashed line is 3 miles: enough.</p>
   ${NB&&health?'<p class="dim">Miles come from Apple Health, with the phone locked or not.</p><div hidden>':'<div class="stack">'}<label for="fit">Miles today in the Fitness app</label><div style="display:flex;gap:8px"><input id="fit" inputmode="decimal" placeholder="${today().toFixed(2)}"><button id="fitb">Match</button></div><small>GPS stops while your phone is locked. Match the day here and the missing miles earn XP.</small></div>
@@ -602,7 +681,7 @@ function loadPack(v){try{const j=JSON.parse(v);if(j.v===1&&j.miles){S={...seed()
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab)tab(d.tab);else if(d.round)readRound(d.round);else if(d.ground)readGround(d.ground);else if(d.all)readAtlas();else if(d.wide)openWide();else if(d.drop){S.round=null;S.active=null;route=null;$('read').hidden=true;target();save();paint();if(cur==='quests')page('quests');toast('The Round is set down')}
  else if(d.walk){S.round={id:d.walk,hit:[]};S.active=null;route=null;if(pos)pass(0);const t=roundT();if(t)S.active=t.id;$('read').hidden=true;target();save();paint();if(t){tone(392,523,659);tab('map');follow=true;toast(AT.r[d.walk].l?'Any gate will do to begin':'Begin where the marker stands')}else{if(cur==='quests')page('quests');toast('Kept. It wakes when you are close')}}
- else if(d.go==='gate'){const t=roundT();t?setGoal(t.id):readRound(S.round.id)}else if(d.reach)readReach(d.reach);else if(d.go){const s=stops().find(x=>x.id===d.go);if(s&&lit(s.id))readStop(s);else setGoal(d.go)}else if(d.err){plan=null;offer(d.err)}else if(d.lay)lay(d.lay,!!d.long);else if(d.take){S.err={id:d.take,pts:plan.pts,leg:S.err&&S.err.id===d.take?S.err.leg:0};plan=null;S.active=null;route=null;$('read').hidden=true;tone(392,523,659);tab('map');target();save();paint();follow=true;toast('The first place is '+errand().legs[0][0])}
+ else if(d.go==='gate'){const t=roundT();t?setGoal(t.id):readRound(S.round.id)}else if(d.carry)carryAsk(d.carry);else if(d.putdown){const c=(S.sat||[]).find(x=>x.k===d.putdown);S.sat=(S.sat||[]).filter(x=>x.k!==d.putdown);if(S.active==='cb'+d.putdown)S.active=null;if(c)toast(c.it+' went back to '+c.a.n);target();save();page('quests')}else if(d.charm){const w=S.charms=S.charms||[],i=w.indexOf(d.charm);if(i>=0)w.splice(i,1);else if(w.length>=3)toast('Three charms at most. Take one off first.');else w.push(d.charm);save();page('codex')}else if(d.reach)readReach(d.reach);else if(d.go){const s=stops().find(x=>x.id===d.go);if(s&&lit(s.id))readStop(s);else setGoal(d.go)}else if(d.err){plan=null;offer(d.err)}else if(d.lay)lay(d.lay,!!d.long);else if(d.take){S.err={id:d.take,pts:plan.pts,leg:S.err&&S.err.id===d.take?S.err.leg:0,mi:plan.mi,w:0,dr:!!d.dr};plan=null;S.active=null;route=null;$('read').hidden=true;tone(392,523,659);tab('map');target();save();paint();follow=true;toast('The first place is '+errand().legs[0][0])}
  else if(d.ans)answer(+d.ans);else if(d.tale){const e=ERR.find(x=>x.id===d.tale),k=S.done[e.id];reader(`${sigilSVG(e.id,k.ok?2:3)}<h2>${e.name}</h2><p class="lore">${e.open}</p>${e.legs.map(l=>`<h3>${l[0]}</h3><p class="lore">${l[1]}</p>`).join('')}<h3>${e.ask}</h3><p class="lore">${k.ok?e.opts[e.ans]+'. '+e.right:e.wrong}</p>${S.err?'':`<button data-err="${e.id}" style="margin:18px 0">Walk it again</button>`}`,'Close the book')}
  else if(d.look)setLook(d.look,d.v);
  else if(d.say!=null){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.say);u.rate=.92;speechSynthesis.speak(u)}catch{}}
@@ -693,7 +772,7 @@ async function begin1(){tone(0.01);begun=true;if(NB){try{await NB('askHealth')}c
  $('go').textContent='Finding you';let started=false,lastFix=0;
  const fix=f=>{lastFix=Date.now();if(!started){started=true;open()}onFix(f)},bad=e=>{if(started){if(Date.now()-(lastFix||0)>20000)toast('Location lost. It comes back by itself.');return}$('go').textContent='Begin the walk';$('gatenote').textContent=e.code===1?NB?'Location is off for Striddent. Turn it on in Settings, then come back.':'Location is blocked. The page must be opened from its https address, with location allowed for it.':'No location yet. Step outside and try again.'};
  if(NB){if(!heard){heard=true;cap.nativeCallback('Striddent','addListener',{eventName:'fix'},f=>onNative(f));cap.nativeCallback('Striddent','addListener',{eventName:'lost'},()=>toast('Location is off for Striddent. Turn it on in Settings.'));cap.nativeCallback('Striddent','addListener',{eventName:'north'},n=>{if(isFinite(n.off))DECL=n.off})}onNative=fix;try{await NB('watch');watch=1}catch{bad({code:1})}}
- else watch=navigator.geolocation.watchPosition(p=>fix({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,t:Math.abs(p.timestamp-Date.now())<864e5?p.timestamp:Date.now()}),bad,{enableHighAccuracy:true,maximumAge:2000,timeout:30000});awake()}
+ else watch=navigator.geolocation.watchPosition(p=>fix({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,alt:p.coords.altitude,altAcc:p.coords.altitudeAccuracy,t:Math.abs(p.timestamp-Date.now())<864e5?p.timestamp:Date.now()}),bad,{enableHighAccuracy:true,maximumAge:2000,timeout:30000});awake()}
 let heard=false,onNative=()=>{};
 const awake=async()=>{try{wake=await navigator.wakeLock.request('screen')}catch{}};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&watch!=null)awake()});
 function practice(){sim={t:Date.now()};S={...seed(),look:S.look};open();toast('Practice: nothing here is saved');let p={lat:39.50905,lng:-84.40845};const step=()=>{sim.t+=8000;onFix({...p,acc:6,t:sim.t})};step();
@@ -701,7 +780,7 @@ function practice(){sim={t:Date.now()};S={...seed(),look:S.look};open();toast('P
 let last=0;function loop(t){requestAnimationFrame(loop);if(document.hidden)return;if(mode==='ar'){drawAR();return}if(t-last<(mapOK?120:50))return;last=t;if(!pos)return;if(!mapOK){$('radar').hidden=false;const[g,W,H]=size($('radar'));g.fillStyle=C.deep;g.fillRect(0,0,W,H);tracker(g,W/2,H*.44,Math.min(W,H)*.42,500,true)}else if(meMark&&heading!=null){meMark.setRotation(heading);if(follow&&!map.isMoving())map.setBearing(heading)}}
 
 dress();greet();boot();atlas();reaches();
-window.__lw={get AT(){return AT},get RX(){return RX},stops,get route(){return route},gates,ringOf,roundT,get map(){return map},dress,C,get S(){return S},get pos(){return pos},get near(){return near},onOri,get heading(){return heading},get mapOK(){return mapOK}};
+window.__lw={get AT(){return AT},get RX(){return RX},stops,onFix,offers,carryT,has,wild,basinOf,tide,ken,bearing,climb,answer,slots,used,page,get BAS(){return BAS},get route(){return route},gates,ringOf,roundT,get map(){return map},dress,C,get S(){return S},get pos(){return pos},get near(){return near},onOri,get heading(){return heading},get mapOK(){return mapOK}};
 }
 </script>
 </body>

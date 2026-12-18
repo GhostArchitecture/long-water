@@ -27,6 +27,15 @@ for r in MIAMI:
             'myth':s.get('myth'),'fact':s['record'],'src':s.get('art') or 'https://www.wikidata.org/wiki/'+s['q']})
 for x in R:
     out['relics'].append({'id':x['id'],'reach':x['reach'],'name':x['name'],'place':x['place'],'lat':x['at'][0],'lng':x['at'][1],'r':x['radius'],'fact':x['detail'],'src':x['source'],'myth':x['myth']})
+# every basin touching Ohio, for The Divide and for naming the Reach you stand in; and the place pool for carry work
+from shapely.geometry import box
+OH=box(-84.83,38.40,-80.51,41.98);out['basins']=[]
+for r,f in sheet.H.items():
+    g=shape(f['geometry'])
+    if not g.intersects(OH):continue
+    g=max(g.geoms,key=lambda x:x.area) if g.geom_type=='MultiPolygon' else g;g=g.simplify(.012)
+    out['basins'].append({'id':r,'name':reach_name(f['properties']['name']),'o':[[round(x,3),round(y,3)] for x,y in g.exterior.coords]})
+out['places']=[[p['q'],p['n'],p['role'],p['lat'],p['lng']] for p in json.load(open('pool_miami.json'))]
 json.dump(out,open(OUT,'w'),separators=(',',':'))
 print('reaches',len(out['reaches']),'seals',len(out['seals']),'with myth',sum(1 for s in out['seals'] if s['myth']),'relics',len(out['relics']),'yielded',len(yield_))
 for a,b in yield_:print('  yields:',a,'->',b)

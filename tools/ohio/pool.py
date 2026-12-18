@@ -4,7 +4,7 @@ import json,re,subprocess,time,os,sys
 REACHES=('05080001','05080002','05090202')
 LIM={'covered bridge':60,'bridge':45,'lock':150,'mill':150,'dam':2000,'falls':250,'spring':250,'preserve':2000,'park':2000,'district':150}
 # Places where a stranger lingering would be unwelcome, or that are not open ground
-SKIP=re.compile(r'playground|tot lot|splash|pool\b|golf|country club|cemetery|memorial|veterans|school|academy|church|hospital|prison|jail|correctional|amusement|meeting ?house|monthly meeting|friends meeting|mansion|manor|residence|cottage|villa\b|homestead|farms?\b',re.I)
+SKIP=re.compile(r'playground|tot lot|splash|pool\b|golf|country club|cemetery|memorial|veterans|school|academy|church|hospital|prison|jail|correctional|amusement|meeting ?house|monthly meeting|friends meeting|mansion|manor|residence|cottage|villa\b|homestead|farms?\b|houses?\b|homes?\b|apartments?|flats\b',re.I)
 WET=re.compile(r'\b(lakes?|river\w*|creek|run|falls|springs?|gorge|island|canal|locks?|landing|reservoir|wetlands?|fen|bog|pond|water\w*|dam|mill\w*|bend)\b',re.I)
 def role(a):
     k=a['kind']

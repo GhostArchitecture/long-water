@@ -600,26 +600,6 @@
 "walk_m": 38.0
 },
 {
-"q": "Q4820473",
-"n": "Augspurger Paper Company Rowhouse 1",
-"kind": "building",
-"role": "town",
-"reach": "05080002",
-"lat": 39.43389,
-"lng": -84.47618,
-"walk_m": 5.9
-},
-{
-"q": "Q4820476",
-"n": "Augspurger Paper Company Rowhouse 2",
-"kind": "building",
-"role": "town",
-"reach": "05080002",
-"lat": 39.43134,
-"lng": -84.47885,
-"walk_m": 6.9
-},
-{
 "q": "Q4876328",
 "n": "Bear's Mill",
 "kind": "museum",
@@ -688,16 +668,6 @@
 "lat": 39.40604,
 "lng": -84.58641,
 "walk_m": 5.2
-},
-{
-"q": "Q6484584",
-"n": "Landing Apartments",
-"kind": "building",
-"role": "town",
-"reach": "05080002",
-"lat": 39.76351,
-"lng": -84.19613,
-"walk_m": 28.1
 },
 {
 "q": "Q6541983",
@@ -1100,16 +1070,6 @@
 "walk_m": 1.8
 },
 {
-"q": "Q49561573",
-"n": "Sidney Courthouse Square Historic District",
-"kind": "district",
-"role": "town",
-"reach": "05080001",
-"lat": 40.28479,
-"lng": -84.15579,
-"walk_m": 23.4
-},
-{
 "q": "Q49577573",
 "n": "Waterstreet Historic District",
 "kind": "district",
@@ -1360,16 +1320,6 @@
 "walk_m": 19.8
 },
 {
-"q": "Q137606982",
-"n": "Thomas Manufacturing Company Warehouse",
-"kind": "building",
-"role": "town",
-"reach": "05080001",
-"lat": 39.91997,
-"lng": -83.80848,
-"walk_m": 18.1
-},
-{
 "q": "Q137607029",
 "n": "Lagonda National Bank",
 "kind": "building",
@@ -1488,16 +1438,6 @@
 "lat": 39.75907,
 "lng": -84.19464,
 "walk_m": 38.4
-},
-{
-"q": "Q138632669",
-"n": "Philip E. Gilbert Houses",
-"kind": "building",
-"role": "town",
-"reach": "05080001",
-"lat": 39.75776,
-"lng": -84.15129,
-"walk_m": 0.6
 },
 {
 "q": "Q138634455",
