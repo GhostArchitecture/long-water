@@ -27,7 +27,7 @@ async def main():
         await pg.add_init_script("navigator.geolocation.watchPosition=(ok)=>{ok({coords:{latitude:%f,longitude:%f,accuracy:6,heading:null,speed:null},timestamp:Date.now()});return 1};navigator.geolocation.getCurrentPosition=(ok)=>ok({coords:{latitude:%f,longitude:%f,accuracy:6},timestamp:Date.now()})"%(AT+AT))
         await pg.goto('https://x.test/');await pg.wait_for_timeout(500);await pg.click('#go');await pg.wait_for_timeout(9000)
         print('map ok',await pg.evaluate('__lw.mapOK'),'| style layers',await pg.evaluate("__lw.map.getStyle().layers.length"),'| tree',await pg.evaluate("__lw.map.hasImage('tree')"))
-        for n in (0,.4,1):
+        for n in (0,1):
             await pg.evaluate(f"__lw.chartTint({n})")
             for name,z,pitch in (('walk',16.2,52),('town',12.8,0),('region',9,0)):
                 await pg.evaluate(f"__lw.map.jumpTo({{center:[{AT[1]},{AT[0]}],zoom:{z},pitch:{pitch}}})");await pg.wait_for_timeout(5000)
