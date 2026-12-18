@@ -34,7 +34,7 @@ for r,f in sheet.H.items():
     g=shape(f['geometry'])
     if not g.intersects(OH):continue
     g=max(g.geoms,key=lambda x:x.area) if g.geom_type=='MultiPolygon' else g;g=g.simplify(.012)
-    out['basins'].append({'id':r,'name':reach_name(f['properties']['name']),'o':[[round(x,3),round(y,3)] for x,y in g.exterior.coords]})
+    out['basins'].append({'id':r,'name':reach_name(f['properties']['name']),'c':[round(v,3) for v in g.representative_point().coords[0]],'o':[[round(x,3),round(y,3)] for x,y in g.exterior.coords]})
 out['places']=[[p['q'],p['n'],p['role'],p['lat'],p['lng']] for p in json.load(open('pool_miami.json'))]
 json.dump(out,open(OUT,'w'),separators=(',',':'))
 print('reaches',len(out['reaches']),'seals',len(out['seals']),'with myth',sum(1 for s in out['seals'] if s['myth']),'relics',len(out['relics']),'yielded',len(yield_))
