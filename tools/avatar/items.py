@@ -7,8 +7,9 @@ import json,sys
 sys.path.insert(0,'/home/claude/avatar');import art48
 BX,BY,HX,HY=art48.BX,art48.BY,art48.HX,art48.HY
 SYM='123456789AEFGMNOPRUVW'
+LAST=[None]
 class Piece:
-    def __init__(s):s.pal={};s.mats={};s.n=0
+    def __init__(s):s.pal={};s.mats={};s.n=0;LAST[0]=s
     def mat(s,key,ramp,finish=None):
         """ramp: outline, shadow, base, light[, glint]"""
         sy=[]
@@ -71,7 +72,10 @@ def pole(cv,x0,y0,x1,y1,k,width=2):
 def rows(cv):return [''.join(r) for r in cv]
 
 ITEMS=[]
-def add(it):ITEMS.append(it);return it
+def add(it):
+    p=LAST[0]
+    if p and p.mats and 'main' not in it:it['main']=p.mats[next(iter(p.mats))][0]
+    ITEMS.append(it);return it
 
 # 45 Hoggee's cap: grey tweed flat cap, deep torn peak
 p=Piece().mat('a',['#2A2416','#5A4E36','#76684A','#968866'],'tweed').mat('p',['#1E1A10','#3E3624','#544A32','#6A5E42'])
