@@ -389,7 +389,8 @@ function target(){const l=legT();if(l&&(!S.active||/^leg/.test(S.active))&&S.act
  const t=goal();if(t&&pos)needRoute(t)}
 const goal=()=>[legT(),roundT(),...stops(),...S.drops,...carryT()].find(s=>s&&s.id===S.active);
 const setGoal=id=>{S.active=id;route=null;save();target();paint();tab('map');if(document.body.classList.contains('rest')){const t=goal();if(t)toast('Your bearing: '+t.name)}else follow=true};
-function unrest(){document.body.classList.remove('rest');paint();if(mapOK&&pos){map.once('moveend',()=>{follow=true;paint()});map.easeTo({center:[pos.lng,pos.lat],zoom:16.2,pitch:52,duration:900})}else follow=true}
+/* a pan still gliding ends with its own moveend when stopped, so stop it first and listen only for the return's own end */
+function unrest(){document.body.classList.remove('rest');paint();if(mapOK&&pos){map.stop();map.easeTo({center:[pos.lng,pos.lat],zoom:16.2,pitch:52,duration:900});map.once('moveend',()=>{follow=true;paint()})}else follow=true}
 
 function claimNear(){if(S.err&&S.err.asked)return askErr();const t=near;if(!t)return;if(t.ca||t.cb)return carryClaim(t);
  if(t.leg!=null){const e=errand(),n=t.leg,half=S.done[e.id]?.5:1;tone(392,523);award(60*half*(S.err.dr?2:1),t.name);near=null;route=null;if(n<2)S.err.leg++;else S.err.asked=1;S.active=null;target();save();paint();
