@@ -644,29 +644,45 @@ function chartFrame(){if(!mapOK)return;const z=map.getZoom(),f=$('frame');f.styl
    Your own marks keep the form you chose in the Dye Works */
 const scal=(r1,r2,n)=>'M'+Array.from({length:n*2},(_,i)=>{const a=Math.PI*i/n,r=i%2?r2:r1;return(24+r*Math.sin(a)).toFixed(1)+','+(24-r*Math.cos(a)).toFixed(1)}).join('L')+'Z';
 const G_SEAL=scal(17,15.2,16),G_RSEAL=scal(14,12.6,14);
-const G_COURT={water:'<path class="gi" fill="none" d="M16 21q4-3 8 0t8 0M16 26q4-3 8 0t8 0"/>',
- masks:'<path class="gi" d="M15.5 22q4.5-4 8.5 0q4-4 8.5 0q-4.25 6-8.5 1.5q-4.25 4.5-8.5-1.5Z"/>',
- air:'<path class="gi" fill="none" d="M24 14q7 6 0 20q-7-14 0-20ZM24 18V32"/>',
- razor:'<path class="gi" d="M16.5 29.5L28.5 17.5L31 20L19 32Z"/><path class="gi" fill="none" d="M28.5 17.5L32 14"/>'};
+/* each glyph is a list of parts, drawn the same way on the map (SVG) and in the camera and radar (canvas).
+   Roles: f body, fd dotted body, o inner line, i inner shape, is inner stroke, k inner fill, t numeral */
+const G_COURT={water:[['p','M16 21q4-3 8 0t8 0M16 26q4-3 8 0t8 0','is']],masks:[['p','M15.5 22q4.5-4 8.5 0q4-4 8.5 0q-4.25 6-8.5 1.5q-4.25 4.5-8.5-1.5Z','i']],
+ air:[['p','M24 14q7 6 0 20q-7-14 0-20ZM24 18V32','is']],razor:[['p','M16.5 29.5L28.5 17.5L31 20L19 32Z','i'],['p','M28.5 17.5L32 14','is']]};
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
-function glyphSVG(k,o={}){let s;
- if(k==='seal')s=`<path class="gf" d="${G_SEAL}"/><circle class="go" cx="24" cy="24" r="11.5"/>${G_COURT[o.court]||G_COURT.water}`;
- else if(k==='rseal')s=`<path class="gf" d="${G_RSEAL}"/><circle class="go" cx="24" cy="24" r="7.5"/><circle class="gk" cx="24" cy="24" r="2"/>`;
- else if(k==='rrec')s=`<path class="gf gdash" d="${G_RSEAL}"/><circle class="gk" cx="24" cy="24" r="2"/>`;
- else if(k==='relic')s='<path class="gf" d="M24 6L38 24L24 42L10 24Z"/>'+['<path class="go" d="M24 6V42"/>','<path class="go" d="M24 6V42M10 24H38"/>','<path class="go" d="M24 6V42M10 24H38M24 15L31 24L24 33L17 24Z"/>'][o.grade||0];
- else if(k==='rrelic')s='<path class="gf" d="M24 12L37 28L24 44L11 28Z"/><path class="gk" d="M15 12L18.5 4.5L24 9.5L29.5 4.5L33 12Z"/><path class="go" d="M24 20L30 28L24 36L18 28Z"/>';
- else if(k==='leg')s=`<path class="gf" d="M15 41V18a9 9 0 0 1 18 0V41Z"/><path class="go" d="M11 41.5H37"/><text class="gt" x="24" y="33">${o.n||''}</text>`;
- else if(k==='gate')s=`<path class="gf" d="M11 41V19Q24 6 37 19V41H31V22Q24 14 17 22V41Z"/><text class="gt gts" x="24" y="38">${o.n||''}</text>`;
- else if(k==='take')s='<path class="gf" d="M17.5 19Q12 41 24 41Q36 41 30.5 19Z"/><path class="go" d="M18 19H30M20.5 14L24 19L27.5 14"/>';
- else if(k==='give')s='<path class="gf" d="M17.5 23Q12 43 24 43Q36 43 30.5 23Z"/><path class="go" d="M18 23H30M24 4V15M19 10.5L24 15.5L29 10.5"/>';
+function gParts(k,o={}){
+ if(k==='seal')return[['p',G_SEAL,'f'],['c',11.5,'o'],...(G_COURT[o.court]||G_COURT.water)];
+ if(k==='rseal')return[['p',G_RSEAL,'f'],['c',7.5,'o'],['c',2,'k']];
+ if(k==='rrec')return[['p',G_RSEAL,'fd'],['c',2,'k']];
+ if(k==='relic')return[['p','M24 6L38 24L24 42L10 24Z','f'],['p',['M24 6V42','M24 6V42M10 24H38','M24 6V42M10 24H38M24 15L31 24L24 33L17 24Z'][o.grade||0],'o']];
+ if(k==='rrelic')return[['p','M24 12L37 28L24 44L11 28Z','f'],['p','M15 12L18.5 4.5L24 9.5L29.5 4.5L33 12Z','k'],['p','M24 20L30 28L24 36L18 28Z','o']];
+ if(k==='leg')return[['p','M15 41V18a9 9 0 0 1 18 0V41Z','f'],['p','M11 41.5H37','o'],['t',24,33,o.n||'',15]];
+ if(k==='gate')return[['p','M11 41V19Q24 6 37 19V41H31V22Q24 14 17 22V41Z','f'],['t',24,38,String(o.n||''),12]];
+ if(k==='take')return[['p','M17.5 19Q12 41 24 41Q36 41 30.5 19Z','f'],['p','M18 19H30M20.5 14L24 19L27.5 14','o']];
+ if(k==='give')return[['p','M17.5 23Q12 43 24 43Q36 43 30.5 23Z','f'],['p','M18 23H30M24 4V15M19 10.5L24 15.5L29 10.5','o']];
+ return null}
+const G_CLS={f:'gf',fd:'gf gdash',o:'go',i:'gi',is:'gi" fill="none',k:'gk'};
+function glyphSVG(k,o={}){let s;const P=gParts(k,o);
+ if(P)s=P.map(q=>q[0]==='p'?`<path class="${G_CLS[q[2]]}" d="${q[1]}"/>`:q[0]==='c'?`<circle class="${G_CLS[q[2]]}" cx="24" cy="24" r="${q[1]}"/>`:`<text class="gt${q[4]<15?' gts':''}" x="${q[1]}" y="${q[2]}">${q[3]}</text>`).join('');
  else if(k==='gm')s='<circle class="gfm" cx="24" cy="24" r="13"/><circle class="gid" cx="24" cy="21" r="5"/><path class="gid" d="M24 26V31"/>';
  else if(k==='gs')s='<circle class="gfs" cx="24" cy="24" r="13"/><path class="gid" d="M18 18H30V25Q30 31 24 33Q18 31 18 25Z"/>';
  else if(k==='gn')s='<circle class="gfn" cx="24" cy="24" r="13"/><path class="gin" d="M24 15.5L26.2 21.6L32.6 21.8L27.5 25.7L29.3 31.9L24 28.2L18.7 31.9L20.5 25.7L15.4 21.8L21.8 21.6Z"/>';
  else return formSVG();
  return`<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><circle class="halo" cx="24" cy="24" r="22"/>${s}</svg>`}
+/* the same glyph on a canvas, centred at x,y and `size` across. lit: filled with the Dye; on: lit with the dotted ring */
+const g2d={};
+/* over a camera picture or the radar the ground is unknown, so an open glyph is always light parchment with dark ink */
+function glyphOn(g,k,o,x,y,size,state){const P=gParts(k,o);if(!P)return false;const lit=state==='lit'||state==='on',body=lit?C.flame:CH_DAY.paper,line=lit?C.deep:CH_DAY.ink,sc=size/48;
+ g.save();g.translate(x-size/2,y-size/2);g.scale(sc,sc);g.lineJoin='round';g.lineCap='round';
+ const path=q=>q[0]==='c'?(()=>{const p=new Path2D();p.arc(24,24,q[1],0,Math.PI*2);return p})():(g2d[q[1]]=g2d[q[1]]||new Path2D(q[1]));
+ if(state==='on'){g.setLineDash([3,2.5]);g.strokeStyle=C.flame;g.lineWidth=2.6;g.beginPath();g.arc(24,24,22,0,Math.PI*2);g.stroke();g.setLineDash([])}
+ for(const q of P)if(q[2]==='f'||q[2]==='fd'){const p=path(q);g.strokeStyle=C.deep;g.globalAlpha=.55;g.lineWidth=5;g.stroke(p);g.globalAlpha=1}
+ for(const q of P){if(q[0]==='t'){g.fillStyle=line;g.font=`${q[4]}px "IM Fell English SC",serif`;g.textAlign='center';g.fillText(q[3],q[1],q[2]);continue}const p=path(q),r=q[2];
+  if(r==='f'||r==='fd'){g.fillStyle=body;g.fill(p);g.strokeStyle=line;g.lineWidth=1.9;if(r==='fd')g.setLineDash([2.2,2]);g.stroke(p);g.setLineDash([])}
+  else if(r==='o'||r==='is'){g.strokeStyle=line;g.lineWidth=1.7;g.stroke(p)}else if(r==='i'){g.fillStyle=g.strokeStyle=line;g.lineWidth=1.6;g.fill(p);g.stroke(p)}else if(r==='k'){g.fillStyle=line;g.fill(p)}}
+ g.restore();return true}
+const markState=s=>S.active===s.id?'on':lit(s.id)||/^gate/.test(s.id)&&S.round&&S.round.hit.includes(+s.id.slice(4))?'lit':'open';
 const markKind=(s,id)=>{
- if(s.court==='own')return['own'];if(s.rel)return['rrelic'];if(s.kind!=null)return['relic',{grade:s.kind}];if(s.leg!=null)return['leg',{n:ROMAN[s.leg]||''}];
- if(/^gate/.test(id))return['gate',{n:(+id.slice(4))+1}];if(s.ca)return['take'];if(s.cb)return['give'];if(s.court==='reach')return[s.plain?'rrec':'rseal'];
+ if(/^gate/.test(id))return['gate',{n:(+id.slice(4))+1}];if(s.court==='own')return['own'];if(s.rel)return['rrelic'];if(s.kind!=null)return['relic',{grade:s.kind}];if(s.leg!=null)return['leg',{n:ROMAN[s.leg]||''}];if(s.ca)return['take'];if(s.cb)return['give'];if(s.court==='reach')return[s.plain?'rrec':'rseal'];
  if(COURTS[s.court])return['seal',{court:s.court}];return['seal',{court:'water'}]};
 /* Grounds on the map: a tree for a metro park, a shield for state ground, a star for national ground. Drawn to images so the map can scale them */
 function groundIcons(){if(!mapOK)return;const mk=(fill,inner)=>{const c=document.createElement('canvas');c.width=c.height=56;const g=c.getContext('2d');g.scale(2,2);g.beginPath();g.arc(14,14,12.2,0,Math.PI*2);g.fillStyle=fill;g.fill();g.lineWidth=1.6;g.strokeStyle=C.deep;g.stroke();g.fillStyle=g.strokeStyle=C.deep;g.lineWidth=1.6;g.lineCap='round';inner(g);return{width:56,height:56,data:g.getImageData(0,0,56,56).data}};
@@ -710,8 +726,8 @@ function tracker(g,x,y,R,range,full){const H=rad(heading||0),at=p=>{const o=off(
  g.strokeStyle=C.ring;g.lineWidth=1;for(let i=1;i<=(full?5:2);i++){g.beginPath();g.arc(x,y,R*i/(full?3:2),0,7);g.stroke();if(full&&i<4){g.fillStyle=C.dim;g.font='500 13px "Alegreya Sans",sans-serif';g.textAlign='left';g.fillText(say(range*i/3),x+R*i/3*.72+5,y-R*i/3*.72)}}
  const path=(ps,w,a)=>{if(ps.length<2)return;g.globalAlpha=a;g.strokeStyle=PC();g.lineWidth=w;g.lineJoin=g.lineCap='round';g.beginPath();ps.forEach((p,i)=>g[i?'lineTo':'moveTo'](...at(p)));g.stroke();g.globalAlpha=1};
  path(crumbs.slice(-400).map(c=>({lng:c[0],lat:c[1]})),3,.4);if(route&&goal())path([pos,...route.pts.slice(route.straight?1:along().i)],full?6:3,1);
- for(const s of[legT(),...stops()].filter(Boolean)){const[a,b]=at(s),on=S.active===s.id,h=full?(on?40:28):(on?16:11);markOn(g,a,b+h/2,h,s.leg!=null||lit(s.id)||on?PC():C.idle,0);if(full&&dist(pos,s)<range*1.6){g.fillStyle=C.bone;g.font='700 14px "Alegreya Sans",sans-serif';g.textAlign='center';g.fillText(s.name,a,b+h/2+16)}}
- for(const d of S.drops){const[a,b]=at(d),q=full?9:4;g.fillStyle=C.relic;g.beginPath();g.moveTo(a,b-q);g.lineTo(a+q,b);g.lineTo(a,b+q);g.lineTo(a-q,b);g.fill()}
+ for(const s of[legT(),...stops(),...carryT()].filter(Boolean)){const[a,b]=at(s),on=S.active===s.id,h=full?(on?40:28):(on?16:11),[gk,go]=markKind(s,s.id);if(gk==='own'||!glyphOn(g,gk,go,a,b,h*(full?1:1.4),markState(s)))markOn(g,a,b+h/2,h,s.leg!=null||lit(s.id)||on?PC():C.idle,0);if(full&&dist(pos,s)<range*1.6){g.fillStyle=C.bone;g.font='700 14px "Alegreya Sans",sans-serif';g.textAlign='center';g.fillText(s.name,a,b+h/2+16)}}
+ for(const d of S.drops){const[a,b]=at(d);glyphOn(g,'relic',{grade:d.kind},a,b,full?(S.active===d.id?32:24):12,S.active===d.id?'on':'open')}
  g.fillStyle=C.bone;g.beginPath();const q=full?11:6;g.moveTo(x,y-q*1.4);g.lineTo(x+q*.9,y+q);g.lineTo(x,y+q*.5);g.lineTo(x-q*.9,y+q);g.fill();g.restore();
  if(!full){g.strokeStyle=C.bone;g.lineWidth=2;g.beginPath();g.arc(x,y,R,0,7);g.stroke()}}
 
@@ -729,9 +745,10 @@ function drawAR(){const[g,W,H]=size($('ar')),f=Math.max(W,H)/2/Math.tan(rad(31))
   for(let i=-12;i<=12;i++)for(const ax of[0,1]){g.beginPath();let on=0;for(let k=-150;k<=150;k+=5){const q=ax?pr(i*12+o.e,k,-1.5):pr(k,i*12+o.n,-1.5);if(q&&q[2]<160){g[on?'lineTo':'moveTo'](q[0],q[1]);on=1}else on=0}g.stroke()}}
  const P=PC(),top0=parseFloat(getComputedStyle($('hud')).top)||10,floor=$('card').getBoundingClientRect().top;
  if(route&&goal()){const i=route.straight?1:along().i,ps=[pos,...route.pts.slice(i)];let run=0;out:for(let j=1;j<ps.length;j++){const a=off(pos,ps[j-1]),b=off(pos,ps[j]),L=Math.hypot(b.e-a.e,b.n-a.n);for(let s=run?0:4;s<L;s+=3.5){const u=s/L,q=pr(a.e+(b.e-a.e)*u,a.n+(b.n-a.n)*u,-1.5);if(run+s>110)break out;if(q){const r=clamp(f*.22/q[2],1.5,26);g.globalAlpha=clamp(1.15-(run+s)/110,.15,1);g.fillStyle=P;g.strokeStyle=C.deep;g.lineWidth=1.5;g.beginPath();g.ellipse(q[0],q[1],r,r*.42,0,0,7);g.fill();g.stroke()}}run+=L}g.globalAlpha=1}
- const T=[...[legT()].filter(Boolean).map(s=>({s,d:dist(pos,s)})),...stops().map(s=>({s,d:dist(pos,s)})).filter(x=>x.s.id===S.active||x.d<(legT()?120:700)),...S.drops.map(s=>({s,d:dist(pos,s)})).filter(x=>x.d<500||x.s.id===S.active)].sort((a,b)=>b.d-a.d),boxes=[[8,top0+86,112,112]];
+ const T=[...[legT(),roundT(),...carryT()].filter(Boolean).map(s=>({s,d:dist(pos,s)})),...stops().map(s=>({s,d:dist(pos,s)})).filter(x=>x.s.id===S.active||x.d<(legT()?120:700)),...S.drops.map(s=>({s,d:dist(pos,s)})).filter(x=>x.d<500||x.s.id===S.active)].sort((a,b)=>b.d-a.d),boxes=[[8,top0+86,112,112]];
  for(const{s,d}of T){const o=off(pos,s),base=pr(o.e,o.n,-1.5*Math.max(1,d/60));if(!base)continue;const[x,y]=base;if(x<-120||x>W+120)continue;const act=s.id===S.active,h=clamp(f*(act?2.2:1.3)/Math.pow(Math.max(d,2),.55),act?(d>900?58:84):46,Math.max(60,(y-top0-84)/1.76)),c=s.kind!=null?C.relic:s.leg!=null||lit(s.id)||act?P:C.idle;
-  g.lineWidth=3;g.strokeStyle=C.deep;if(s.kind!=null){const q=h*.3,cy=y-h*.75;g.fillStyle=c;g.beginPath();g.moveTo(x,cy-q);g.lineTo(x+q*.8,cy);g.lineTo(x,cy+q);g.lineTo(x-q*.8,cy);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(x-q*.8,cy);g.lineTo(x+q*.8,cy);g.stroke()}
+  const[gk,go]=markKind(s,s.id),st=markState(s),gs=h*(st==='on'?.62:.8),gy=y-h*.72;
+  if(gk!=='own'){g.fillStyle=C.deep;g.globalAlpha=.45;g.beginPath();g.ellipse(x,y,gs*.32,gs*.11,0,0,7);g.fill();g.globalAlpha=1;g.lineCap='round';g.strokeStyle=C.deep;g.lineWidth=Math.max(2,h/26)+2.5;g.beginPath();g.moveTo(x,y);g.lineTo(x,gy+gs*.38);g.stroke();g.strokeStyle=st==='open'?C.bone:C.flame;g.lineWidth=Math.max(2,h/26);g.stroke();glyphOn(g,gk,go,x,gy,gs,st)}
   else{markOn(g,x,y,h,c,3);const z=sigil(s.id,h*.62),ox=x-h*.31,oy=y-h*1.72;g.strokeStyle=C.panel;g.lineWidth=Math.max(3,h/22)+2;for(const pass of[0,1]){if(pass){g.strokeStyle=c;g.lineWidth=Math.max(1.6,h/44)}g.beginPath();g.arc(ox+z.c,oy+z.c,z.R,0,7);g.stroke();for(const l of z.lines){g.beginPath();g.moveTo(ox+l[0][0],oy+l[0][1]);g.lineTo(ox+l[1][0],oy+l[1][1]);g.stroke()}}}
   if(near&&near.id===s.id)continue;const t1=s.name,t2=say(d);g.font='700 15px "Alegreya Sans",sans-serif';const w=Math.max(g.measureText(t1).width,60)+20;let bx=clamp(x-w/2,8,W-w-8),by=y+8;while(boxes.some(b=>bx<b[0]+b[2]&&bx+w>b[0]&&by<b[1]+b[3]+2&&by+42>b[1]))by+=8;if(by+44>floor)continue;boxes.push([bx,by,w,42]);g.fillStyle=C.panel;g.fillRect(bx,by,w,42);g.fillStyle=C.bone;g.textAlign='center';g.fillText(t1,bx+w/2,by+17);g.fillStyle=C.dim;g.font='500 14px "Alegreya Sans",sans-serif';g.fillText(t2,bx+w/2,by+34)}
  /* The arrow follows the road, not the crow */
