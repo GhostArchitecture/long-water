@@ -863,9 +863,14 @@ function avPut(px,N,L,x,y){for(let r=0;r<L.length;r++)for(let c=0;c<L[r].length;
 function avFrame(o,worn,d,f){const A=AV,N=A.cell,{hx:HX,hy:HY,bx:BX,by:BY,cut:CUT}=A.at,P=avPal(o),im=new ImageData(N,N),px=im.data;
  for(let y=43;y<N;y++)for(let x=13;x<=34;x++){const a=(x-23.5)/9.8,b=(y-45.3)/2.1;if(a*a+b*b<=1){const i=(y*N+x)*4;px[i]=20;px[i+1]=12;px[i+2]=8;px[i+3]=70}}
  const side=d==='e'||d==='w',v=side?'s':d,fk=side?['s','sA','s','sC','s'][f]:v,bd=A.body[o.body],g0=side?bd[fk]:bd[v],W=g0[0].length,H=g0.length,up=(f===2||f===4)?-1:0;
- const gear=Object.entries(worn||{}).map(([s,id])=>[s,GEAR[id]]).filter(x=>x[1]),layer=it=>{const l=it.layers||{};return l[fk]||l[v]||null},palOf=it=>{const q={...P};for(const k in it.pal||{})q[k]=hx3(it.pal[k]);return q};
+ const gear=Object.entries(worn||{}).map(([s,id])=>[s,GEAR[id]]).filter(x=>x[1]),layer=it=>{const l=it.layers||{},x=l[fk]||l[v]||null;return x?(Array.isArray(x[0])?x:[x]):[]},palOf=it=>{const q={...P};for(const k in it.pal||{})q[k]=hx3(it.pal[k]);return q};
  const under=avBlank(W,H),body=avBlank(W,H);avLay(body,g0,0,0,P);
- for(const[s,it]of gear){const l=layer(it),an=it.anchor||WANCH[s]||'body';if(!l||an!=='body')continue;avLay(l[3]==='u'?under:body,l[2],l[0],l[1],palOf(it))}
+ /* remap gear (boots, coats, tunics) recolours the body's own pixels, so it follows every stride and both builds */
+ for(const[s,it]of gear)for(const m of it.remap||[]){const q=palOf(it);for(let r=Math.max(0,m.rows[0]);r<=Math.min(H-1,m.rows[1]);r++)for(let c=0;c<W;c++){const p=m.map[g0[r][c]];if(!p)continue;const k=p[(c+r*(m.step||1))%p.length];if(k!=='.'&&q[k])body[r][c]=q[k]}}
+ const base=body.map(r=>r.slice());
+ for(const[s,it]of gear){const an=it.anchor||WANCH[s]||'body';if(an!=='body')continue;for(const l of layer(it))avLay(l[3]==='u'?under:body,l[2],l[0],l[1],palOf(it))}
+ /* side views: the near arm swings over anything worn at the belt */
+ if(side&&A.arm&&A.arm[fk]&&gear.some(([s,it])=>(it.anchor||WANCH[s]||'body')==='body'&&layer(it).some(l=>l[3]!=='a')))for(const[r,c0,c1]of A.arm[fk])for(let c=c0;c<=c1;c++)if(base[r][c])body[r][c]=base[r][c];
  const walk=L=>side?(f===2||f===4?avBob(L,CUT):L):[L,avUp(L,W/2,W/2+5,CUT),avBob(L,CUT),avUp(L,W/2-6,W/2-1,CUT),avBob(L,CUT)][f];
  const hs=A.hair[o.hair],bs=A.beard[o.beard],head=avBlank(N,N),over=avBlank(N,N);
  const HL=(L,s)=>{if(s)avLay(L,s[2],HX+s[0],HY+s[1]+up,P)};
@@ -873,8 +878,8 @@ function avFrame(o,worn,d,f){const A=AV,N=A.cell,{hx:HX,hy:HY,bx:BX,by:BY,cut:CU
  avLay(head,v==='f'?A.head.f:v==='b'?A.head.b:A.head.s,HX,HY+up,P);
  if(v==='f'){avLay(head,A.face.f,HX,HY+up,P);HL(head,bs.f);HL(head,hs.f)}else if(v==='s'){avLay(head,A.face.s,HX,HY+up,P);HL(head,bs.s);HL(head,hs.s)}else HL(head,hs.b);
  const handAt=(A.anchor.hand[fk]||A.anchor.hand.f);
- for(const[s,it]of gear){const l=layer(it),an=it.anchor||WANCH[s]||'body';if(!l||an==='body')continue;const q=palOf(it),z=l[3]||'h';
-  const [ax,ay]=an==='head'?[HX,HY+up]:[handAt[0],handAt[1]+up];avLay(z==='u'?behind:over,l[2],ax+l[0],ay+l[1],q)}
+ for(const[s,it]of gear){const an=it.anchor||WANCH[s]||'body';if(an==='body')continue;const q=palOf(it),[ax,ay]=an==='head'?[HX,HY+up]:[handAt[0],handAt[1]+up];
+  for(const l of layer(it))avLay((l[3]||'h')==='u'?behind:over,l[2],ax+l[0],ay+l[1],q)}
  avPut(px,N,behind,0,0);avPut(px,N,walk(under),BX,BY+up);avPut(px,N,walk(body),BX,BY+up);avPut(px,N,head,0,0);avPut(px,N,over,0,0);
  if(d==='w'){const c=new ImageData(N,N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)for(let k=0;k<4;k++)c.data[(y*N+x)*4+k]=px[(y*N+N-1-x)*4+k];return c}return im}
 const avBuf=document.createElement('canvas');
