@@ -6,6 +6,8 @@ sys.argv=[sys.argv[0]];import sheet  # reuse the sheet's seal preparation (snap,
 from gen import reach_name
 OUT=sys.argv[1] if len(sys.argv)>1 else '/home/claude/blueblaze/app/reaches.json'
 MIAMI=['05080001','05080002','05090202']
+# Rule 6 and the pilgrimage ruling (18 Dec): Indigenous ground is never a seal. It may only be a hand-picked pilgrimage
+BLOCK={'Q5470727':'Fort Ancient','Q2493254':'Indian Mound Reserve'}
 STOPS=json.loads(subprocess.run(['node','-e',"const h=require('fs').readFileSync('/home/claude/blueblaze/app/index.html','utf8');const S=eval(h.match(/const STOPS=(\\[[\\s\\S]*?\\]);\\n/)[1]);console.log(JSON.stringify(S.map(s=>[s.id,s.lat,s.lng,s.name])))"],capture_output=True,text=True).stdout)
 AT=json.load(open('/home/claude/blueblaze/app/atlas.json'))
 GL=json.loads(subprocess.run(['node','-e',"const h=require('fs').readFileSync('/home/claude/blueblaze/app/index.html','utf8');const s=h.indexOf('const GLORE=');const e=h.indexOf('};',s);console.log(JSON.stringify(Object.keys(eval('('+h.slice(s+12,e+1)+')'))))"],capture_output=True,text=True).stdout)
@@ -21,6 +23,7 @@ for r in MIAMI:
         'canal':[f"{k}: {', '.join(v['towns'])}" for k,v in CAN.get(r,{}).items()],
         'facts':L[r]['facts'],'myth':L[r]['myth']})
     for s in sheet.by.get(r,[]):
+        if s['q'] in BLOCK:continue
         w=s['walk'];near=[t for t in STOPS if d(w,(t[1],t[2]))<(2000 if 'ground lore' in t[3] else 1000)]  # grounds are areas: their point is the middle
         if near:yield_.append((s['n'],near[0][3]));continue
         out['seals'].append({'id':'w-'+s['q'],'reach':r,'name':s['n'],'sort':s['kind'],'lat':w[0],'lng':w[1],

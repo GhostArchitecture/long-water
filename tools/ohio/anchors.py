@@ -46,6 +46,7 @@ for q,r in rows.items():
     cl=' | '.join(sorted(r['cls']));txt=(r['name']+' '+r['desc']).lower()
     if q in GONE or re.search(r'\b(former|demolished|destroyed|razed|removed|burned|collapsed|relocated)\b',r['desc'].lower()):why['gone or moved']+=1;continue
     if re.fullmatch(r'Q\d+',r['name']):why['no name']+=1;continue
+    if re.search(r'\b(mound|earthworks?|fort ancient|adena|hopewell culture|serpent mound|indian mound|village site)\b',txt) or 'archaeological site' in cl:why['Indigenous ground: pilgrimage only']+=1;continue
     if re.search(NOT,cl) or re.search(r'\b(houses?|homes?|homestead|farms?|farmstead|church|cemetery|school|apartments?|residences?|flats)\b',r['name'].lower()):why['excluded ground']+=1;continue
     if re.search(r'\b(park district|agency|department|authority|organi[sz]ation|company|corporation|foundation|association|society)\b',r['desc'].lower()):why['an organisation, not a place']+=1;continue
     kind=next(((k,w) for pat,k,w in KIND if any(re.search(pat,c) for c in r['cls'])),None)
