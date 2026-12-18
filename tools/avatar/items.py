@@ -74,7 +74,7 @@ ITEMS=[]
 def add(it):ITEMS.append(it);return it
 
 # 45 Hoggee's cap: grey tweed flat cap, deep torn peak
-p=Piece().mat('a',['#2A2A2E','#55565C','#7A7B82','#A3A4AA'],'tweed').mat('p',['#1E1E22','#3E3F44','#55565C','#6E6F75'])
+p=Piece().mat('a',['#2A2416','#5A4E36','#76684A','#968866'],'tweed').mat('p',['#1E1A10','#3E3624','#544A32','#6A5E42'])
 add({'id':'c45','cat':45,'n':"Hoggee's cap",'slot':'head','tier':0,'pal':p.pal,'layers':{
  'f':[-1,-1,p.grid("......aaaaaaaaaa......","...aaaAAAaaaaaaaaaa...","..aAAaaaaaaaaaaaaaaa..",".aAaaaaaaaaaaaaaaaaaa.",".aaaaaaaaaaaaaaaaaaaa.","pppppppppppppppppppppp",".pppppppppppppppppppp.","...ppppppppppppp.pp..."),'h'],
  'b':[-1,-1,p.grid("......aaaaaaaaaa......","...aaaAAAaaaaaaaaaa...","..aAAaaaaaaaaaaaaaaa..",".aAaaaaaaaaaaaaaaaaaa.",".aaaaaaaaaaaaaaaaaaaa.",".aaaaaaaaaaaaaaaaaaaa.","..aaaaaaaaaaaaaaaaaa.."),'h'],

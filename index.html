@@ -871,6 +871,8 @@ function avFrame(o,worn,d,f){const A=AV,N=A.cell,{hx:HX,hy:HY,bx:BX,by:BY,cut:CU
  for(const[s,it]of gear){const an=it.anchor||WANCH[s]||'body';if(an!=='body')continue;for(const l of layer(it))avLay(l[3]==='u'?under:body,l[2],l[0],l[1],palOf(it))}
  /* side views: the near arm swings over anything worn at the belt */
  if(side&&A.arm&&A.arm[fk]&&gear.some(([s,it])=>(it.anchor||WANCH[s]||'body')==='body'&&layer(it).some(l=>l[3]!=='a')))for(const[r,c0,c1]of A.arm[fk])for(let c=c0;c<=c1;c++)if(base[r][c])body[r][c]=base[r][c];
+ /* a coat worn over the shirt sleeves the near arm in profile too */
+ if(side&&A.arm&&A.arm[fk])for(const sl of['body','cloak']){const it=GEAR[(worn||{})[sl]];if(!it||!it.sleeve)continue;const q=palOf(it);for(const[r,c0,c1]of A.arm[fk])for(let c=c0;c<=c1;c++){const k=it.sleeve[g0[r][c]];if(k&&q[k])body[r][c]=q[k]}}
  const walk=L=>side?(f===2||f===4?avBob(L,CUT):L):[L,avUp(L,W/2,W/2+5,CUT),avBob(L,CUT),avUp(L,W/2-6,W/2-1,CUT),avBob(L,CUT)][f];
  const hs=A.hair[o.hair],bs=A.beard[o.beard],head=avBlank(N,N),over=avBlank(N,N);
  const HL=(L,s)=>{if(s)avLay(L,s[2],HX+s[0],HY+s[1]+up,P)};

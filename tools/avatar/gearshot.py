@@ -21,7 +21,7 @@ async def main():
         async def strip(name,look,worn,scale=4):
             d=await pg.evaluate("""([o,w,s])=>{const c=document.createElement('canvas'),N=48;c.width=N*20*s;c.height=N*s;const g=c.getContext('2d');g.fillStyle='#EADFC4';g.fillRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;const t=document.createElement('canvas');t.width=t.height=N;let n=0;for(const d of 'febw')for(let f=0;f<5;f++){t.getContext('2d').putImageData(__lw.avFrame(o,w,d,f),0,0);g.drawImage(t,n*N*s,0,N*s,N*s);n++}return c.toDataURL()}""",[look,worn,scale])
             open(f'{OUT}/{name}.png','wb').write(base64.b64decode(d.split(',')[1]))
-        for i in ids:
+        for i in (sys.argv[2].split(',') if len(sys.argv)>2 else ids):
             it=await pg.evaluate(f"__lw.GEAR['{i}']")
             await strip(i,looks[0],{it['slot']:i},3)
         full={'head':'c45','body':'c57','cloak':'c52','boots':'c46','weapon':'c65','trinket':'c56'}
