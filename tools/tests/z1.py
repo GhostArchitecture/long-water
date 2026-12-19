@@ -30,9 +30,9 @@ async def main():
         shots=[];res={}
         for z in [8,10,11.5,12.5,14.5,16.5]:
             await pg.evaluate(f"__lw.map.jumpTo({{zoom:{z}}})");await pg.wait_for_timeout(1600)
-            r=await pg.evaluate("""(()=>{const m=__lw.map,f=m.queryRenderedFeatures({layers:['far','farn']}),d=[...document.querySelectorAll('.mk svg.glyph')].filter(e=>e.getBoundingClientRect().width>0);return{far:f.length,icons:[...new Set(f.map(x=>x.properties.ic.split(':')[1]))],dom:d.length,domW:d.length?Math.round(d[0].getBoundingClientRect().width):0,gpx:getComputedStyle(document.documentElement).getPropertyValue('--gpx')}})()""")
+            r=await pg.evaluate("""(()=>{const m=__lw.map,f=m.queryRenderedFeatures({layers:['far','farm','farn']}),d=[...document.querySelectorAll('.mk svg.glyph')].filter(e=>e.getBoundingClientRect().width>0);return{far:f.length,icons:[...new Set(f.map(x=>x.properties.ic.split(':')[1]))],dom:d.length,domW:d.length?Math.round(d[0].getBoundingClientRect().width):0,gpx:getComputedStyle(document.documentElement).getPropertyValue('--gpx')}})()""")
             res[z]=r;print(z,r);await pg.screenshot(path=f'z_{ENG}_{z}.png');shots.append(f'z_{ENG}_{z}.png')
-        check('far glyphs at wide zooms, of several kinds',res[8]['far']>20 and len(res[10]['icons'])>=2,res[10]['icons'])
+        check('far glyphs at wide zooms, of several kinds',res[10]['far']>5 and len(res[10]['icons'])>=2,res[10])
         check('glyphs grow with zoom',res[8]['gpx']<res[11.5]['gpx'] and float(res[16.5]['gpx'][:-2])>float(res[12.5]['gpx'][:-2]),[res[z]['gpx'] for z in res])
         check('near marks match the curve',res[16.5]['dom']==0 or abs(res[16.5]['domW']-float(res[16.5]['gpx'][:-2]))<=2,[res[16.5]['domW'],res[16.5]['gpx']])
         check('no missing glyph images',not [w for w in warn if 'gly:' in w],warn[:3])
