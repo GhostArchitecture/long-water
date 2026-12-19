@@ -164,6 +164,10 @@ button[aria-pressed=true]{border-color:var(--bone);border-width:2px}.tune label{
 #rback svg{width:16px!important;height:16px!important;margin:0!important;display:block}
 @media (prefers-reduced-motion:reduce){.glass .lens,.glass button{transition:none}}
 @media (prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--deep)}}
+
+/* near marks follow the map's zoom on the same curve as the far glyphs */
+.mk svg.glyph,.mk.relic svg.glyph{width:var(--gpx,30px);height:var(--gpx,30px)}
+.mk.on svg.glyph{width:calc(var(--gpx,30px) * 1.27);height:calc(var(--gpx,30px) * 1.27)}
 </style>
 </head>
 <body>
@@ -892,7 +896,10 @@ function readKey(){const g=([k,st,o,t])=>`<div class="kitem"><span class="kg ${s
 function startMap(){if(map)return;const css=document.createElement('link'),js=document.createElement('script'),u=NB?'vendor/maplibre-gl.':'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.';css.rel='stylesheet';css.href=u+'css';js.src=u+'js';document.head.append(css,js);NOMAP();
  js.onload=async()=>{try{dress();const st=chartStyle(CH);
   map=new maplibregl.Map({container:'map',style:st,center:[pos.lng,pos.lat],zoom:16.2,pitch:52,attributionControl:{compact:true,customAttribution:'Map lettering: IM Fell, by Igino Marini (OFL)'}});map.on('styleimagemissing',e=>{if(e.id==='tree')map.addImage('tree',chTree(CH.wood),{pixelRatio:2})});setTimeout(()=>{const a=document.querySelector('.maplibregl-ctrl-attrib');if(a){a.classList.remove('maplibregl-compact-show');a.removeAttribute('open')}},9000);
-  map.on('load',()=>{mapOK=true;$('radar').hidden=true;for(const[id,w,o]of[['court',3,.5],['trail',4,.55],['casing',11,.85],['route',7,1]]){map.addSource(id,{type:'geojson',data:geo([])});map.addLayer({id,type:'line',source:id,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':id==='casing'?C.deep:C.flame,'line-width':w,'line-opacity':o,...(id==='court'?{'line-dasharray':[1,2]}:{})}})}try{map.addSource('far',{type:'geojson',data:{type:'FeatureCollection',features:[]}});map.addLayer({id:'far',type:'circle',source:'far',paint:{'circle-radius':['interpolate',['linear'],['zoom'],5,2,9,3.2,13,4.5],'circle-color':['case',['==',['get','lit'],1],C.flame,['==',['get','u'],1],CH_DAY.ink,CH_DAY.ink],'circle-opacity':['case',['==',['get','u'],1],.45,.85],'circle-stroke-color':CH_DAY.paper,'circle-stroke-width':.8}});map.on('click','far',e=>{const f=e.features&&e.features[0];if(!f)return;const p=f.properties;toast(p.n+'. '+(p.s||'')+(pos?'. '+say(dist(pos,{lat:e.lngLat.lat,lng:e.lngLat.lng})):''))});}catch(e){}chartReaches();chartFrame();map.on('zoom',chartFrame);$('frame').querySelector('.cart').addEventListener('click',readKey);map.on('moveend',chartFrame);paint()});
+  map.on('load',()=>{mapOK=true;$('radar').hidden=true;for(const[id,w,o]of[['court',3,.5],['trail',4,.55],['casing',11,.85],['route',7,1]]){map.addSource(id,{type:'geojson',data:geo([])});map.addLayer({id,type:'line',source:id,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':id==='casing'?C.deep:C.flame,'line-width':w,'line-opacity':o,...(id==='court'?{'line-dasharray':[1,2]}:{})}})}try{map.addSource('far',{type:'geojson',data:{type:'FeatureCollection',features:[]}});const GL={layout:{'icon-image':['get','ic'],'icon-size':['interpolate',['linear'],['zoom'],...GSZ.flat()],'icon-padding':1,'symbol-sort-key':['get','k']},paint:{'icon-opacity':['case',['==',['get','u'],1],.5,1]}};
+ map.addLayer({id:'far',type:'symbol',source:'far',filter:['==',['get','near'],0],...GL});map.addLayer({id:'farn',type:'symbol',source:'far',maxzoom:12,filter:['==',['get','near'],1],...GL,layout:{...GL.layout,'icon-allow-overlap':true}});
+ const gz=()=>document.documentElement.style.setProperty('--gpx',gpx(map.getZoom()).toFixed(1)+'px');map.on('zoom',gz);gz();
+ for(const L of['far','farn'])map.on('click',L,e=>{const f=e.features&&e.features[0];if(!f)return;const p=f.properties;toast(p.n+'. '+(p.s||'')+(pos?'. '+say(dist(pos,{lat:e.lngLat.lat,lng:e.lngLat.lng})):''))});}catch(e){}chartReaches();chartFrame();map.on('zoom',chartFrame);$('frame').querySelector('.cart').addEventListener('click',readKey);map.on('moveend',chartFrame);paint()});
   map.on('dragstart',()=>{follow=false});}catch{NOMAP()}}}
 const geo=ls=>({type:'FeatureCollection',features:ls.filter(l=>l.length>1).map(c=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c}}))});
 function mapPaint(){if(!mapOK||!pos)return;const want={};for(const s of stops())want[s.id]=[s,'mk'+(lit(s.id)?' lit':'')+(S.active===s.id?' on':'')+(s.rel?' relic':''),s.name];const lt=legT();if(lt)want[lt.id]=[lt,'mk'+(S.active===lt.id?' on':' lit'),lt.name];{const r=rd(),g=roundT();if(r&&g)for(const q of r.l?gates(r):[g]){const id='gate'+(q.i||0);want[id]=[{lat:q.lat,lng:q.lng,id},'mk'+(S.round.hit.includes(q.i)?' lit':'')+(S.active===id?' on':''),'Gate']}}for(const d of S.drops)want[d.id]=[d,'mk relic'+(S.active===d.id?' on':''),d.name];for(const c of S.caches||[])want[c.id]=[c,'mk'+(S.active===c.id?' on':''),'A cache'];for(const c of carryT())want[c.id]=[c,'mk carry'+(S.active===c.id?' on':''),c.name+'. '+c.place];if(PG)for(const s of PG.sites){const id='pg-'+s.id;want[id]=[{lat:s.lat,lng:s.lng,id,pg:s},'mk'+(keptNow(s)?' lit':'')+(S.active===id?' on':''),'Pilgrimage: '+s.name]}cellsPaint();chartFrame();
@@ -906,8 +913,19 @@ function mapPaint(){if(!mapOK||!pos)return;const want={};for(const s of stops())
  netPaint();farPaint(want);
  if(follow)map.easeTo({center:[pos.lng,pos.lat],bearing:heading??map.getBearing(),padding:{top:120,bottom:200,left:0,right:0},duration:700})}
 
-let farAt=null;function farPaint(want){if(!mapOK||!pos||!map.getSource('far'))return;if(farAt&&dist(farAt,pos)<400&&farAt.n===Object.keys(S.found).length)return;farAt={...pos,n:Object.keys(S.found).length};
- const f=[];for(const s of [...STOPS,...WILD])if(!want[s.id]&&dist(pos,s)<60*MI)f.push({type:'Feature',properties:{n:s.name,s:s.sub||COURTS[s.court]||'',lit:lit(s.id)?1:0,u:s.u&&!SNAPC[s.id]?1:0},geometry:{type:'Point',coordinates:[s.lng,s.lat]}});
+let farAt=null;/* Each seal's own glyph, drawn once per kind and state to an image the map can scale. Redrawn when the colors change */
+const GSZ=[[5,.3],[8,.42],[10,.5],[12,.62],[15,.8],[18,1.05]];
+const gpx=z=>{const P=GSZ;if(z<=P[0][0])return 40*P[0][1];for(let i=1;i<P.length;i++)if(z<=P[i][0]){const[a,x]=P[i-1],[b,y]=P[i];return 40*(x+(y-x)*(z-a)/(b-a))}return 40*P[P.length-1][1]};
+let GLY={},glyKey='';
+function glyIcon(k,o,st){const id='gly:'+k+':'+JSON.stringify(o||{})+':'+st;if(GLY[id]&&map.hasImage(id))return id;
+ const t=document.createElement('canvas');t.width=t.height=96;const g=t.getContext('2d');g.scale(2,2);if(!glyphOn(g,k,o||{},24,24,40,st))return null;
+ const c=document.createElement('canvas');c.width=c.height=96;const h=c.getContext('2d');h.shadowColor=CH_DAY.paper;h.shadowBlur=3;h.drawImage(t,0,0);h.drawImage(t,0,0);h.shadowBlur=0;h.shadowColor='transparent';h.drawImage(t,0,0);
+ const im={width:96,height:96,data:h.getImageData(0,0,96,96).data};if(map.hasImage(id))map.updateImage(id,im);else map.addImage(id,im,{pixelRatio:2});GLY[id]=1;return id}
+function farPaint(want){if(!mapOK||!pos||!map.getSource('far'))return;const key=[C.flame,C.deep,CH_DAY.paper,CH_DAY.ink].join();if(key!==glyKey){glyKey=key;GLY={};farAt=null}
+ const nf=Object.keys(S.found).length;if(farAt&&dist(farAt,pos)<400&&farAt.n===nf&&farAt.a===S.active)return;farAt={...pos,n:nf,a:S.active};
+ const f=[];for(const s of [...STOPS,...WILD]){if(dist(pos,s)>=60*MI)continue;const[k,o]=markKind(s,s.id),l=lit(s.id),u=s.u&&!SNAPC[s.id]?1:0,ic=glyIcon(k,o,l?'lit':'open');if(!ic)continue;
+  if(want[s.id]&&S.active===s.id)continue;
+  f.push({type:'Feature',properties:{n:s.name,s:s.sub||COURTS[s.court]||'',lit:l?1:0,u,ic,near:want[s.id]?1:0,k:u?2:l?1:0},geometry:{type:'Point',coordinates:[s.lng,s.lat]}})}
  map.getSource('far').setData({type:'FeatureCollection',features:f})}
 /* With no map tiles: a tracker with you at the center, heading up */
 const size=c=>{const d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,w,h]};
