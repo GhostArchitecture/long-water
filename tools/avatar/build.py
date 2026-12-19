@@ -1,4 +1,4 @@
-import json,items,set1,set2,set3,set_w1,wsets,set4
+import json,items,set1,set2,set3,set_w1,wsets,set4,set5
 from items import ITEMS,BX,BY
 ITEMS.sort(key=lambda i:i['cat'])
 CAT=json.load(open('/home/claude/avatar/cat/items.json'))

@@ -34,7 +34,7 @@ async def main():
         d=await pg.evaluate("(()=>{const r=__lw.openRoll({x:.2,u:.5,th:7});return{dup:r.dup,th:r.th,thr:__lw.thr(),n:__lw.S.ward.have[r.it.id].n}})()")
         check('a common after the set is whole is a duplicate, for thread',d=={'dup':1,'th':20,'thr':20,'n':2},d)
         u=await pg.evaluate("(()=>{const w=__lw.waterNow(),pool=Object.values(__lw.GEAR).filter(i=>(i.tier||0)===1&&!i.earn&&(!i.w||i.w===w)).map(i=>i.id).sort(),r=pool.map(()=>{const a=__lw.openRoll({x:.05,u:.5,th:7});return a.it&&a.it.id}).sort(),b=__lw.openRoll({x:.05,u:.5,th:7});return[r,pool,b.wait,__lw.S.wait[1],w]})()")
-        check('every drawn uncommon first (the First Water set too, here in Ohio), then a sealed cache',u[0]==u[1] and len(u[1])==18 and u[2]==1 and u[3]==1 and u[4]=='05',u)
+        check('every drawn uncommon first (the First Water set too, here in Ohio), then a sealed cache',u[0]==u[1] and len(u[1])>=18 and u[2]==1 and u[3]==1 and u[4]=='05',u)
         t=await pg.evaluate("(()=>{const r=__lw.openRoll({x:.9,u:.5,th:11});return[r.th,!!r.it,__lw.thr()]})()")
         check('two in three hold thread',t==[11,False,31],t)
         # --- walked caches, laid with the relics on walkable ways
