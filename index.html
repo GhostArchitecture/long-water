@@ -170,9 +170,10 @@ button[aria-pressed=true]{border-color:var(--bone);border-width:2px}.tune label{
 .mk.on svg.glyph{width:calc(var(--gpx,30px) * 1.27);height:calc(var(--gpx,30px) * 1.27)}
 
 /* ---------- The chart's own colors: Gilded Obsidian & Vellum, the same in every Dye ---------- */
-:root{--cpaper:#1E1C1B;--cink:#CDBF9F;--m-obs:#141518;--m-body:#272421;--m-vel:#D8CCAF;--m-gold:#D4AF37;--m-brass:#A08C5B;--m-ash:#8C7D6B}
+:root{--cpaper:#1E1C1B;--cink:#CDBF9F;--m-obs:#141518;--m-body:#332E28;--m-vel:#D8CCAF;--m-gold:#D4AF37;--m-brass:#A08C5B;--m-ash:#8C7D6B}
 .mk svg.glyph,.mk.relic svg.glyph{filter:drop-shadow(0 0 1.2px var(--m-obs)) drop-shadow(0 0 1.2px var(--m-obs))}
 .mk svg.glyph .gf,.kg svg.glyph .gf{fill:var(--m-body);stroke:var(--m-vel)}
+.mk svg.glyph .gf{stroke-width:2.4}.mk svg.glyph .go{stroke-width:2.1}
 .mk svg.glyph .go,.kg svg.glyph .go{stroke:var(--m-vel)}
 .mk svg.glyph .gi,.kg svg.glyph .gi{fill:var(--m-vel);stroke:var(--m-vel)}
 .mk svg.glyph .gk,.kg svg.glyph .gk,.mk svg.glyph .gt,.kg svg.glyph .gt{fill:var(--m-vel)}
@@ -803,7 +804,7 @@ const chMix=(a,b,n)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1
 const chPal=n=>{const[a,b,f]=n<.5?[CH_DAY,CH_DL,n*2]:[CH_DD,CH_N,(n-.5)*2];return Object.fromEntries(Object.keys(CH_DAY).map(k=>[k,chMix(a[k],b[k],f)]))};
 const chartN=(L,s)=>L.map==='dark'?1:L.map==='light'?0:L.light?clamp((-s.el-2)/8,0,1):nightHour()?1:0;
 /* The chart's own colors, the same whatever the Dye: Gilded Obsidian & Vellum. Gold is kept for your own way: you, your bearing, the route */
-const MP={obs:'#141518',land:'#1E1C1B',body:'#272421',vellum:'#D8CCAF',ink:'#CDBF9F',ash:'#8C7D6B',dim:'#6B6152',slate:'#4A534E',river:'#64798A',rivname:'#94A6B4',pool:'#16191D',olive:'#59624E',gold:'#D4AF37',brass:'#A08C5B',crimson:'#7A1C1C'};
+const MP={obs:'#141518',land:'#1E1C1B',body:'#332E28',vellum:'#D8CCAF',ink:'#CDBF9F',ash:'#8C7D6B',dim:'#6B6152',slate:'#4A534E',river:'#64798A',rivname:'#94A6B4',pool:'#16191D',olive:'#59624E',gold:'#D4AF37',brass:'#A08C5B',crimson:'#7A1C1C'};
 const MAPCH={ink:MP.ink,sepia:MP.ash,paper:MP.land,water:MP.river,wood:MP.olive,pool:MP.pool,shadow:'#060607',light:MP.slate,accent:'#2B2826'};
 const MLINE={route:MP.gold,trail:MP.brass,court:MP.ash,'water-l':MP.brass,'rings-l':MP.brass,'ring-l':MP.gold};
 let CH=MAPCH,chN=-1;
@@ -817,7 +818,7 @@ function chartStyle(P){const INK=MP.ink,ASH=MP.ash,LAND=MP.land,RIV=MP.river,HAL
  layers:[
   {id:'paper',type:'background',paint:{'background-color':LAND}},
   {id:'hills',type:'hillshade',source:'dem',paint:{'hillshade-shadow-color':'#060607','hillshade-highlight-color':MP.slate,'hillshade-accent-color':'#2B2826','hillshade-exaggeration':Z(6,.62,12,.42,15,.2)}},
-  {id:'wood',type:'fill',source:'omt','source-layer':'landcover',minzoom:9,filter:['==',['get','class'],'wood'],paint:{'fill-pattern':'tree','fill-opacity':Z(9,.25,15,.3)}},
+  {id:'wood',type:'fill',source:'omt','source-layer':'landcover',minzoom:12,filter:['==',['get','class'],'wood'],paint:{'fill-pattern':'tree','fill-opacity':Z(12,0,12.8,.18,15,.26)}},
   {id:'park',type:'fill',source:'omt','source-layer':'park',paint:{'fill-color':MP.olive,'fill-opacity':.08}},
   {id:'water',type:'fill',source:'omt','source-layer':'water',paint:{'fill-color':MP.pool}},
   {id:'bank',type:'line',source:'omt','source-layer':'water',paint:{'line-color':RIV,'line-width':Z(6,.5,14,1.1),'line-opacity':.9}},
@@ -883,14 +884,14 @@ function glyphSVG(k,o={}){let s;const P=gParts(k,o);
 /* the same glyph on a canvas, centred at x,y and `size` across. lit: filled with the Dye; on: lit with the dotted ring */
 const g2d={};
 /* over a camera picture or the radar the ground is unknown, so an open glyph is always light parchment with dark ink */
-function glyphOn(g,k,o,x,y,size,state,chart){const P=gParts(k,o);if(!P)return false;const lit=state==='lit'||state==='on',body=state==='on'?MP.gold:lit?MP.brass:chart?MP.body:CH_DAY.paper,line=lit?MP.obs:chart?MP.vellum:CH_DAY.ink,sc=size/48;
+function glyphOn(g,k,o,x,y,size,state,chart){const P=gParts(k,o);if(!P)return false;const W=chart?1.4:1;const lit=state==='lit'||state==='on',body=state==='on'?MP.gold:lit?MP.brass:chart?MP.body:CH_DAY.paper,line=lit?MP.obs:chart?MP.vellum:CH_DAY.ink,sc=size/48;
  g.save();g.translate(x-size/2,y-size/2);g.scale(sc,sc);g.lineJoin='round';g.lineCap='round';
  const path=q=>q[0]==='c'?(()=>{const p=new Path2D();p.arc(24,24,q[1],0,Math.PI*2);return p})():(g2d[q[1]]=g2d[q[1]]||new Path2D(q[1]));
  if(state==='on'){g.setLineDash([3,2.5]);g.strokeStyle=MP.gold;g.lineWidth=2.6;g.beginPath();g.arc(24,24,22,0,Math.PI*2);g.stroke();g.setLineDash([])}
- for(const q of P)if(q[2]==='f'||q[2]==='fd'){const p=path(q);g.strokeStyle=MP.obs;g.globalAlpha=.55;g.lineWidth=5;g.stroke(p);g.globalAlpha=1}
+ for(const q of P)if(q[2]==='f'||q[2]==='fd'){const p=path(q);g.strokeStyle=MP.obs;g.globalAlpha=.55;g.lineWidth=5*W;g.stroke(p);g.globalAlpha=1}
  for(const q of P){if(q[0]==='t'){g.fillStyle=line;g.font=`${q[4]}px "IM Fell English SC",serif`;g.textAlign='center';g.fillText(q[3],q[1],q[2]);continue}const p=path(q),r=q[2];
-  if(r==='f'||r==='fd'){g.fillStyle=body;g.fill(p);g.strokeStyle=line;g.lineWidth=1.9;if(r==='fd')g.setLineDash([2.2,2]);g.stroke(p);g.setLineDash([])}
-  else if(r==='o'||r==='is'){g.strokeStyle=line;g.lineWidth=1.7;g.stroke(p)}else if(r==='i'){g.fillStyle=g.strokeStyle=line;g.lineWidth=1.6;g.fill(p);g.stroke(p)}else if(r==='k'){g.fillStyle=line;g.fill(p)}}
+  if(r==='f'||r==='fd'){g.fillStyle=body;g.fill(p);g.strokeStyle=line;g.lineWidth=1.9*W;if(r==='fd')g.setLineDash([2.2,2]);g.stroke(p);g.setLineDash([])}
+  else if(r==='o'||r==='is'){g.strokeStyle=line;g.lineWidth=1.7*W;g.stroke(p)}else if(r==='i'){g.fillStyle=g.strokeStyle=line;g.lineWidth=1.6*W;g.fill(p);g.stroke(p)}else if(r==='k'){g.fillStyle=line;g.fill(p)}}
  g.restore();return true}
 const markState=s=>S.active===s.id?'on':lit(s.id)||/^gate/.test(s.id)&&S.round&&S.round.hit.includes(+s.id.slice(4))?'lit':'open';
 const markKind=(s,id)=>{
@@ -932,8 +933,8 @@ function readKey(){const g=([k,st,o,t])=>`<div class="kitem"><span class="kg ${s
 function startMap(){if(map)return;const css=document.createElement('link'),js=document.createElement('script'),u=NB?'vendor/maplibre-gl.':'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.';css.rel='stylesheet';css.href=u+'css';js.src=u+'js';document.head.append(css,js);NOMAP();
  js.onload=async()=>{try{dress();const st=chartStyle(CH);
   map=new maplibregl.Map({container:'map',style:st,center:[pos.lng,pos.lat],zoom:16.2,pitch:52,attributionControl:{compact:true,customAttribution:'Map lettering: IM Fell, by Igino Marini (OFL)'}});map.on('styleimagemissing',e=>{if(e.id==='tree')map.addImage('tree',chTree(CH.wood),{pixelRatio:2})});setTimeout(()=>{const a=document.querySelector('.maplibregl-ctrl-attrib');if(a){a.classList.remove('maplibregl-compact-show');a.removeAttribute('open')}},9000);
-  map.on('load',()=>{mapOK=true;$('radar').hidden=true;for(const[id,w,o]of[['court',3,.5],['trail',4,.55],['casing',11,.85],['route',7,1]]){map.addSource(id,{type:'geojson',data:geo([])});map.addLayer({id,type:'line',source:id,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':id==='casing'?MP.obs:MLINE[id],'line-width':w,'line-opacity':o,...(id==='court'?{'line-dasharray':[1,2]}:{})}})}try{map.addSource('far',{type:'geojson',data:{type:'FeatureCollection',features:[]}});const GL={layout:{'icon-image':['get','ic'],'icon-size':['interpolate',['linear'],['zoom'],...GSZ.flat()],'icon-padding':2,'symbol-sort-key':['get','k']},paint:{'icon-opacity':['case',['==',['get','u'],1],.5,1]}};
- map.addLayer({id:'far',type:'symbol',source:'far',filter:['all',['==',['get','near'],0],['==',['get','minor'],0]],...GL});map.addLayer({id:'farm',type:'symbol',source:'far',minzoom:9.5,filter:['all',['==',['get','near'],0],['==',['get','minor'],1]],...GL,paint:{'icon-opacity':['interpolate',['linear'],['zoom'],9.5,0,10.2,['case',['==',['get','u'],1],.45,.85]]}});map.addLayer({id:'farn',type:'symbol',source:'far',maxzoom:12,filter:['==',['get','near'],1],...GL,layout:{...GL.layout,'icon-allow-overlap':true}});for(const l of['town-dot','village','town'])if(map.getLayer(l))map.moveLayer(l);
+  map.on('load',()=>{mapOK=true;$('radar').hidden=true;for(const[id,w,o]of[['court',3,.5],['trail',4,.55],['casing',11,.85],['route',7,1]]){map.addSource(id,{type:'geojson',data:geo([])});map.addLayer({id,type:'line',source:id,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':id==='casing'?MP.obs:MLINE[id],'line-width':w,'line-opacity':o,...(id==='court'?{'line-dasharray':[1,2]}:{})}})}try{map.addSource('far',{type:'geojson',data:{type:'FeatureCollection',features:[]}});const GL={layout:{'icon-image':['get','ic'],'icon-size':['interpolate',['linear'],['zoom'],...GSZ.flat()],'icon-padding':2,'symbol-sort-key':['get','k']},paint:{'icon-opacity':['case',['==',['get','u'],1],.72,1]}};
+ map.addLayer({id:'far',type:'symbol',source:'far',filter:['all',['==',['get','near'],0],['==',['get','minor'],0]],...GL});map.addLayer({id:'farm',type:'symbol',source:'far',minzoom:9.5,filter:['all',['==',['get','near'],0],['==',['get','minor'],1]],...GL,paint:{'icon-opacity':['interpolate',['linear'],['zoom'],9.5,0,10.2,['case',['==',['get','u'],1],.68,.95]]}});map.addLayer({id:'farn',type:'symbol',source:'far',maxzoom:12,filter:['==',['get','near'],1],...GL,layout:{...GL.layout,'icon-allow-overlap':true}});for(const l of['town-dot','village','town'])if(map.getLayer(l))map.moveLayer(l);
  const gz=()=>document.documentElement.style.setProperty('--gpx',gpx(map.getZoom()).toFixed(1)+'px');map.on('zoom',gz);gz();
  for(const L of['far','farm','farn'])map.on('click',L,e=>{const f=e.features&&e.features[0];if(!f)return;const p=f.properties;toast(p.n+'. '+(p.s||'')+(pos?'. '+say(dist(pos,{lat:e.lngLat.lat,lng:e.lngLat.lng})):''))});}catch(e){}chartReaches();chartFrame();map.on('zoom',chartFrame);map.on('move',()=>{if(!$('frame').hidden)roseTurn()});$('frame').querySelector('.cart').addEventListener('click',readKey);map.on('moveend',chartFrame);paint()});
   map.on('dragstart',()=>{follow=false});}catch{NOMAP()}}}

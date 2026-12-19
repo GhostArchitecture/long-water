@@ -37,6 +37,6 @@ async def main():
         check('gold is your route',str(a['route']).lower() in ('#d4af37','rgba(212,175,55,1)'),a['route'])
         await pg.evaluate("works()");await pg.wait_for_timeout(300);t=await pg.inner_text('#read');check('the Dye Works has no Streets setting','Streets' not in t and 'By the hour' not in t)
         await pg.click('#close');await pg.evaluate("readKey()");await pg.wait_for_timeout(300)
-        k=await pg.evaluate("(()=>{const e=document.querySelector('#read .kg svg.glyph .gf');return e?getComputedStyle(e).fill:null})()");check('the key draws glyphs in the chart colors',k=='rgb(39, 36, 33)',k)
+        k=await pg.evaluate("(()=>{const e=document.querySelector('#read .kg svg.glyph .gf');return e?getComputedStyle(e).fill:null})()");check('the key draws glyphs in the chart colors',k=='rgb(51, 46, 40)',k)
         check('no page errors',not errs,errs[:3]);await b.close();sys.exit(1 if fails else 0)
 asyncio.run(main())
