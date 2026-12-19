@@ -5,6 +5,7 @@ sys.path.insert(0,'/home/claude/long-water/tools/ohio')
 from shapely.geometry import shape,Point
 from shapely.strtree import STRtree
 import gen
+sys.path.insert(0,'/home/claude/audit');from respect import drop
 from motifs import M
 from court_motifs import CM,COURT_OF
 src=open('/home/claude/long-water/tools/ohio/anchors.py').read();exec(src[src.index('KIND=['):src.index('rows=collections')])
@@ -59,6 +60,8 @@ for q,r in rows.items():
     # a building counts only when its name says what kind of working building it is; estate names (Hickory Hill, Mount Hope) are homes far more often than not
     if k=='building' and (re.search(r'\b(plantation|home|house|manor|estate|residence|homestead|farm|dwelling|villa)\b',r['desc'].lower()) or not re.search(r'\b(building|bank|store|mill|block|exchange|office|post office|warehouse|depot|company|market|arcade|factory|works|customs|opera|commercial|historic district|courthouse|hall|tower|garage|station|shop|plaza|center|centre|lofts?)\b',r['name'].lower())):why['a building with no working name']+=1;continue
     if re.search(r'\bhotel\b',r['name'].lower()):why['excluded ground']+=1;continue
+    dw=drop(r['name'],k)
+    if dw:why['rule 6: '+dw]+=1;continue
     p=Point(r['lng'],r['lat']);hu=huc(p)
     if not hu:why['no basin']+=1;continue
     if tribal(p):why['tribal land']+=1;continue

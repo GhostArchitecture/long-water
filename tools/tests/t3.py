@@ -1,3 +1,4 @@
+import os
 import asyncio,json,math,re
 from playwright.async_api import async_playwright
 APP='/home/claude/blueblaze/app/'
@@ -17,9 +18,7 @@ async def main():
         async def h(r):
             u=r.request.url
             if u.startswith('https://x.test/'):
-                import os,urllib.parse as U;f=U.unquote(u.split('https://x.test/')[1].split('?')[0].split('#')[0]) or 'index.html'
-                if not os.path.exists(APP+f): return await r.fulfill(status=404,body='')
-                return await r.fulfill(path=APP+f,content_type='text/html' if f.endswith('html') else 'font/ttf' if f.endswith('ttf') else 'application/x-protobuf' if f.endswith('pbf') else 'application/json')
+                f=u.split('https://x.test/')[1].split('?')[0] or 'index.html'; return await (r.fulfill(path=APP+f,content_type='text/html' if f.endswith('html') else 'application/json') if os.path.exists(APP+f) else r.abort())
             H={'Access-Control-Allow-Origin':'*'}
             m=re.search(r'nearest/v1/foot/([-\d.]+),([-\d.]+)',u)
             if m: hits.append('n'); return await r.fulfill(json={'waypoints':[{'location':[float(m[1]),float(m[2])],'distance':9}]},headers=H)
