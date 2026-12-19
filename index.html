@@ -412,9 +412,18 @@ function readPilgAll(){const by=c=>PG.sites.filter(s=>s.cat===c).sort((a,b)=>pos
  reader(`<h2>Pilgrimages</h2><p class="dim">${PG.sites.filter(keptNow).length} of ${PG.sites.length} kept this season. Places chosen by hand, each with its sourced record and nothing more. Daylight and posted hours only.</p>${Object.keys(PGCAT).map(c=>`<h3>${PGCAT[c][0]}</h3><p class="dim">${esc(PG.frames[c])}</p>${by(c).map(pgRow).join('')}`).join('')}`)}
 /* Reach tiles: the country is cut by river basin (HUC4). Tiles near you load on the way; their seals are checked live
    against the walking network before they show, and the result is kept on this phone */
-let TIX=null,TLOAD={},SNAPC={};try{SNAPC=JSON.parse(localStorage.getItem('longwater.snap')||'{}')}catch{}
+let TIX=null,TLOAD={},SNAPC={},RIX=null,RLOAD={},rWait=0;
+async function rtiles(){if(!AT||!pos||Date.now()<rWait)return;try{if(!RIX)RIX=await(await fetch('rounds/index.json')).json()}catch{rWait=Date.now()+60000;return}
+ const near=RIX.filter(([id,x0,y0,x1,y1])=>!RLOAD[id]&&pos.lng>x0-1.2&&pos.lng<x1+1.2&&pos.lat>y0-.9&&pos.lat<y1+.9);if(!near.length)return;for(const[id]of near)RLOAD[id]='…';
+ const got=await Promise.all(near.map(([id])=>fetch('rounds/'+id+'.json').then(r=>r.json()).catch(()=>null)));let n=0;
+ if(!AT.gi)AT.gi=Object.fromEntries(AT.grounds.map((g,i)=>[g.id,i]));
+ for(let i=0;i<near.length;i++){const t=got[i];if(!t){delete RLOAD[near[i][0]];rWait=Date.now()+60000;continue}RLOAD[near[i][0]]=1;n++;
+  for(const g of t.grounds)if(!AT.g[g.id]){AT.g[g.id]=g;AT.gi[g.id]=AT.grounds.length;AT.grounds.push(g)}
+  for(const r of t.rounds)if(!AT.r[r.id]&&AT.g[r.g]){AT.r[r.id]=r;AT.rounds.push(r);(AT.of[r.g]=AT.of[r.g]||[]).push(r)}
+  for(const[a,b]of t.water||[])if(a in AT.gi&&b in AT.gi)AT.water.push([AT.gi[a],AT.gi[b]])}
+ if(n&&netOn&&mapOK){map.getSource('rings').setData(geo(AT.rounds.filter(r=>r.l).map(r=>ringOf(r).map(p=>[p.lng,p.lat]))));netWas='';netPaint()}if(n){stand();paint()}}try{SNAPC=JSON.parse(localStorage.getItem('longwater.snap')||'{}')}catch{}
 const SLIM={'covered bridge':60,bridge:45,lock:150,mill:150,dam:200,falls:250,spring:250,preserve:2000,park:2000,district:150};
-async function tiles(){if(!pos)return;try{if(!TIX)TIX=await(await fetch('packs/index.json')).json()}catch{tilesAt=null;tilesWait=Date.now()+60000;return}
+async function tiles(){if(!pos)return;rtiles();try{if(!TIX)TIX=await(await fetch('packs/index.json')).json()}catch{tilesAt=null;tilesWait=Date.now()+60000;return}
  const near=TIX.filter(([id,x0,y0,x1,y1])=>!TLOAD[id]&&pos.lng>x0-1.2&&pos.lng<x1+1.2&&pos.lat>y0-.9&&pos.lat<y1+.9);if(!near.length)return;
  for(const[id]of near)TLOAD[id]='…';const got=await Promise.all(near.map(([id])=>fetch('packs/'+id+'.json').then(r=>r.json()).catch(()=>null)));
  let n=0;for(let i=0;i<near.length;i++){const t=got[i];if(!t){delete TLOAD[near[i][0]];tilesAt=null;tilesWait=Date.now()+60000;continue}TLOAD[near[i][0]]=1;n++;const has=new Set(RX.seals.map(s=>s.id)),hr=new Set(RX.reaches.map(r=>r.id)),hb=new Set(RX.basins.map(b=>b.id));
@@ -651,7 +660,7 @@ const FAR=['The bearer who brought the cup this far had set out young. The Order
 const OWNS='The Order keeps no story here. This ground has its own.';
 let AT=null,wide=false;
 const unline=s=>{const o=[];let i=0,la=0,ln=0;const n=()=>{let r=0,k=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<k;k+=5}while(b>=32);return r&1?~(r>>1):r>>1};while(i<s.length){la+=n();ln+=n();o.push({lat:la/1e5,lng:ln/1e5})}return o};
-async function atlas(){try{const j=await(await fetch('atlas.json')).json();AT={...j,g:Object.fromEntries(j.grounds.map(g=>[g.id,g])),r:Object.fromEntries(j.rounds.map(r=>[r.id,r])),of:{}};for(const r of j.rounds)(AT.of[r.g]=AT.of[r.g]||[]).push(r);if(pos)paint()}catch{}}
+async function atlas(){try{const j=await(await fetch('atlas.json')).json();AT={...j,g:Object.fromEntries(j.grounds.map(g=>[g.id,g])),r:Object.fromEntries(j.rounds.map(r=>[r.id,r])),of:{}};for(const r of j.rounds)(AT.of[r.g]=AT.of[r.g]||[]).push(r);if(pos){paint();rtiles()}}catch{}}
 const rd=()=>AT&&S.round?AT.r[S.round.id]:null,ringOf=r=>r.pts||(r.l?r.pts=unline(r.l):null),own=r=>!!AT.g[r.g].own||/mound/i.test(r.n)||r.g==='shawnee-lookout';
 const span=r=>{if(!r.c){const p=ringOf(r);r.c=[0];for(let i=1;i<p.length;i++)r.c.push(r.c[i-1]+dist(p[i-1],p[i]))}return r.c};
 const onRing=(r,q)=>{const p=ringOf(r),c=span(r);let b={off:1e9,s:0};for(let i=1;i<p.length;i++){const a=off(q,p[i-1]),z=off(q,p[i]),dx=z.e-a.e,dy=z.n-a.n,L=dx*dx+dy*dy||1,u=clamp(-(a.e*dx+a.n*dy)/L,0,1),d=Math.hypot(a.e+u*dx,a.n+u*dy);if(d<b.off)b={off:d,s:c[i-1]+u*Math.sqrt(L)}}return b};
@@ -1193,7 +1202,7 @@ function practice(){sim={t:Date.now()};S={...seed(),look:S.look};open();toast('P
 let last=0;function loop(t){requestAnimationFrame(loop);if(document.hidden)return;if(mode==='ar'){drawAR();return}if(t-last<(mapOK?120:50))return;last=t;if(!pos)return;if(!mapOK){$('radar').hidden=false;const[g,W,H]=size($('radar'));g.fillStyle=C.deep;g.fillRect(0,0,W,H);tracker(g,W/2,H*.44,Math.min(W,H)*.42,500,true)}else if(meMark&&heading!=null){meMark.setRotation(heading);if(follow&&!map.isMoving())map.setBearing(heading)}}
 
 dress();greet();boot();atlas();reaches();pilgrims();avatarLoad();
-window.__lw={tiles,checkNear,get SNAPC(){return SNAPC},get TLOAD(){return TLOAD},wild,offered,waterNow,ERR,standing,verdict,swear,unswear,readCourts,compass,titleNow,glutN,VERD,openRoll,ctier,bank,openEarned,cdayN,thr,claimNear,target,award,merge,readLog,dyeRGB,makeDrops,CODDS,get AV(){return AV},get GEAR(){return GEAR},avFrame,get fast(){return fast},get PG(){return PG},get hush(){return hush},pgOpen,season,readPilg,readPilgAll,chartTint,get CH(){return CH},get AT(){return AT},get RX(){return RX},stops,onFix,offers,carryT,has,wild,basinOf,tide,ken,bearing,climb,answer,slots,used,page,get BAS(){return BAS},get route(){return route},gates,ringOf,roundT,get map(){return map},dress,C,get S(){return S},get pos(){return pos},get near(){return near},onOri,get heading(){return heading},get mapOK(){return mapOK}};
+window.__lw={tiles,rtiles,get AT(){return AT},get RLOAD(){return RLOAD},checkNear,get SNAPC(){return SNAPC},get TLOAD(){return TLOAD},wild,offered,waterNow,ERR,standing,verdict,swear,unswear,readCourts,compass,titleNow,glutN,VERD,openRoll,ctier,bank,openEarned,cdayN,thr,claimNear,target,award,merge,readLog,dyeRGB,makeDrops,CODDS,get AV(){return AV},get GEAR(){return GEAR},avFrame,get fast(){return fast},get PG(){return PG},get hush(){return hush},pgOpen,season,readPilg,readPilgAll,chartTint,get CH(){return CH},get AT(){return AT},get RX(){return RX},stops,onFix,offers,carryT,has,wild,basinOf,tide,ken,bearing,climb,answer,slots,used,page,get BAS(){return BAS},get route(){return route},gates,ringOf,roundT,get map(){return map},dress,C,get S(){return S},get pos(){return pos},get near(){return near},onOri,get heading(){return heading},get mapOK(){return mapOK}};
 }
 </script>
 </body>
