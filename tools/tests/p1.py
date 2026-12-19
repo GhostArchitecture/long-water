@@ -55,7 +55,7 @@ async def main():
         # the Errands page and the reader
         await pg.click('[data-tab=quests]');await pg.wait_for_timeout(400)
         await st("[...document.querySelectorAll('h3')].find(x=>x.textContent==='Pilgrimages').scrollIntoView()");await pg.screenshot(path=f'p_{ENG}_list.png')
-        txt=await pg.inner_text('#page');check('Errands lists pilgrimages','Woodside Cemetery' in txt.split('Pilgrimages')[1][:600],txt.split('Pilgrimages')[1][:200].replace('\n',' | '))
+        txt=await pg.inner_text('#page');check('Errands lists pilgrimages','Woodside Cemetery' in txt.split('Places chosen by hand')[1][:600],txt.split('Places chosen by hand')[1][:200].replace('\n',' | '))
         await pg.click('[data-pgall]');await pg.wait_for_timeout(400);await pg.screenshot(path=f'p_{ENG}_all.png')
         allt=await pg.inner_text('#read');check('all fourteen, by category',all(k in allt for k in ['Garden cemeteries','Churches, from the street','Earthworks and village sites','Veterans']) and allt.count('Kept this season')==0)
         await pg.click('#close');await pg.click('[data-pg=woodside]');await pg.wait_for_timeout(400);await pg.screenshot(path=f'p_{ENG}_read.png')
