@@ -33,8 +33,8 @@ async def main():
         check('sixty commons, no repeats',len(set(got))==60 and all(got),len(set(got)))
         d=await pg.evaluate("(()=>{const r=__lw.openRoll({x:.2,u:.5,th:7});return{dup:r.dup,th:r.th,thr:__lw.thr(),n:__lw.S.ward.have[r.it.id].n}})()")
         check('a common after the set is whole is a duplicate, for thread',d=={'dup':1,'th':20,'thr':20,'n':2},d)
-        u=await pg.evaluate("(()=>{const a=__lw.openRoll({x:.05,u:.5,th:7}),b=__lw.openRoll({x:.05,u:.5,th:7});return[a.it&&a.it.id,b.wait,__lw.S.wait[1]]})()")
-        check('the one drawn uncommon first, then a sealed cache',u==['c57',1,1],u)
+        u=await pg.evaluate("(()=>{const r=[0,1,2].map(()=>{const a=__lw.openRoll({x:.05,u:.5,th:7});return a.it&&a.it.id}),b=__lw.openRoll({x:.05,u:.5,th:7});return[r.sort(),b.wait,__lw.S.wait[1],__lw.waterNow()]})()")
+        check('the drawn uncommons first (the First Water set too, here in Ohio), then a sealed cache',u[:3]==[['c200','c203','c57'],1,1] and u[3]=='05',u)
         t=await pg.evaluate("(()=>{const r=__lw.openRoll({x:.9,u:.5,th:11});return[r.th,!!r.it,__lw.thr()]})()")
         check('two in three hold thread',t==[11,False,31],t)
         # --- walked caches, laid with the relics on walkable ways
