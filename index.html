@@ -1151,7 +1151,9 @@ function onOri(e){if((e.alpha==null&&e.webkitCompassHeading==null)||e.webkitComp
  ori={a:a+fix+nudge,b,c};const m=mat(),f=[-m[2],-m[5],-m[8]];heading=mod((Math.abs(f[2])>.75?-ori.a:deg(Math.atan2(f[0],f[1])))+nudge,360)}
 function mat(){const o=ori||{a:yaw,b:90,c:0},X=rad(o.b),Y=rad(o.c),Z=rad(o.a),cX=Math.cos(X),sX=Math.sin(X),cY=Math.cos(Y),sY=Math.sin(Y),cZ=Math.cos(Z),sZ=Math.sin(Z);
  return[cZ*cY-sZ*sX*sY,-cX*sZ,cY*sZ*sX+cZ*sY,cY*sZ+cZ*sX*sY,cZ*cX,sZ*sY-cZ*cY*sX,-cX*sY,sX,cX*cY]}
-function drawAR(){const[g,W,H]=size($('ar')),f=Math.max(W,H)/2/Math.tan(rad(31)),m=mat(),sa=rad((screen.orientation&&screen.orientation.angle)||0);g.clearRect(0,0,W,H);if(!pos)return;
+function drawAR(){const[g,W,H]=size($('ar')),f=Math.max(W,H)/2/Math.tan(rad(31)),m=mat(),sa=rad((screen.orientation&&screen.orientation.angle)||0);g.clearRect(0,0,W,H);
+ if(stream){const v=$('cam'),vw=v.videoWidth,vh=v.videoHeight;if(vw&&vh&&v.readyState>=2){const k=Math.max(W/vw,H/vh),dw=vw*k,dh=vh*k;try{g.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh)}catch{}}}
+ if(!pos)return;
  const pr=(e,n,u)=>{const x=m[0]*e+m[3]*n+m[6]*u,y=m[1]*e+m[4]*n+m[7]*u,z=m[2]*e+m[5]*n+m[8]*u;if(z>-.6)return null;const X=x*Math.cos(sa)-y*Math.sin(sa),Y=x*Math.sin(sa)+y*Math.cos(sa);return[W/2-f*X/z,H/2+f*Y/z,-z]};
  if(!stream){g.fillStyle=C.slab;g.fillRect(0,0,W,H);const hz=pr(Math.sin(rad(-yaw))*1e5,Math.cos(rad(-yaw))*1e5,0),hy=hz?hz[1]:H/2;g.fillStyle=C.deep;g.fillRect(0,hy,W,H-hy);g.strokeStyle=C.line;g.lineWidth=1;const o={e:mod(-pos.lng*85800,12),n:mod(-pos.lat*111195,12)};
   for(let i=-12;i<=12;i++)for(const ax of[0,1]){g.beginPath();let on=0;for(let k=-150;k<=150;k+=5){const q=ax?pr(i*12+o.e,k,-1.5):pr(k,i*12+o.n,-1.5);if(q&&q[2]<160){g[on?'lineTo':'moveTo'](q[0],q[1]);on=1}else on=0}g.stroke()}}
@@ -1177,7 +1179,7 @@ function drawAR(){const[g,W,H]=size($('ar')),f=Math.max(W,H)/2/Math.tan(rad(31))
  tracker(g,62,top0+142,46,250,false)}
 let mode='map',sightAt=0;
 async function openAR(){if(hush)return toast('The camera stays down on '+hush.name);mode='ar';$('ar').hidden=false;$('map').style.visibility='hidden';$('radar').hidden=true;$('side').hidden=true;document.body.classList.add('seeing');$('arbtn').textContent='Lower';
- if(goal()&&pos&&!ori)yaw=-bear(pos,goal());if(!sim){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});if(mode!=='ar')return closeAR();$('cam').srcObject=stream;$('cam').hidden=false;await $('cam').play();toast('Stand still. Drag sideways to line a seal up with the street.')}catch{toast('No camera here. Allow it in your browser settings to see the street.')}}}
+ if(goal()&&pos&&!ori)yaw=-bear(pos,goal());if(!sim){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});if(mode!=='ar')return closeAR();$('cam').srcObject=stream;$('cam').hidden=false;await $('cam').play();if(S.veilHint!==dayKey()){S.veilHint=dayKey();save();toast('Stand still. Drag sideways to line a seal up with the street.')}}catch{toast('No camera here. Allow it in your browser settings to see the street.')}}}
 function closeAR(){mode='map';if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('cam').hidden=true;$('cam').srcObject=null;$('ar').hidden=true;$('map').style.visibility='';$('radar').hidden=mapOK;$('side').hidden=false;document.body.classList.remove('seeing');$('arbtn').textContent='Raise the veil'}
 {let x0=null;const a=$('ar');a.addEventListener('pointerdown',e=>{x0=e.clientX;a.setPointerCapture(e.pointerId)});a.addEventListener('pointermove',e=>{if(x0==null)return;const d=(e.clientX-x0)*.11;x0=e.clientX;if(ori)nudge+=d;else{yaw+=d;heading=mod(-yaw,360)}});for(const k of['pointerup','pointercancel'])a.addEventListener(k,()=>x0=null)}
 
