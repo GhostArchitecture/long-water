@@ -33,10 +33,10 @@ async def main():
         check('sixty commons, no repeats',len(set(got))==60 and all(got),len(set(got)))
         d=await pg.evaluate("(()=>{const r=__lw.openRoll({x:.2,u:.5,th:7});return{dup:r.dup,th:r.th,thr:__lw.thr(),n:__lw.S.ward.have[r.it.id].n}})()")
         check('a common after the set is whole is a duplicate, for thread',d=={'dup':1,'th':20,'thr':20,'n':2},d)
-        u=await pg.evaluate("(()=>{const w=__lw.waterNow(),pool=Object.values(__lw.GEAR).filter(i=>(i.tier||0)===1&&!i.earn&&(!i.w||i.w===w)).map(i=>i.id).sort(),r=pool.map(()=>{const a=__lw.openRoll({x:.05,u:.5,th:7});return a.it&&a.it.id}).sort(),b=__lw.openRoll({x:.05,u:.5,th:7});return[r,pool,b.wait,__lw.S.wait[1],w]})()")
-        check('every drawn uncommon first (the First Water set too, here in Ohio), then a sealed cache',u[0]==u[1] and len(u[1])>=18 and u[2]==1 and u[3]==1 and u[4]=='05',u)
-        t=await pg.evaluate("(()=>{const r=__lw.openRoll({x:.9,u:.5,th:11});return[r.th,!!r.it,__lw.thr()]})()")
-        check('two in three hold thread',t==[11,False,31],t)
+        u=await pg.evaluate("(()=>{const w=__lw.waterNow(),pool=Object.values(__lw.GEAR).filter(i=>(i.tier||0)===1&&!i.earn&&(!i.w||i.w===w)).map(i=>i.id).sort(),r=pool.map(()=>{const a=__lw.openRoll({x:.05,u:.5,th:7});return a.it&&a.it.id}).sort(),full=Object.values(__lw.GEAR).filter(i=>(i.tier||0)===1&&!i.w&&!i.earn).length>=45,b=__lw.openRoll({x:.05,u:.5,th:7});return[r,pool,b.wait,(__lw.S.wait||{})[1],w,full,!!b.th]})()")
+        check('every drawn uncommon first (the First Water set too, here in Ohio), then a sealed cache, or thread once every uncommon is drawn',u[0]==u[1] and len(u[1])>=18 and u[4]=='05' and ((u[5] and not u[2] and u[6]) or (not u[5] and u[2]==1 and u[3]==1)),u[2:])
+        t=await pg.evaluate("(()=>{const t0=__lw.thr(),r=__lw.openRoll({x:.9,u:.5,th:11});return[r.th,!!r.it,__lw.thr()-t0]})()")
+        check('two in three hold thread',t==[11,False,11],t)
         # --- walked caches, laid with the relics on walkable ways
         await pg.evaluate("(()=>{const S=__lw.S;S.ward={have:{},worn:{}};S.thr={e:0,s:0};S.wait=[0,0,0,0,0,0];S.cday=null;S.caches=[];S.drops=[];S.laid=null;__lw.makeDrops()})()")
         for _ in range(40):
