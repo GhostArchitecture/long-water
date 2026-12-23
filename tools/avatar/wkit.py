@@ -73,6 +73,7 @@ def staff(p,top,shaft='w',length=46,foot=None,paint=None):
     else:cv[length-1][x]='#';cv[length-1][x+1]='#'
     f=p.grid(*rows(cv))
     cx=tw//2;cs=canvas(28,40);pole(cs,1,37,19,13,shaft);stamp(cs,top,19-cx,13-th)
+    if foot:stamp(cs,foot,max(0,2-len(foot[0])//2),40-len(foot))
     s=p.grid(*rows(cs))
     return {'f':[-2-x,-28,f,'h'],'b':[-2-x,-28,f,'u'],'s':[-1,-32,s,'h']}
 
