@@ -1,5 +1,5 @@
 /* Keeps Sonic Cornucopia working offline. It shares an address with Striddent, so it only ever touches its own caches. */
-const MINE = 'cornucopia-', CACHE = MINE + 'v2';
+const MINE = 'cornucopia-', CACHE = MINE + 'v3';
 const FILES = ['./', 'manifest.webmanifest', 'icon.png', 'icon-192.png', 'fonts/grenze-gotisch-latin-600-normal.woff2', 'fonts/alegreya-sans-latin-500-normal.woff2', 'fonts/alegreya-sans-latin-700-normal.woff2', 'fonts/alegreya-latin-400-normal.woff2', 'fonts/fraunces-latin-600-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith(MINE) && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));

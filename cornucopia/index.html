@@ -59,7 +59,12 @@ button[aria-pressed=true]{border-color:var(--bone);border-width:2px}
 #tabs button{min-height:58px;padding:0}
 .subnav{display:flex;padding:0 5px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}.subnav::-webkit-scrollbar{display:none}
 .subnav button{flex:0 0 auto;min-height:44px;padding:0 15px;scroll-snap-align:center}
-.sec .subnav{position:sticky;top:4px;z-index:5;margin:10px 0 18px}
+.cap{position:sticky;top:4px;z-index:5;margin:10px 0 18px}
+/* page text fades to the ground before it reaches a pill, so it never runs under the labels */
+.cap::before{content:"";position:absolute;inset:calc(-28px - var(--t)) -16px -16px;pointer-events:none;opacity:0;transition:opacity .15s;background:linear-gradient(var(--deep) calc(100% - 26px),transparent)}
+.cap.stuck::before{opacity:1}
+#veil{position:fixed;inset:auto 0 calc(0px - var(--gap));height:calc(104px + var(--b));z-index:7;pointer-events:none;background:linear-gradient(transparent,var(--deep) 34px)}
+body[data-tab=stage] #veil{display:none}@media(min-width:860px){#veil{display:none}}
 
 /* the stage, where the game has its map */
 #stage{position:fixed;inset:0 var(--side) calc(0px - var(--gap)) 0;overflow:hidden;background:var(--deep)}
@@ -67,7 +72,7 @@ button[aria-pressed=true]{border-color:var(--bone);border-width:2px}
 #hud{position:absolute;left:12px;right:12px;top:calc(10px + var(--t));display:flex;gap:8px;max-width:560px}
 #hud>*{background:var(--glass);border:1px solid var(--line);border-radius:4px;padding:8px 12px}
 #rankbox{flex:1;text-align:left;display:block;min-height:0;font-weight:500;line-height:1.4;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#rankbox b{font:600 21px/1 var(--head)}
-.bar{height:5px;background:var(--line);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--paint)}
+.bar{height:5px;background:var(--line);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--paint)}.bar.beats{-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(25% - 5px),#0000 0 25%);mask:repeating-linear-gradient(90deg,#000 0 calc(25% - 5px),#0000 0 25%)}
 #milebox{display:flex;align-items:center;gap:8px}#milebox svg{display:block}#miles{font-size:21px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums lining-nums}
 #side{position:absolute;right:12px;top:calc(92px + var(--t));display:grid;gap:8px}#side button{width:48px;height:48px;padding:0;background:var(--glass)}
 #low{position:absolute;left:12px;right:12px;bottom:calc(82px + var(--b));display:grid;gap:10px;max-width:560px;margin:auto}
@@ -75,7 +80,7 @@ button[aria-pressed=true]{border-color:var(--bone);border-width:2px}
 #card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:4px;padding:14px}
 #card h2{font-size:25px;padding-right:38px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #status{color:var(--dim);font-size:15px;margin-top:3px}
-#live{display:flex;align-items:center;gap:8px;margin-top:12px}#live button{flex:none}#live .ic{width:48px;padding:0}#live input{flex:1}#tapB{flex:1!important}
+#live{display:flex;align-items:center;gap:8px;margin-top:12px}#live button{flex:none}#live .ic{width:48px;padding:0}#prog{flex:1}#prog div{display:flex;justify-content:space-between;margin-top:-9px;font-size:14px;line-height:1.1;color:var(--dim);font-variant-numeric:tabular-nums lining-nums}#tapB{flex:1!important}
 #fold{position:absolute;top:6px;right:6px;width:44px;height:44px;min-height:0;padding:0;background:none!important;border:0;color:var(--dim);box-shadow:none!important}#fold svg{transition:transform .2s}
 .fold #live{display:none}.fold #card{padding:10px 14px}.fold #card h2{font-size:19px}.fold #fold{top:3px}.fold #fold svg{transform:rotate(180deg)}
 #wake{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + var(--b));color:var(--bone);display:none;white-space:nowrap}
@@ -140,7 +145,7 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
     <button id="sRest" aria-label="Clear the stage"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg></button>
   </div>
   <div id="low">
-    <div id="srcs" class="subnav glass" role="group" aria-label="Sound source"><i class="lens" aria-hidden="true"></i><button data-src="ride">Ride along</button><button data-src="file">My tracks</button><button data-src="mic">Listen</button><button data-src="groove">Test loop</button></div>
+    <div id="srcs" class="subnav glass" role="group" aria-label="Sound source"><i class="lens" aria-hidden="true"></i><button data-src="ride">Ride along</button><button data-src="file">Play tracks</button><button data-src="mic">Listen</button><button data-src="groove">Test loop</button></div>
     <section id="card" aria-label="Now playing">
       <button id="fold" aria-label="Fold the card" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
       <h2 id="ttl">Ride along</h2><div id="status" role="status"></div>
@@ -151,7 +156,7 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
         <button id="prev" class="p ic" aria-label="Previous track" hidden><svg class="i" viewBox="0 0 20 20"><path d="M3 3h3v14H3zM17 3v14L7 10z"/></svg></button>
         <button id="play" class="p ic main" aria-label="Pause" hidden><svg class="i" viewBox="0 0 20 20"><path id="playI" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
         <button id="next" class="p ic" aria-label="Next track" hidden><svg class="i" viewBox="0 0 20 20"><path d="M14 3h3v14h-3zM3 3v14l10-7z"/></svg></button>
-        <input id="seek" class="p" type="range" min="0" max="1000" value="0" aria-label="Position in track" hidden>
+        <div id="prog" class="p" hidden><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the song"><div aria-hidden="true"><span id="tNow">0:00</span><span id="tAll"></span></div></div>
         <button id="stopM" class="m" hidden>Stop listening</button>
       </div>
     </section>
@@ -214,17 +219,18 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
   <h2 data-n="Find">Apple Music</h2>
   <form class="row" id="sform" style="margin-top:0"><input id="term" type="search" placeholder="Song, artist or album" aria-label="Search Apple Music"><a class="btn main" id="sgo" target="_blank" rel="noopener" href="https://music.apple.com/us/search">Search</a></form>
   <div id="quick" style="margin-top:12px"></div>
-  <h3 data-n="Shelf">My shelf</h3>
+  <h3 data-n="Shelf">Apple Music shelf</h3>
   <p id="empty">Nothing here yet. In Apple Music, share a playlist, album or song, copy its link and paste it below. Each one gets its own sigil.</p>
   <ul id="shelf"></ul>
   <form id="lform"><div class="row"><input id="lname" type="text" maxlength="40" placeholder="Name" aria-label="Link name"><input id="lurl" type="text" inputmode="url" autocapitalize="off" placeholder="music.apple.com link" aria-label="Apple Music link"><button class="main">Add to shelf</button></div></form>
   <h3 data-n="Riding">Riding along</h3>
-  <p class="lore">Start a song in Apple Music, come back to the stage and tap the beat. It keeps your tempo while the song plays. It follows your taps and can't hear the song.</p>
+  <p class="lore">Start a song in Apple Music, come back to the stage and tap the beat. It keeps your tempo while the song plays. It follows your taps and can't hear the song, so it can't show how far in you are.</p>
   <p class="lore">Listen uses the microphone, so the stage moves to whatever is playing in the room. The sound is never recorded or sent.</p>
   <div id="install" hidden><h3 data-n="Install">Put it on your Home Screen</h3><p class="lore">In Safari, tap Share, then Add to Home Screen. It opens full screen and works offline. Do this before you add songs, because the Home Screen copy keeps its own.</p></div>
   <p style="margin-top:28px"><small>Sonic Cornucopia is not made by or connected with Apple. Apple Music is a trademark of Apple Inc.</small></p>
 </div></section>
 
+<div id="veil"></div>
 <nav id="tabs" class="glass"><i class="lens" aria-hidden="true"></i><button data-tab="stage">Stage</button><button data-tab="songs">Tracks</button><button data-tab="tune">Tune</button><button data-tab="dye">Dye</button><button data-tab="launch">Launch</button></nav>
 <section id="gate" hidden><div><h1 aria-label="Sonic Cornucopia">Sonic<br>Cornu<span>copia</span></h1><p class="lore">Load your own songs and tune them, or start one in Apple Music and tap the beat.</p>
   <div class="stack"><button class="main" id="gSongs">Load my songs</button><button id="gRide">Ride along with Apple Music</button></div></div></section>
@@ -325,10 +331,10 @@ function setSrc(s){src=s;
   if(s==='groove'){$('play').hidden=false}
   if(s==='ride'){ac?.suspend();session('auto');playing=true}}
 const say=t=>$('status').textContent=t;
-const title=()=>$('ttl').textContent={ride:'Ride along',mic:'The room',groove:'Test loop',file:q[qi]?.name||'My tracks'}[src];
+const title=()=>$('ttl').textContent={ride:'Ride along',mic:'The room',groove:'Test loop',file:q[qi]?.name||'Tracks'}[src];
 let tt;const toast=s=>{const e=$('toast');e.textContent=s;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,3200)};
 const icon=()=>{$('playI').setAttribute('d',playing?'M4 3h4v14H4zM12 3h4v14h-4z':'M4 2v16l14-8z');$('play').setAttribute('aria-label',playing?'Pause':'Play')};
-const ride=()=>{setSrc('ride');say(`${Math.round(S.bpm)} BPM. Tap along to your song.`)};
+const ride=()=>{setSrc('ride');say(`${Math.round(S.bpm)} BPM. The song's place stays in Apple Music.`)};
 
 async function startGroove(){session('playback');await audio();setSrc('groove');gI=0;gN=ac.currentTime+.05;gT=setInterval(groove,25);playing=true;awake();icon();say('Plain synth at 104 BPM, for trying the equalizer.')}
 let q=[],qi=-1;
@@ -349,8 +355,11 @@ if(navigator.mediaSession)for(const[k,f]of[['play',()=>$('play').click()],['paus
 let lock=null;async function awake(){if(!S.awake||document.hidden||lock)return;try{lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>lock=null}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(src!=='ride'&&playing){ac?.resume();awake()}else if(taps.length)awake()});
 au.onended=()=>qi+1<q.length?playQ(qi+1):(playing=false,icon());
-au.ontimeupdate=()=>{if(au.duration&&document.activeElement!==$('seek'))$('seek').value=au.currentTime/au.duration*1000};
-$('seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};$('seek').onchange=e=>e.target.blur();
+const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');let held=false;
+function clock(){const d=au.duration,ok=Number.isFinite(d)&&d>0,k=$('seek');k.disabled=!ok;if(ok&&!held)k.value=au.currentTime/d*1000;$('tNow').textContent=mmss(au.currentTime||0);$('tAll').textContent=ok?mmss(d):au.src?'Length unknown':'';k.setAttribute('aria-valuetext',$('tNow').textContent+(ok?' of '+mmss(d):''))}
+au.ontimeupdate=au.ondurationchange=au.onseeked=clock;
+$('seek').onpointerdown=()=>held=true;for(const n of['pointerup','pointercancel','blur'])addEventListener(n,()=>{held=false},true);
+$('seek').oninput=e=>{if(Number.isFinite(au.duration)){au.currentTime=e.target.value/1000*au.duration;clock()}};
 $('prev').onclick=()=>au.currentTime>3?au.currentTime=0:playQ(Math.max(0,qi-1));$('next').onclick=()=>playQ((qi+1)%q.length);
 $('play').onclick=()=>{if(src==='groove'){if(gT){clearInterval(gT);gT=0;playing=false}else{startGroove();return}}else if(au.paused){if(qi<0)return playQ(0);audio();au.play();playing=true}else{au.pause();playing=false}icon()};
 async function listen(){try{session('play-and-record');const m=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
@@ -471,7 +480,7 @@ function longWater(dt){const b=bars(),mr=Math.min(W,oy)*.13*(1+kick*.08),mx=W*.7
 let last=0,hudT=0,lv=0;const pol=(r,a)=>`${(r*Math.sin(rad(a))).toFixed(1)} ${(-r*Math.cos(rad(a))).toFixed(1)}`;$('v0').setAttribute('d',`M0 0L${pol(44,-30)}A44 44 0 0 1 ${pol(44,30)}Z`);
 /* the boxes along the top: what is worn, how far through, how loud */
 function hud(){lv+=(clamp((bass*.5+mid*.45+tre*.3)*1.1,0,1)-lv)*.5;const a=-30+60*lv;$('v1').setAttribute('d',`M0 0L${pol(44,-30)}A44 44 0 0 1 ${pol(44,a)}Z`);$('v2').setAttribute('d',`M0 0L${pol(46,a)}`);
-  const d=au.duration||0,f=src==='file';$('hb').style.width=(f?d?au.currentTime/d*100:0:src==='mic'?lv*100:(beats%4+1)*25)+'%';const m=f?Math.max(0,d-au.currentTime):0;$('miles').textContent=f?Math.floor(m/60)+':'+String(Math.floor(m%60)).padStart(2,'0'):src==='ride'?Math.round(S.bpm):src==='groove'?104:''}
+  const d=au.duration||0,f=src==='file';$('hb').parentElement.classList.toggle('beats',src==='ride'||src==='groove');$('hb').style.width=(f?d?au.currentTime/d*100:0:src==='mic'?lv*100:(beats%4+1)*25)+'%';const m=f?Math.max(0,d-au.currentTime):0;$('miles').textContent=f?(Number.isFinite(d)?'−'+mmss(m):''):src==='ride'?Math.round(S.bpm):src==='groove'?104:''}
 const DRAW={Horn:horn,Sextant:sextant,Seal:sealS,Water:longWater};
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||.016);last=now;if(!seen||document.hidden)return;if(now-hudT>90){hudT=now;hud()}if(!S.motion&&!dirty)return;
   if(S.motion||T===0){listenBands(now);T+=dt;kick*=Math.exp(-dt*7);rot+=dt*(S.d[2]/100)*(.25+mid*1.3)}
@@ -482,7 +491,7 @@ $('install').hidden=document.documentElement.classList.contains('installed');
 const db2=v=>(v>0?'+':'')+v;
 $('eq').append(...FREQ.map((f,i)=>el('div',{role:'slider',tabIndex:0,'aria-label':FL[i]+' hertz','aria-orientation':'vertical','aria-valuemin':-12,'aria-valuemax':12},el('i'),el('b'))));$('eql').append(...FL.map(t=>el('span',{textContent:t})));
 function drawEq(){[...$('eq').children].forEach((d,i)=>{const v=S.eq[i],p=50-v/24*100;d.children[0].style.cssText=`top:${Math.min(50,p)}%;height:${Math.abs(p-50)}%`;d.children[1].style.top=clamp(p,1.5,98.5)+'%';d.setAttribute('aria-valuenow',v);d.setAttribute('aria-valuetext',db2(v)+' dB')});
-  const m=all().find(p=>p.name===S.preset);$('match').textContent='This EQ shapes My tracks and the test loop. '+(m?.apple?`For Apple Music on iPhone, the closest built-in setting is ${m.apple}: Settings, Apps, Music, EQ.`:'Apple Music on iPhone uses its own list: Settings, Apps, Music, EQ.');
+  const m=all().find(p=>p.name===S.preset);$('match').textContent='This EQ shapes your Tracks and the test loop. '+(m?.apple?`For Apple Music on iPhone, the closest built-in setting is ${m.apple}: Settings, Apps, Music, EQ.`:'Apple Music on iPhone uses its own list: Settings, Apps, Music, EQ.');
   document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===S.preset));$('undo').disabled=!hist.length;$('hp').textContent=S.preset||'Your mix';$('hs').textContent=SCENES.find(k=>k[0]===S.scene)?.[1]||'';$('pdel').hidden=!items.some(i=>i.kind==='preset'&&i.name===S.preset)}
 const KEEP=['eq','preset','dye','set','scene','form','d'],snap=()=>{hist.push(JSON.stringify(KEEP.map(k=>S[k])));if(hist.length>40)hist.shift()};
 const setBand=(i,v)=>{v=clamp(Math.round(v),-12,12);if(S.eq[i]===v)return;S.eq[i]=v;S.preset='';tune();save();drawEq()};
@@ -515,8 +524,8 @@ const PG=['songs','tune','dye','launch'];
 for(const n of PG){const sh=$(n),T=[...sh.querySelectorAll('[data-n]')].filter(h=>!h.closest('[hidden]:not(.sec)'));if(T.length<2)continue;let go=0,tk=0;
   const bar=el('nav',{className:'subnav glass','aria-label':'Sections'},el('i',{className:'lens','aria-hidden':'true'}),...T.map((h,i)=>el('button',{textContent:h.dataset.n,onclick(){go=Date.now()+700;mark2(i);sh.scrollTo({top:i?sh.scrollTop+T[i].getBoundingClientRect().top-sh.getBoundingClientRect().top-bar.offsetHeight-24:0,behavior:still?'auto':'smooth'})}})));
   const mark2=i=>{const b=bar.children[i+1];if(cur(bar)===b)return;[...bar.children].slice(1).forEach(k=>k.setAttribute('aria-current',k===b));lensTo(bar,b);mid2(bar,b)};
-  T[0].after(bar);sh._bar=bar;mark2(0);
-  sh.addEventListener('scroll',()=>{if(tk||Date.now()<go)return;tk=requestAnimationFrame(()=>{tk=0;const lim=bar.getBoundingClientRect().bottom+48;let k=0;T.forEach((h,i)=>{if(i&&h.getBoundingClientRect().top<lim)k=i});if(sh.scrollTop+sh.clientHeight>=sh.scrollHeight-4)k=T.length-1;mark2(k)})},{passive:true})}
+  const cap=el('div',{className:'cap'},bar);T[0].after(cap);sh._bar=bar;mark2(0);const stick=()=>cap.classList.toggle('stuck',cap.getBoundingClientRect().top-T[0].getBoundingClientRect().bottom>12);
+  sh.addEventListener('scroll',()=>{stick();if(tk||Date.now()<go)return;tk=requestAnimationFrame(()=>{tk=0;const lim=bar.getBoundingClientRect().bottom+48;let k=0;T.forEach((h,i)=>{if(i&&h.getBoundingClientRect().top<lim)k=i});if(sh.scrollTop+sh.clientHeight>=sh.scrollHeight-4)k=T.length-1;mark2(k)})},{passive:true})}
 function tab(n){document.body.dataset.tab=n;for(const t of PG)$(t).hidden=t!==n;for(const b of $('tabs').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.tab===n);lensTo($('tabs'),cur($('tabs')));if($(n)?._bar)lensTo($(n)._bar,cur($(n)._bar));if(n==='stage')showSrc();size()}
 $('tabs').onclick=e=>{const n=e.target.dataset?.tab;if(!n)return;if(document.body.dataset.tab===n&&$(n)!==$('stage'))$(n).scrollTo({top:0,behavior:still?'auto':'smooth'});else tab(n)};
 addEventListener('resize',()=>{lensTo($('tabs'),cur($('tabs')));showSrc();const b=$(document.body.dataset.tab)?._bar;if(b)lensTo(b,cur(b))});
