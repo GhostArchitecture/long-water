@@ -12,6 +12,7 @@ A walking game for one phone. Real streets and parks, an invented Order, and a s
 | `index.html` | The whole game, in one file. The web version and the iPhone app both run it |
 | `atlas.json` | The Grounds: parks, closed trail loops ("Rounds") and the links between them |
 | `ios-app/` | The iPhone app: a Capacitor shell, a Swift layer (save, Apple Health, Apple Maps routes) and a Home Screen widget |
+| `cornucopia/` | Sonic Cornucopia: a separate music visualizer, equalizer and launcher in Striddent's style. It reads only the look from a Striddent save and writes nothing to it |
 | `tools/atlas/` | The scripts that built `atlas.json` |
 | `tools/tests/` | Browser tests, as they were run during development. They hold paths of the machine they ran on |
 | `.github/workflows/ios.yml` | Compiles the app on a Mac and runs it in the simulator |
