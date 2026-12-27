@@ -199,7 +199,7 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
   <h3 data-n="Mark">The mark</h3>
   <div id="forms"></div>
   <h3 data-n="Sigil">Your name in the Order</h3>
-  <div class="who"><div id="mesig"></div><div><input id="nm" type="text" maxlength="24" autocomplete="off" aria-label="Your name in the Order"><p>It draws your own sigil, the same one as in Striddent.</p></div></div>
+  <div class="who"><div id="mesig"></div><div><input id="nm" type="text" maxlength="24" autocomplete="off" aria-label="Your name in the Order"><p>It draws your own sigil, the same one as in Striddent. A track or shelf link with the same name draws it too.</p></div></div>
   <h3 data-n="Motion">Motion</h3>
   <label class="dial"><span>Spill</span><input id="d-spill" type="range" min="0" max="100"></label>
   <label class="dial"><span>Punch</span><input id="d-punch" type="range" min="0" max="100"></label>
@@ -346,7 +346,7 @@ async function playQ(i){if(!q[i])return;session('playback');const ok=audio();qi=
   if(navigator.mediaSession)navigator.mediaSession.metadata=new MediaMetadata({title:q[i].name,artist:'Sonic Cornucopia',artwork:[{src:'icon.png',sizes:'512x512',type:'image/png'}]})}
 const row=(sig,name,sub,act,p)=>el(p.href?'a':'button',{className:'btn item',...p},sig,el('span',{},el('b',{textContent:name}),el('small',{textContent:sub})),el('span',{className:'x',textContent:act}));
 function drawQ(){title();$('qe').textContent=q.length?`${q.length} ${q.length===1?'song':'songs'}, kept on this device and playable offline.`:'Songs you add stay on this device, so they are here next time, offline too. Each one gets its own sigil.';
-  $('queue').replaceChildren(...q.map((t,i)=>el('li',{},row(sigSVG('track:'+t.name,i===qi),t.name,i===qi?'On the stage':'Song '+(i+1),i===qi?'':'Play',{'aria-current':i===qi,onclick:()=>{playQ(i);tab('stage')}}),el('button',{className:'rm',textContent:'×','aria-label':'Remove '+t.name,onclick(){store('readwrite',s=>s.delete(t.id)).catch(()=>{});q.splice(i,1);if(i===qi){au.pause();playing=false;qi=-1;icon();q.length?say('Pick a track'):ride()}else if(i<qi)qi--;drawQ()}}))))}
+  $('queue').replaceChildren(...q.map((t,i)=>el('li',{},row(sigSVG('name:'+t.name,i===qi),t.name,i===qi?'On the stage':'Song '+(i+1),i===qi?'':'Play',{'aria-current':i===qi,onclick:()=>{playQ(i);tab('stage')}}),el('button',{className:'rm',textContent:'×','aria-label':'Remove '+t.name,onclick(){store('readwrite',s=>s.delete(t.id)).catch(()=>{});q.splice(i,1);if(i===qi){au.pause();playing=false;qi=-1;icon();q.length?say('Pick a track'):ride()}else if(i<qi)qi--;drawQ()}}))))}
 $('files').onchange=async e=>{const s=q.length,add=[...e.target.files].map((f,i)=>({id:'t'+Date.now().toString(36)+i,at:Date.now()+i,name:f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' '),blob:f}));e.target.value='';q.push(...add);if(add.length){playQ(s);tab('stage')}
   navigator.storage?.persist?.();for(const t of add)try{const b=new Blob([await t.blob.arrayBuffer()],{type:t.blob.type||'audio/mpeg'});await store('readwrite',o=>o.put({...t,blob:b}))}catch{toast("There wasn't room to keep that song here")}};
 $('addS').onclick=()=>$('files').click();
@@ -466,7 +466,7 @@ function instrument(R,s){const po=(r,a)=>[r*Math.sin(rad(a)),-r*Math.cos(rad(a))
 function sextant(dt){const R=Math.min((wl-tp)/1.33,(W-24)/1.18),s=R/220;arm+=(clamp((bass*.55+mid*.4+tre*.25)*1.25,0,1)-arm)*Math.min(1,dt*7);open+=(clamp(mid*1.5,0,1)-open)*Math.min(1,dt*16);glow(W/2,wl-R*.62,R*(.8+kick*.25),.2+bass*.45);flung(dt,wl);
   x.save();x.translate(W/2,wl);x.scale(1,-.32);x.globalAlpha=.16;instrument(R,s);x.restore();x.globalAlpha=1;water(W/2,wl,W*.62,dt);x.save();x.translate(W/2,wl);instrument(R,s);x.restore()}
 
-const who=()=>src==='file'&&q[qi]?'track:'+q[qi].name:'name:'+(S.name||'walker');
+const who=()=>src==='file'&&q[qi]?'name:'+q[qi].name:'name:'+(S.name||'walker');
 function sealS(dt){const cx=W/2,cy=tp+(oy-tp)*.5,r=Math.min(W*.33,(oy-tp)*.33)*(1+kick*.05*S.d[1]/60),n=72;glow(cx,cy,r*(1.7+kick*.5),.25+bass*.55);
   rings=rings.filter(g=>(g.l+=dt)<1.6);if(kick>.93&&rings.length<6&&!(rings.at(-1)?.l<.2))rings.push({l:0});for(const g of rings){x.globalAlpha=(1-g.l/1.6)*.7;ln(C.flame,1.6);circ(cx,cy,r*(1.05+g.l*1.5))}x.globalAlpha=1;flung(dt,0);
   x.save();x.translate(cx,cy);x.save();x.rotate(-rot*.5);for(let i=0;i<n;i++){const v=B[Math.floor(Math.abs(i/n*2-1)*(NB-.01))],a=i/n*TAU,l=r*(1.13+(i%6?.05:.1)+v*.42*S.d[1]/70);ln(v>.45?C.flame:C.bone,i%6?1.4:2.6);x.beginPath();x.moveTo(Math.cos(a)*r*1.13,Math.sin(a)*r*1.13);x.lineTo(Math.cos(a)*l,Math.sin(a)*l);x.stroke()}ln(C.bone,1);circ(0,0,r*1.13);x.restore();
@@ -546,7 +546,7 @@ let items=LS.get('sc.items',[]);
 const all=()=>[...PRE,...items.filter(i=>i.kind==='preset')];
 function render(){$('presets').replaceChildren(...all().map(p=>el('button',{'data-n':p.name,onclick:()=>usePreset(p)},el('b',{textContent:p.name}),el('span',{textContent:p.say||'Yours'}))));
   const l=items.filter(i=>i.kind==='link'&&amUrl(i.url)).sort((a,b)=>a.at-b.at);$('empty').hidden=!!l.length;
-  $('shelf').replaceChildren(...l.map(k=>el('li',{},row(sigSVG('link:'+k.name),k.name,'Opens in Apple Music','Open',{href:amUrl(k.url),target:'_blank',rel:'noopener'}),el('button',{className:'rm',textContent:'×','aria-label':'Remove '+k.name,onclick:()=>drop(k.id)}))));drawEq()}
+  $('shelf').replaceChildren(...l.map(k=>el('li',{},row(sigSVG('name:'+k.name),k.name,'Opens in Apple Music','Open',{href:amUrl(k.url),target:'_blank',rel:'noopener'}),el('button',{className:'rm',textContent:'×','aria-label':'Remove '+k.name,onclick:()=>drop(k.id)}))));drawEq()}
 $('pdel').onclick=()=>{const m=items.find(i=>i.kind==='preset'&&i.name===S.preset);if(m){S.preset='';save();drop(m.id)}};
 const keepLocal=()=>LS.set('sc.items',items);
 function put(it){items=[...items,{id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),...it}];keepLocal();render();navigator.storage?.persist?.()}
