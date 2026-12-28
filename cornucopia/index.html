@@ -631,12 +631,12 @@ void main(){vec2 p=(uv*2.-1.)*uK;p.x*=1.+uHu*.12;p.y*=1.+uHu*.03;float r=length(
  /* the meniscus: a bead of liquid metal between the songs */
  if(uP>.002&&uP<.998){float g=length(vec2(dFdx(s),dFdy(s)))/max(1e-5,length(vec2(dFdx(p.x),dFdy(p.y))))*1.4142,d=s/max(.35,g);c=mix(c,vec3(.002),(1.-smoothstep(.016,.026,abs(d)))*.96);c+=vec3(2.6,2.7,2.8)*(1.-smoothstep(.005,.0095,abs(d)));}
  o=vec4(toS(c)*cov,cov);}`;
-/* on the orb the split is the blend: warm on the side that is leaving, cool on the side arriving, plus how fast it turns and how far it is off its road */
+/* on the orb the split is the blend: each side comes apart in its own song's dye, plus how fast it turns and how far it is off its road */
 const OC=`#version 300 es
 precision highp float;`+SIDE+`
-in vec2 uv;uniform sampler2D t;uniform float uK,uX;uniform vec3 uR;out vec4 o;
+in vec2 uv;uniform sampler2D t;uniform float uK,uX;uniform vec3 uR,uA,uB;out vec4 o;float lu(vec3 c){return dot(c,vec3(.34,.5,.16));}
 void main(){vec2 p=(uv*2.-1.)*uK;vec4 c=texture(t,uv);float s=side(p),old=1.-smoothstep(-.01,.01,s);vec2 m=uR.xy+uR.z*vec2(p.y,-p.x),w=(m+Dn*uX*old)/uK*.5,k=(-m-Dn*uX*(1.-old))/uK*.5;
- vec3 q=c.rgb;float al=c.a;for(int i=1;i<=6;i++){float f=float(i)/6.,g=1.-f;vec4 a=texture(t,uv+w*f),b=texture(t,uv+k*f);q.r=max(q.r,a.r);q.g=max(q.g,max(a.g*(.08+.86*g),b.g*(.2+.74*g)));q.b=max(q.b,b.b);al=max(al,max(a.a,b.a));}
+ vec3 q=c.rgb;float al=c.a,l0=lu(c.rgb);for(int i=1;i<=6;i++){float f=float(i)/6.,g=1.-f;vec4 a=texture(t,uv+w*f),b=texture(t,uv+k*f);q=max(q,c.rgb+max(mix(uA*uA,uA*.7+.3,g)*max(0.,lu(a.rgb)-l0),mix(uB*uB,uB*.7+.3,g)*max(0.,lu(b.rgb)-l0)));al=max(al,max(a.a,b.a));}
  o=vec4(min(q,vec3(al)),al);}`;
 const sh=(t,q)=>{const s=gl.createShader(t);gl.shaderSource(s,q);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s},prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={},c=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<c;i++){const k=gl.getActiveUniform(p,i).name;u[k]=gl.getUniformLocation(p,k)}return{p,u}};
 function init(){try{gl=cvs.getContext('webgl2',{alpha:true,antialias:false,depth:false,premultipliedAlpha:true,powerPreference:'high-performance'});if(!gl)return;P={s:prog(SV,SF),c:prog(QV,CF),o:prog(QV,OF),k:prog(QV,OC)};
@@ -646,7 +646,7 @@ const tex=(w,h,lin=true)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_
 /* a place to draw into: with depth and clean edges when ms is on */
 function plate(f,w,h,ms,deep){if(f.w===w&&f.h===h&&f.ms===ms)return f;for(const k of['t'])f[k]&&gl.deleteTexture(f[k]);for(const k of['c','d'])f[k]&&gl.deleteRenderbuffer(f[k]);for(const k of['a','b'])f[k]&&gl.deleteFramebuffer(f[k]);f.c=f.d=f.a=null;f.w=w;f.h=h;f.ms=ms;f.t=tex(w,h);f.b=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f.b);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,f.t,0);
   if(deep){f.d=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,f.d);if(ms){gl.renderbufferStorageMultisample(gl.RENDERBUFFER,ms,gl.DEPTH_COMPONENT16,w,h);f.c=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,f.c);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,ms,gl.RGBA8,w,h);f.a=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f.a);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,f.c)}else gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,f.d)}return f}
-const lin=h=>rgb(h).map(v=>(v/255)**2.2);
+const lin=h=>rgb(h).map(v=>(v/255)**2.2),full1=h=>{const c=rgb(h),m=Math.max(...c,1);return c.map(v=>v/m)};
 /* ---- cutting metal: everything is in stage pixels, z towards you ---- */
 let xf=null;const put=(X,Y,z,a,b,c,m)=>{if(n>=MAX)return;if(xf){const x0=X,a0=a,l=xf[6];X=xf[0]*x0+xf[1]*Y+xf[2];Y=xf[3]*x0+xf[4]*Y+xf[5];a=(xf[0]*a0-xf[1]*b)/l;b=(-xf[3]*a0+xf[4]*b)/l}const i=n++*10;V[i]=X;V[i+1]=Y;V[i+2]=z;V[i+3]=a;V[i+4]=b;V[i+5]=c;V[i+6]=m[0];V[i+7]=m[1];V[i+8]=m[2]||0;V[i+9]=m[3]??1};
 const at=(X,Y,a=0,s=1)=>{const c=Math.cos(a)*s,q=Math.sin(a)*s;xf=[c,-q,X,q,c,Y,s]},home=()=>xf=null;
@@ -692,7 +692,7 @@ const etched=new Map();function etch(id){let t=etched.get(id);if(t)return t;cons
   t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,N_,N_,0,gl.RED,gl.FLOAT,D);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);if(etched.size>12){const[k,v]=etched.entries().next().value;gl.deleteTexture(v);etched.delete(k)}etched.set(id,t);return t}
 const col3=m=>[m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]];
 function orbit(o){if(!ok)return false;const K=1.26,px=Math.max(64,Math.round(o.R*K*2*o.s)),A=etch(o.a),B_=etch(o.b),f=plate(orbF,px,px,0,false);fit(px,px);const c=P.o,u=c.u;gl.bindFramebuffer(gl.FRAMEBUFFER,f.b);gl.viewport(0,0,px,px);gl.useProgram(c.p);gl.uniform3fv(u.uTint,lin(C.flame));gl.uniform3fv(u.uTint2,lin(C.lamp));gl.uniform1f(u.uFlat,flat()?1:0);gl.uniform1f(u.uP,o.P);gl.uniform1f(u.uK,K);gl.uniform1f(u.uPx,2*K/px*1.2);gl.uniform1f(u.uEA,o.ea);gl.uniform1f(u.uEB,o.eb);gl.uniform1f(u.uG,o.g);gl.uniform1f(u.uSk,o.sk);gl.uniform1f(u.uHu,o.hu);gl.uniformMatrix3fv(u.uM,false,col3(o.M));gl.uniformMatrix3fv(u.uN,false,col3(o.N));gl.uniform3f(u.uSh,...o.sh);gl.uniform3f(u.uEq,...o.eq);tx(u.tA,0,A);tx(u.tB,1,B_);tx(u.sA,2,(ref[0].t||f.t));tx(u.sB,3,(ref[1].t||f.t));if(!ref[0].t||!ref[1].t)return false;full();
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,px,px);const k=P.k;gl.useProgram(k.p);tx(k.u.t,0,f.t);gl.uniform1f(k.u.uP,o.P);gl.uniform1f(k.u.uK,K);gl.uniform1f(k.u.uX,o.split);gl.uniform3f(k.u.uR,...o.m);full();x.drawImage(cvs,0,0,px,px,o.x-o.R*K,o.y-o.R*K,o.R*K*2,o.R*K*2);return true}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,px,px);const k=P.k;gl.useProgram(k.p);tx(k.u.t,0,f.t);gl.uniform1f(k.u.uP,o.P);gl.uniform1f(k.u.uK,K);gl.uniform1f(k.u.uX,o.split);gl.uniform3f(k.u.uR,...o.m);gl.uniform3f(k.u.uA,...full1(o.ca));gl.uniform3f(k.u.uB,...full1(o.cb));full();x.drawImage(cvs,0,0,px,px,o.x-o.R*K,o.y-o.R*K,o.R*K*2,o.R*K*2);return true}
 cvs.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false});cvs.addEventListener('webglcontextrestored',init);init();
 return{get ok(){return ok},scene,mirror,orbit,slab,bar,arc,hoop,ball,stud,loft,pool,coin,at,home,CH,GM,DK,get n(){return n}}})();
 let last=0,hudT=0,lv=0,resize=false;const pol=(r,a)=>`${(r*Math.sin(rad(a))).toFixed(1)} ${(-r*Math.cos(rad(a))).toFixed(1)}`;$('v0').setAttribute('d',`M0 0L${pol(44,-30)}A44 44 0 0 1 ${pol(44,30)}Z`);
@@ -1082,16 +1082,16 @@ let shadeC=null,shadeK='';function shade(R){const k=R+C.deep+(C.glow||C.bone);if
 function handsS(dt){const c=X,now=ac?ac.currentTime:0,st=$('stage').getBoundingClientRect(),box=e=>{const q=e.getBoundingClientRect();return{x:q.left-st.left,y:q.top-st.top,w:q.width,h:q.height}},mo=S.motion;if(c){bandsOf(c.A,wA);bandsOf(c.B,wB)}else{for(let i=0;i<NB;i++)wA[i]*=.9;if(live)bandsOf(live,wB)}
   /* where the body is: the three parts, plus whatever a fast hand has not yet committed */
   const v={};if(!toy.on&&(toy.low||toy.mid||toy.high)){const k=mo?Math.exp(-(performance.now()-toy.t)/260):0;for(const b of BANDS)toy[b]=k<.02?0:toy[b]*Math.exp(-dt*7)*(mo?1:0)}for(const b of BANDS)v[b]=c?stand(c,b,now):1+toy[b];for(const f of F.values())if(f.role==='turn'){v.low+=f.pl;v.mid+=f.pm}
-  const p=c?c.p:{high:1,mid:1,low:1},P=(p.high+p.mid+p.low)/3,oA='name:'+(c?c.A.t.name:last5?.a||'walker'),oB='name:'+(c?c.B.t.name:live?.t.name||'walker');
+  const p=c?c.p:{high:1,mid:1,low:1},P=(p.high+p.mid+p.low)/3,oA='name:'+(c?c.A.t.name:last5?.a||'walker'),oB='name:'+(c?c.B.t.name:live?.t.name||'walker'),own2=ownDyes(oA,oB),iA=inkOf(own2[0]),iB=inkOf(own2[1]);
   /* the two sigils stand off the orb, as the way in and the way out */
   const ring=(X0,Y0,r,k,a,col)=>{if(!mo)k=.12;x.globalAlpha=a;ln(col,2.2);circ(X0,Y0,r*(1+k));x.globalAlpha=1},ra=box($('pA')),rb=box($('pB')),r=Math.min(44,ra.h*.33),ya=ra.y+Math.min(48,ra.h*.36),yb=rb.y+Math.min(48,rb.h*.36),xa=ra.x+ra.w/2,xb=rb.x+rb.w/2;
-  const face=(X0,Y0,id,a,sp)=>{x.save();x.globalAlpha=a;x.translate(X0,Y0);x.fillStyle=C.deep;circ(0,0,r,1);x.rotate(sp);seal(id,r,C.flame,C.bone,1.8,true);x.restore()};face(xa,ya,oA,c?1-P*.72:.16,rot*.6);face(xb,yb,oB,c?c.u<0?.4:.35+P*.65:1,-rot*.6);
-  const d=c?c.A:live;let one=0;if(d&&pulsed(d.e)){const L=4*d.e.period/d.rate,f=(((where(d)-barAt(d,0))/L)%1+1)%1,z=c&&c.u>=0&&P>.5||!c;one=mo?Math.exp(-f*9):0;ring(z?xb:xa,z?yb:ya,r,.5*(1-f),.15+.6*f*f,C.bone)}if(c&&c.u<0&&c.T!==Infinity){const k=(c.T-now)/(2*pulseBar(c.A));if(k<1&&k>0)ring(xb,yb,r,1.1*k,1-k*.7,C.flame)}else if(c&&c.T===Infinity)ring(xb,yb,r,.1+.06*Math.sin(T*3),.8,C.flame);
+  const face=(X0,Y0,id,a,sp,col)=>{x.save();x.globalAlpha=a;x.translate(X0,Y0);x.fillStyle=C.deep;circ(0,0,r,1);x.rotate(sp);seal(id,r,col,C.bone,1.8,true);x.restore()};face(xa,ya,oA,c?1-P*.72:.16,rot*.6,iA);face(xb,yb,oB,c?c.u<0?.4:.35+P*.65:1,-rot*.6,iB);
+  const d=c?c.A:live;let one=0;if(d&&pulsed(d.e)){const L=4*d.e.period/d.rate,f=(((where(d)-barAt(d,0))/L)%1+1)%1,z=c&&c.u>=0&&P>.5||!c;one=mo?Math.exp(-f*9):0;ring(z?xb:xa,z?yb:ya,r,.5*(1-f),.15+.6*f*f,C.bone)}if(c&&c.u<0&&c.T!==Infinity){const k=(c.T-now)/(2*pulseBar(c.A));if(k<1&&k>0)ring(xb,yb,r,1.1*k,1-k*.7,iB)}else if(c&&c.T===Infinity)ring(xb,yb,r,.1+.06*Math.sin(T*3),.8,iB);
   /* the body */
   const q=box(orb),g=geo(),R=g.R,sk=depth('sink'),hu=depth('hush'),th=depth('throw'),cx=q.x+g.x,cy=q.y+g.y+R*.12*sk;const st3=u=>mo?u:Math.round(u*16)/16;let M3=pose(st3(v.low),st3(v.mid),st3(v.high));
   if(c&&mo){let o=0;for(const b of BANDS)if(c.off[b]&&!c.held[b])o=Math.max(o,Math.abs(v[b]-share(b,c.u,c)));if(o>.01){const a=Math.min(.075,o*.3);M3=mm(rv(Math.cos(T*4.2)*a,Math.sin(T*4.2)*a,0),M3)}}
   if(spin){const s=(performance.now()-spin.t)/900;if(s>=1||!mo)spin=null;else{const e=1-(1-s)**3,a=spin.a0+(TAU-spin.a0)*e;M3=mm(rv(spin.ax*a,spin.ay*a,0),M3)}}
-  const cut=plateOrb(c,v,P,M3,cx,cy,R,sk,hu,oA,oB,mo);if(!cut)glow(cx,cy,R*(1.9+kick*.12),(.16+bass*.4)*(1-sk*.5));x.save();x.translate(cx,cy);if(!cut){
+  const cut=plateOrb(c,v,P,M3,cx,cy,R,sk,hu,oA,oB,mo,...own2);if(!cut)glow(cx,cy,R*(1.9+kick*.12),(.16+bass*.4)*(1-sk*.5));x.save();x.translate(cx,cy);if(!cut){
   if(spin&&mo){const s=(performance.now()-spin.t)/900;for(let i=0;i<3;i++){const k=clamp(s*1.5-i*.18,0,1);if(k>0){x.globalAlpha=(1-k)*.7;ln(C.flame,2);circ(0,0,R*(1+k*.55))}}x.globalAlpha=1}
   x.save();x.scale(1-hu*.11,1-hu*.03);x.fillStyle=C.deep;circ(0,0,R,1);
   const A0=.75*Math.PI,e=Math.cos(Math.PI*clamp(P,0,1)),side=nw=>{x.beginPath();if(nw){x.arc(0,0,R,A0-QT,A0+QT);x.ellipse(0,0,Math.abs(e)*R,R,A0,QT,-QT,e>0)}else{x.arc(0,0,R,A0+QT,A0+3*QT);x.ellipse(0,0,Math.abs(e)*R,R,A0,-QT,QT,!(e>0))}x.closePath()};
@@ -1201,16 +1201,22 @@ function plated(k,dt){let after=null;if(!PL.scene(go=>{after=PLATE[k](go,dt)},W,
 /* the same court, small, playing one song, for the orb to mirror */
 let REF=false,refN=0;const bandKeep=new Float32Array(NB);function reflectOf(i,arr){const k=[W,H,tp,oy,wl,U,bass,mid,tre,parts,rings,kick,arm,open];bandKeep.set(B);const pk0=pk.slice();B.set(arr);const m=(a,z)=>{let s=0;for(let j=a;j<z;j++)s+=B[j];return s/(z-a)};bass=m(0,5);mid=m(7,15);tre=m(16,24);W=300;H=330;tp=22;oy=300;wl=tp+(oy-tp)*.84;U=Math.min(W*.7,(wl-tp)*.98);parts=[];rings=[];REF=true;PL.mirror(i,go=>PLATE[PLATE[S.scene]?S.scene:'Horn'](go,0),lite?220:330,lite?242:363);REF=false;[W,H,tp,oy,wl,U,bass,mid,tre,parts,rings,kick,arm,open]=k;B.set(bandKeep);pk.set(pk0)}
 
+/* ---- a song's own dye: drawn from its name like its sigil, so it is the same on every phone. When two songs stand too near each other in colour, the one arriving wears another colour out of its own dye. A song keeps what it arrived in when it is its turn to leave ---- */
+const dyeOf=id=>{const k=Object.keys(DYES),d=DYES[k[Math.floor(rnd('dye'+id)()*k.length)]];return[d.flame,d.lamp,d.relic,d.deed].filter(Boolean)},okl=h=>{const c=rgb(h),z=Math.max(...c,1),[R,G,B_]=c.map(v=>(v/z)**4.4),l=Math.cbrt(.4122*R+.5363*G+.0514*B_),m=Math.cbrt(.2119*R+.6807*G+.1074*B_),s=Math.cbrt(.0883*R+.2817*G+.63*B_);return[(.2105*l+.7936*m-.0041*s)*.5,1.978*l-2.4286*m+.4506*s,.0259*l+.7828*m-.8087*s]},hueGap=(a,b)=>{const p=okl(a),q=okl(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+let wear2=['','','',''];function ownDyes(a,b){const w=wear2;if(w[0]!==a||w[2]!==b){const x=a===w[2]?w[3]:a===w[0]?w[1]:dyeOf(a)[0],o=dyeOf(b),y=o.find(c=>hueGap(x,c)>=.3)||o.reduce((p,c)=>hueGap(x,c)>hueGap(x,p)?c:p);wear2=[a,x,b,y]}return[wear2[1],wear2[3]]}
+/* the same dye, lifted only as far as it needs to be read on this ground */
+const inkOf=c=>{let x=c,i=0;const to=lum(C.deep)<.2?'#FFFFFF':'#000000';while(con(x,C.deep)<4.5&&i++<24)x=mix(x,to,.07);return x};
+
 /* ---- the orb in plate ---- */
 const EQ=(()=>{const a=[-BACK[2],-BACK[5],1-BACK[8]],l=Math.hypot(...a);return a.map(v=>v/l)})(),wasV={low:0,mid:0,high:0},vel={low:0,mid:0,high:0};let velT=0,refKey='';const soft=(a,b,e)=>{const t=clamp((e-a)/(b-a),0,1);return t*t*(3-2*t)};
-function plateOrb(c,v,P,M3,cx,cy,R,sk,hu,oA,oB,mo){if(!PL.ok)return false;
+function plateOrb(c,v,P,M3,cx,cy,R,sk,hu,oA,oB,mo,ca,cb){if(!PL.ok)return false;
   /* what it mirrors: each side plays its own song, one a frame. With less motion it is a still picture */
   if(mo){refN++;if(c&&(refN%2||refKey!=='run'))reflectOf(0,wA);if(!c||!(refN%2)||refKey!=='run')reflectOf(1,wB);if(refKey!=='run'&&!c)reflectOf(0,wB);refKey='run'}else{const k=S.scene+C.flame+C.lamp+S.form+lite;if(k!==refKey){refKey=k;const a=new Float32Array(NB).fill(.35);reflectOf(0,a);reflectOf(1,a)}}
   /* three things move the split and nothing else does: the blend, how fast it turns, and how far it is off its road */
   const t=performance.now(),d=clamp((t-velT)/1000,.008,.1),k=1-Math.exp(-d*15);velT=t;let sv={low:0,mid:0};if(spin){const s=clamp((t-spin.t)/900,0,1),w=(TAU-spin.a0)*3*(1-s)**2/.9/TURN;sv={low:-spin.ax*w,mid:spin.ay*w}}for(const b of BANDS){vel[b]+=(((v[b]-wasV[b])/d+(sv[b]||0))-vel[b])*k;wasV[b]=v[b]}
   const m=[0,0,0];if(mo){const lim=(a,z)=>{const l=Math.hypot(...a)||1,q=z*Math.tanh(l/z)/l;return a.map(u=>u*q)},a=lim([vel.mid*.042,vel.low*.042,vel.high*.05],.11);let b=[0,0,0];if(c&&c.lead!=='you'){const o=q=>v[q]-share(q,c.u,c),w=c.lead==='it'?.42:.2;b=lim([o('mid')*w,o('low')*w,o('high')*w*.8],.11);/* pushing against its own turn must widen the split, never cancel it */if(a[0]*b[0]+a[1]*b[1]+a[2]*b[2]<0)b=b.map(u=>-u)}for(let i=0;i<3;i++)m[i]=Math.abs(a[i]+b[i])<.0015?0:a[i]+b[i]}
   const on=c&&c.u>=0,split=on?Math.min(1,P/.08)*(1-P)/.92*.07:0,eb=c?(on?soft(.12,.8,P):0):1;
-  return PL.orbit({R,x:cx,y:cy,s:GLS(),P:c?(on?P:0):1,a:oA,b:oB,M:M3,N:mm(M3,BACK),eq:EQ,sh:mo?[(v.low-.5)*.85,(v.mid-.5)*.85,0]:[0,0,0],ea:c?1-soft(.3,.95,P):0,eb,g:c?(1-eb)*(on?.8:.5):0,sk,hu,split,m})}
+  return PL.orbit({R,x:cx,y:cy,s:GLS(),P:c?(on?P:0):1,a:oA,b:oB,M:M3,N:mm(M3,BACK),eq:EQ,sh:mo?[(v.low-.5)*.85,(v.mid-.5)*.85,0]:[0,0,0],ea:c?1-soft(.3,.95,P):0,eb,g:c?(1-eb)*(on?.8:.5):0,sk,hu,split,m,ca,cb})}
 
 /* ---------- boot ---------- */
 const fill=()=>{const g=navigator.standalone&&innerWidth<innerHeight?clamp(screen.height-innerHeight,0,90):0;document.documentElement.style.setProperty('--gap',g+'px')};fill();addEventListener('resize',fill);
