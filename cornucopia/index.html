@@ -104,7 +104,7 @@ svg.i{width:18px;height:18px;fill:currentColor}
  body:not([data-tab=stage]) :is(#hud,#side,#low){display:none}
 }
 @media(max-height:620px){#side{grid-auto-flow:column}}
-@media(max-width:859px) and (max-height:520px){body:is([data-tab=tune],[data-tab=dye],[data-tab=blend]) #stage{height:0}:is(#tune,#dye,#blend){top:0}#side{grid-auto-flow:column;top:calc(10px + var(--t))}#hud{right:200px}#low{grid-template-columns:auto minmax(0,1fr);align-items:center;max-width:820px}#card{padding:8px}#card h2,#status,#fold{display:none}#live{margin:0}}
+@media(max-width:859px) and (max-height:520px){body:is([data-tab=tune],[data-tab=dye],[data-tab=blend]) #stage{height:0}:is(#tune,#dye,#blend){top:0}#side{grid-auto-flow:column;top:calc(10px + var(--t))}#hud{right:78px}#low{grid-template-columns:auto minmax(0,1fr);align-items:center;max-width:820px}#card{padding:8px}#card h2,#status,#fold{display:none}#live{margin:0}}
 @media(min-width:860px){body:not([data-tab=stage]):not(.rest):not(.hands){--side:440px}.sec{left:auto;width:440px;border-left:1px solid var(--line)}}
 #setR{position:relative;padding-top:8px}#tune .cap{margin-bottom:10px}#tune .cap::before{background:var(--deep)}#tune .pane>h3{margin-top:14px}#tune>div{min-height:calc(100% + var(--pin,0px))}#sets button{flex:1 0 auto;padding:0 12px}#setT{margin:8px 0 10px}#presets b+span{display:flex;gap:7px}#presets .sw{flex:none;width:9px;height:12px;margin-top:2px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 #presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -180,8 +180,6 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
     <div id="milebox"><svg viewBox="-25 -47 50 49" width="38" height="37" aria-hidden="true"><path id="v0" fill="var(--line)"/><path id="v1" fill="var(--paint)"/><path id="v2" stroke="var(--bone)" stroke-width="2.6"/></svg><span id="miles"></span></div>
   </div>
   <div id="side">
-    <button id="sScene" aria-label="Next scene"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="12" r="2.200"/><path d="M12 9.800C11 7.500 11.500 5 13.500 3M14 11c1.500-2 4-2.800 6.700-1.700M13.900 13.200c2.500 0 4.600 1.600 5.300 4.300M12 14.200c1 2.300.5 4.800-1.500 6.800M10 13c-1.500 2-4 2.800-6.700 1.700M10.100 10.800c-2.500 0-4.600-1.600-5.300-4.300"/></svg>Scene</button>
-    <button id="sDye" aria-label="Next dye"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c3.500 4.500 6 7.500 6 11a6 6 0 0 1-12 0c0-3.500 2.500-6.500 6-11Z"/><path d="M9.500 14.500a2.700 2.700 0 0 0 2.500 2.500" stroke-linecap="round"/></svg>Dye</button>
     <button id="sRest" aria-label="Clear the stage"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg>Clear</button>
   </div>
   <div id="low">
@@ -316,7 +314,7 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
   <h3 data-n="Lettering">Lettering</h3>
   <div class="chips"><button id="f-black" style="font:600 21px/1 'Grenze Gotisch',serif">Blackletter</button><button id="f-serif" style="font:600 18px/1 Fraunces,serif">Fraunces</button></div>
   <h3 data-n="Backup">Backup</h3>
-  <p>Your courts, kept blends, shelf and look, as text. Songs are not included. This is version 16. This box also takes a blend or a court someone sent you, and a Striddent backup, of which only the look is read.</p>
+  <p>Your courts, kept blends, shelf and look, as text. Songs are not included. This is version 17. This box also takes a blend or a court someone sent you, and a Striddent backup, of which only the look is read.</p>
   <textarea id="pack" rows="3" aria-label="Backup" placeholder="Paste a backup, a blend or a court"></textarea>
   <div class="row"><button id="bcopy">Copy my backup</button><button id="bload">Load it</button></div>
 </div></section>
@@ -466,9 +464,9 @@ document.fonts?.ready.then(()=>{for(const e of fitted)fitName(e)});
 /* files are mostly named artist, dash, song. On the orb each side gives the song alone. If that would make both sides read the same, it was the other way round */
 const bits=n=>{const a=n.split(/\s+[-–—]\s+/).map(k=>k.trim()).filter(Boolean);while(a.length>1&&/^\d{1,3}\.?$/.test(a[0]))a.shift();/* a last part that only says which take it is belongs to the song before it */while(a.length>2&&/^(?:(?:live|acoustic|demo|instrumental|bonus|mono|stereo|feat|ft\.|part|pt\.)\b.*|(?:[^\s([]+ ){0,2}(?:mix|remix|version|edit|remaster(?:ed)?|take)(?: \d+)?)$/i.test(a.at(-1)))a.push(a.splice(-2).join(' - '));/* a label in front is dropped, and so is an album in the middle */while(a.length>2&&/\b(records?|recordings|presents|entertainment|vevo|official|tv)\b/i.test(a[0]))a.shift();return a.length>1?[a[0],a.at(-1)]:['',a[0]||n]},twoOf=(a,b)=>{const p=bits(a),q=bits(b),eq=(x,y)=>x.toLowerCase()===y.toLowerCase();return p[0]&&q[0]&&eq(p[1],q[1])?eq(p[0],q[0])?[a,b]:[p[0],q[0]]:[p[1],q[1]]};
 const title=()=>{const was=$('ttl').offsetHeight;showName($('ttl'),{ride:'Ride along',mic:'The room',groove:'Test loop',file:q[qi]?.name||'Tracks',blend:X?twoOf(X.A.t.name,X.B.t.name).join(' → '):live?.t.name||'Blend'}[src],2);if($('ttl').offsetHeight!==was)resize=true};
-/* a notice is one piece of text. It is there at once and whole, a newer one takes its place in the same frame, and the header waits underneath until it has gone. One that names a scene or a dye belongs to the Stage and leaves with it */
-let tt;const hush=()=>{const e=$('toast');clearTimeout(tt);e.classList.remove('go');e.style.opacity=0;e.textContent='';e.dataset.k='';document.body.classList.remove('note')};
-const toast=(s,ms=3200,k='')=>{const e=$('toast');clearTimeout(tt);e.classList.remove('go');e.textContent=s;e.dataset.k=k;e.style.opacity=1;document.body.classList.add('note');tt=setTimeout(()=>{if(still||document.body.dataset.tab!=='stage')return hush();e.classList.add('go');e.style.opacity=0;tt=setTimeout(hush,120)},ms)};
+/* a notice is one piece of text. It is there at once and whole, a newer one takes its place in the same frame, and the header waits underneath until it has gone. */
+let tt;const hush=()=>{const e=$('toast');clearTimeout(tt);e.classList.remove('go');e.style.opacity=0;e.textContent='';document.body.classList.remove('note')};
+const toast=(s,ms=3200)=>{const e=$('toast');clearTimeout(tt);e.classList.remove('go');e.textContent=s;e.style.opacity=1;document.body.classList.add('note');tt=setTimeout(()=>{if(still||document.body.dataset.tab!=='stage')return hush();e.classList.add('go');e.style.opacity=0;tt=setTimeout(hush,120)},ms)};
 const icon=()=>{$('playI').setAttribute('d',playing?'M4 3h4v14H4zM12 3h4v14h-4z':'M4 2v16l14-8z');$('play').setAttribute('aria-label',playing?'Pause':'Play')};
 let counted=false;const ride=()=>{setSrc('ride');say(counted?'Still on your last count. Tap again if the song has changed.':"I can't hear your song or see its place. Tap along and I'll follow.")};
 
@@ -596,8 +594,8 @@ function motes(s,dt,hot){const L=s.L,cap=Math.round((60+S.d[0]*1.5)*(cut>1?.5:1)
     if(m.k){m.vy+=1.9*dt;m.q=Math.atan2(m.vy,m.vx);if(m.y>=.985&&m.vy>0){s.fk.push({x:m.x,r:4+rnd1()*7,s:m.s,a:1});if(s.fk.length>70)s.fk.shift();return false}}
     else{const n=Math.sin(m.y*9+m.s+T*.5),o=Math.cos(m.x*8+m.s*2+T*.4);m.vx+=(n*.035-m.vx*1.5)*dt;m.vy+=((up>0?.030+o*.03:-.10-e*.12+o*.02)-m.vy*1.5)*dt;m.q+=m.w*dt}
     m.x+=m.vx*dt;m.y+=m.vy*dt;return m.k?m.x>-.1&&m.x<1.1:m.l<m.d&&m.x>-.1&&m.x<1.1&&m.y<1.06&&m.y>-.12})}
-/* where the picture stands: clear of the side buttons when they are there */
-function ground0(){const b=$('sScene'),on=b.offsetParent!==null&&b.offsetHeight>0&&W<700&&!document.body.classList.contains('hands'),st=on?$('stage').getBoundingClientRect():0,r=on?b.getBoundingClientRect().left-st.left-10:W-14,mw=Math.min(r-14,1100),l=W>=700?(W-mw)/2:14;return[l,tp+4,l+mw,wl]}
+/* where the picture stands: the full width, with Clear resting on its corner */
+function ground0(){const mw=Math.min(W-28,1100),l=W>=700?(W-mw)/2:14;return[l,tp+4,l+mw,wl]}
 const q8=v=>S.motion?v:Math.round(v*8)/8;
 /* one picture: box in stage pixels, and whose sound is in it */
 function paintLaw(s,o){const L=s.L,f=FORM[scene()]||FORM.Horn,lock=flat(),P=X?clamp((X.p.high+X.p.mid+X.p.low)/3,0,1):.5;for(let i=0;i<L.n;i++){const j=L.a==='ra'?(i*7)%L.n:L.a==='tu'?(i*5)%L.n:i,h=o.arr?clamp(o.arr[Math.floor(j/L.n*NB)],0,1):L.a==='eq'?s.h[i]:s.e[j];RT[i*4]=S.motion||o.arr?(L.a==='eq'&&o.arr?Math.max(.14,h):h):L.a==='eq'?.35+.25*Math.sin(i*1.3+1):.4;RT[i*4+1]=lock?1:q8(s.v[i]);RT[i*4+2]=lock?0:s.p[i];RT[i*4+3]=L.a==='eq'?(S.motion&&!o.arr?s.c[i]:RT[i*4]+.05):0;const z=(RN+i)*4;RT[z]=lock?1:S.motion?s.k[i]:s.k[i]>0?1:0;RT[z+1]=0;RT[z+2]=S.motion?s.ed[i]:0;RT[z+3]=lock?0:s.hub}
@@ -605,7 +603,7 @@ function paintLaw(s,o){const L=s.L,f=FORM[scene()]||FORM.Horn,lock=flat(),P=X?cl
 let vKey='';function courtS(dt){const s=court(),o={w:W,h:H,box:ground0()};if(!paintLaw(s,o))flatLaw(s,o.box);sigilOn(s,o.box);letDown()}
 /* the song's sigil stands in every court, and nothing ever happens to it */
 function sigilOn(s,b){const L=s.L,w=b[2]-b[0],h=b[3]-b[1],r0=Math.min(w,h)*.5,put=(X_,Y_,r,a,q)=>{if(r<9)return;x.save();x.globalAlpha=a;x.translate(X_,Y_);x.rotate(q);x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=6;seal(who(),r,C.flame,C.bone,1.8,true);x.restore()},cx=(b[0]+b[2])/2;
-  if(L.a==='ra')put(cx,(b[1]+b[3])/2,r0*.37*(.90+.24*(S.motion?breath*1.6:.4))*.66,.95,rot*.4);else if(L.a==='tu')put(cx-Math.min(W,h*1.05)*.045*Math.sin(T%600*.21),b[1]+h*(L.k===8?.56:.48)-Math.min(W,h*1.05)*.03*Math.sin(T%600*.17),Math.min(W,h*1.05)*.052*(1+kick*.12),.95,rot*.4);else if(L.k===7)put(b[0]+w*.80,b[1]+h*.17,Math.min(w,h)*.095,.95,rot*.3);else if(L.a==='pa')put(cx,b[1]+h*.46,r0*.24,.9,rot*.3);else if(L.a==='sc')put(cx,b[1]+Math.min(w,h)*.15,Math.min(w,h)*.085,.9,rot*.3)}
+  if(L.a==='ra')put(cx,(b[1]+b[3])/2,r0*.37*(.90+.24*(S.motion?breath*1.6:.4))*.66,.95,rot*.4);else if(L.a==='tu')put(cx-Math.min(W,h*1.05)*.045*Math.sin(T%600*.21),b[1]+h*(L.k===8?.56:.48)-Math.min(W,h*1.05)*.03*Math.sin(T%600*.17),Math.min(W,h*1.05)*.052*(1+kick*.12),.95,rot*.4);else if(L.k===7)put(b[0]+w*.70,b[1]+h*.17,Math.min(w,h)*.095,.95,rot*.3);else if(L.a==='pa')put(cx,b[1]+h*.46,r0*.24,.9,rot*.3);else if(L.a==='sc')put(cx,b[1]+Math.min(w,h)*.15,Math.min(w,h)*.085,.9,rot*.3)}
 /* the same five, drawn, for a browser that can't light metal: natural colour, then steel behind a line */
 const NC=['#B98A3A','#1F5A63','#8E2A20','#B8A98C','#D8CBAE','#B5672E','#B9AA92','#8F8A7F','#8C5E36','#A6532F','#CFA262','#D5C8A8','#B39F80','#8F5633','#D98A22','#8A3A16','#BFD0E0','#6E533A'];
 function flatLaw(s,b){const L=s.L,lock=flat(),nc=NC[L.m],n=L.n,w=b[2]-b[0],h=b[3]-b[1],ST='#AEB7BF',cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,col=i=>lock?1:s.k[i]>0?1:clamp((s.v[i]-.35)/.4,0,1)*.84,nat=i=>mix(nc,'#2A1F18',s.p[i]*.55);
@@ -932,12 +930,10 @@ for(const n of PG){const sh=$(n),T=[...sh.querySelectorAll('[data-n]')].filter(h
   const mark2=i=>{const b=bar.children[i+1];if(cur(bar)===b)return;[...bar.children].slice(1).forEach(k=>k.setAttribute('aria-current',k===b));lensTo(bar,b);mid2(bar,b)};
   const cap=el('div',{className:'cap'},bar);T[0].after(cap);T[0].classList.add('over');sh._bar=bar;sh._mark=mark2;mark2(0);if(n==='tune'){cap.append($('setR'));continue}
   sh.addEventListener('scroll',()=>{if(tk||Date.now()<go)return;tk=requestAnimationFrame(()=>{tk=0;const lim=bar.getBoundingClientRect().bottom+48;let k=0;T.forEach((h,i)=>{if(i&&h.getBoundingClientRect().top<lim)k=i});if(sh.scrollTop+sh.clientHeight>=sh.scrollHeight-4)k=T.length-1;mark2(k)})},{passive:true})}
-function tab(n){if(n!=='stage'&&$('toast').dataset.k==='stage')hush();document.body.dataset.tab=n;for(const t of PG)$(t).hidden=t!==n;for(const b of $('tabs').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.tab===n);lensTo($('tabs'),cur($('tabs')));if($(n)?._bar)lensTo($(n)._bar,cur($(n)._bar));if(n==='stage'){showSrc();hudAt(true)}if(n==='tune')drawSets();size();if(n==='blend')readB(true)}
+function tab(n){document.body.dataset.tab=n;for(const t of PG)$(t).hidden=t!==n;for(const b of $('tabs').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.tab===n);lensTo($('tabs'),cur($('tabs')));if($(n)?._bar)lensTo($(n)._bar,cur($(n)._bar));if(n==='stage'){showSrc();hudAt(true)}if(n==='tune')drawSets();size();if(n==='blend')readB(true)}
 $('tabs').onclick=e=>{const n=e.target.dataset?.tab;if(!n)return;if(document.body.dataset.tab===n&&$(n)!==$('stage'))$(n).scrollTo({top:0,behavior:still?'auto':'smooth'});else tab(n)};
 addEventListener('resize',()=>{lensTo($('tabs'),cur($('tabs')));showSrc();const b=$(document.body.dataset.tab)?._bar;if(b)lensTo(b,cur(b));if(document.body.dataset.tab==='tune')drawSets();if(document.body.dataset.tab==='blend'){drawLead();drawLanes()}});
 $('rankbox').onclick=()=>tab('tune');
-$('sScene').onclick=()=>{snap();const k=SCENES.map(q=>q[0]),i=(k.indexOf(S.scene)+1)%k.length;S.scene=k[i];S.preset='';clearStage();refresh();toast(SCENES[i][1],3200,'stage')};
-$('sDye').onclick=()=>{snap();const k=Object.keys(DYES),n=k[(k.indexOf(S.dye)+1)%k.length];S.dye=n;S.set={};S.preset='';refresh();toast(DYES[n].n,3200,'stage')};
 const rest=on=>{document.body.classList.toggle('rest',on);size();if(!on){lensTo($('tabs'),cur($('tabs')));showSrc()}};$('sRest').onclick=()=>rest(true);$('wake').onclick=()=>rest(false);
 $('fold').onclick=()=>{const f=document.body.classList.toggle('fold');$('fold').setAttribute('aria-expanded',!f);$('fold').setAttribute('aria-label',f?'Open the card':'Fold the card');size()};
 addEventListener('keydown',e=>{if(e.key===' '&&e.target===document.body&&(src==='file'||src==='groove')){e.preventDefault();$('play').click()}});
