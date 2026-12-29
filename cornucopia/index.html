@@ -153,6 +153,10 @@ body.hands :is(#hud,#side,#low,#tabs,#veil,.sec,#wake){display:none!important}bo
 #perf .lead{grid-area:l;min-height:46px}#pE{grid-area:e;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#pE button{padding-left:4px;padding-right:4px}
 #perf.it #pM{opacity:.4}
 .mv.rdy{border-color:var(--bone)}
+.cant{width:30px;height:30px;flex:none;color:var(--bone)}#ask dl.signs{grid-template-columns:30px auto 1fr;align-items:center;gap:7px 12px}#ask dl.signs .cant{align-self:start}#ask dl.signs dt,#ask dl.signs dd{align-self:start;padding-top:3px}
+/* teaching it a hand: read from across a room, so everything is large and nothing else is on the page */
+#learn{position:fixed;inset:0;z-index:12;background:var(--deep);display:grid;grid-template:"t" auto "g" minmax(90px,1fr) "s" auto "e" minmax(110px,1fr) "b" auto/1fr;justify-items:center;gap:10px;padding:calc(16px + var(--t)) 22px calc(18px + var(--b));text-align:center}#learn>#lnN{grid-area:t;margin:0}#lnG{grid-area:g;align-self:center;color:var(--paint);height:100%;max-height:170px;min-height:0}#lnG .cant{width:auto;height:100%;color:inherit}#lnS{grid-area:s;max-width:520px}#lnS h2{margin:0;font-size:clamp(34px,10vw,56px);line-height:1}#lnS p{margin:8px 0 14px;font-size:clamp(20px,5.4vw,27px);line-height:1.25;color:var(--bone);min-height:2.5em}#lnK{height:8px;width:min(320px,80vw);margin:auto;border-radius:4px;background:var(--slab);overflow:hidden}#lnK i{display:block;height:100%;width:100%;background:var(--paint);transform-origin:0 50%;transform:scaleX(var(--k,0))}#lnE{grid-area:e;height:100%;min-height:0;aspect-ratio:3/4;border:1px solid var(--line);border-radius:4px}#lnB{grid-area:b;width:100%;max-width:520px;margin:0}#lnB button{flex:1;min-height:50px}
+@media(max-height:520px){#learn{grid-template:"t t" auto "g s" minmax(0,1fr) "e s" minmax(0,1fr) "b b" auto/38% 1fr}#lnS{align-self:center}}
 /* playing by camera: a way to turn it on in one corner of the orb, and what it sees of your hands in the other */
 #cam{grid-area:g;justify-self:start;align-self:end;z-index:1;flex-direction:column;gap:2px;width:66px;min-height:54px;height:54px;padding:5px 2px;font-size:13px;line-height:1.1;color:var(--bone)}#cam[aria-pressed=true]{border-color:var(--paint)}
 #eye{grid-area:g;justify-self:end;align-self:end;z-index:1;width:66px;height:84px;pointer-events:none;border:1px solid var(--line);border-radius:4px;background:var(--deep)}
@@ -173,7 +177,7 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
     <div id="milebox"><svg viewBox="-25 -47 50 49" width="38" height="37" aria-hidden="true"><path id="v0" fill="var(--line)"/><path id="v1" fill="var(--paint)"/><path id="v2" stroke="var(--bone)" stroke-width="2.6"/></svg><span id="miles"></span></div>
   </div>
   <div id="side">
-    <button id="sScene" aria-label="Next scene"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M7.5 5.5C5.5 3 2.5 5 3 9c.6 5.5 6 9.500 13.500 8.500M7.500 5.500c.8 1.600-1 2.200-1.300.9M7.500 9.500c2 1.500 5 1 7.500-1"/><ellipse cx="17.500" cy="12.500" rx="2.600" ry="5.300" transform="rotate(-14 17.500 12.500)"/></svg>Scene</button>
+    <button id="sScene" aria-label="Next scene"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="12" r="2.200"/><path d="M12 9.800C11 7.500 11.500 5 13.500 3M14 11c1.500-2 4-2.800 6.700-1.700M13.900 13.200c2.500 0 4.600 1.600 5.300 4.300M12 14.200c1 2.300.5 4.800-1.500 6.800M10 13c-1.500 2-4 2.800-6.700 1.700M10.100 10.800c-2.500 0-4.600-1.600-5.300-4.300"/></svg>Scene</button>
     <button id="sDye" aria-label="Next dye"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c3.500 4.500 6 7.500 6 11a6 6 0 0 1-12 0c0-3.500 2.500-6.500 6-11Z"/><path d="M9.500 14.500a2.700 2.700 0 0 0 2.500 2.500" stroke-linecap="round"/></svg>Dye</button>
     <button id="sRest" aria-label="Clear the stage"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg>Clear</button>
   </div>
@@ -210,9 +214,13 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
   <p id="askP"></p>
   <p><b>The camera looks for your hands and nothing else.</b> The picture stays on this device. It is never kept, and it goes nowhere.</p>
   <p id="askN"></p>
-  <dl><dt>Open hand</dt><dd>Up and down is Floor. Side to side is Voice. Lean it like a clock hand for Air.</dd><dt>Push in</dt><dd>Sink. Further in goes deeper.</dd><dt>Pull back fast</dt><dd>Throw</dd><dt>Close a fist</dt><dd>Catch. Raise it for shorter. When the orb leads, a fist takes hold of it.</dd><dt>Wait, then press</dt><dd>Hush. Hold still for a beat, then press in slowly.</dd><dt>Pinch</dt><dd>Holds one part still while the other hand plays. Left holds Floor, right holds Air. Both hold Voice: raise them for Floor, tilt them like a wheel for Air.</dd><dt>Palm away</dt><dd>Lets go. So does dropping your hand.</dd></dl>
+  <h3>The Cant</h3>
+  <p>The signs the orb understands. Open plays, a fist holds, a pinch pins, a point calls.</p>
+  <dl class="signs" id="signs"></dl>
+  <p id="askL" hidden><button id="askT" class="wide">Teach it my hand again</button></p>
   <div class="row"><button id="askNo">Not now</button><button id="askGo" class="main">Turn the camera on</button></div>
 </div></div>
+<div id="learn" role="dialog" aria-modal="true" aria-labelledby="lnH" hidden><p id="lnN" class="dim"></p><div id="lnG" aria-hidden="true"></div><div id="lnS"><h2 id="lnH"></h2><p id="lnT" role="status"></p><div id="lnK" aria-hidden="true"><i></i></div></div><canvas id="lnE" aria-hidden="true"></canvas><div id="lnB" class="row"><button id="lnX">Stop teaching</button><button id="lnO">Skip this one</button></div></div>
 <input id="files" type="file" accept="audio/*,.mp3,.m4a,.wav,.flac,.aac,.ogg" multiple hidden>
 
 <section id="songs" class="sec" hidden><div>
@@ -236,7 +244,7 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
     <h3 data-n="Shape">Shape it</h3>
     <p>Each lane is one part of the sound changing hands. Drag a mark sideways for when. Drag it up for gentler, down for sharper.</p>
     <div id="lanes"><canvas id="lc" aria-hidden="true"></canvas></div>
-    <div id="mvB" class="row" hidden><p id="mvT" style="flex:1;margin:0;align-self:center"></p><button id="mvX">Take them out</button></div>
+    <div id="mvB" class="row" hidden><div style="flex:1;align-self:center"><p id="mvT" style="margin:0"></p><div id="mvG" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div></div><button id="mvX">Take them out</button></div>
     <div class="chips" id="bWords" style="margin-top:10px"></div>
     <label class="ck" id="leanL"><input type="checkbox" id="bLean"> <span id="leanT"></span></label>
     <div class="row" id="slides"><button id="slB">Slide it back a step</button><button id="slF">Slide it on a step</button></div>
@@ -355,10 +363,11 @@ const lum=h=>{const[r,g,b]=rgb(h).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.05
 
 /* ---------- data ---------- */
 const FREQ=[32,64,125,250,500,1000,2000,4000,8000,16000],FL=['Sub','Kick','Bass','Warm','Body','Voice','Edge','Bite','Shine','Air'];
-const SCENES=[['Horn','The Horn'],['Sextant','The Sextant'],['Seal','The Seal'],['Water','The Long Water'],['Lock','The Canal Lock']];
+/* Horn and Lock are only keys now: saved courts and backups carry them. What they name is the turbine and the balance */
+const SCENES=[['Horn','The Turbine'],['Sextant','The Sextant'],['Seal','The Seal'],['Water','The Long Water'],['Lock','The Balance']];
 /* apple = closest built-in iPhone EQ by character (a judgement, not a measured match) */
 const PRE=[
-  {name:'Full Horn',say:'Lows and highs lifted',eq:[6,5,3,0,-2,-1,1,3,4,5],apple:'Loudness',dye:'water',scene:'Horn',form:'blaze',d:[70,65,40,25]},
+  {name:'Full Bore',say:'Lows and highs lifted',eq:[6,5,3,0,-2,-1,1,3,4,5],apple:'Loudness',dye:'water',scene:'Horn',form:'blaze',d:[70,65,40,25]},
   {name:'Court of Water',say:'Deep bass',eq:[8,7,4,1,-1,-1,0,1,2,2],apple:'Bass Booster',dye:'deepwater',scene:'Water',form:'blaze',d:[60,85,30,45]},
   {name:'Court of Masks',say:'Voice forward',eq:[-3,-2,0,1,3,4,4,2,0,-1],apple:'Vocal Booster',dye:'obsidian',scene:'Sextant',form:'arch',d:[45,60,35,35]},
   {name:'Court of Air',say:'Bright and open',eq:[-2,-2,-1,0,0,1,3,5,6,6],apple:'Treble Booster',dye:'acid',scene:'Seal',form:'vee',d:[65,60,70,55]},
@@ -368,9 +377,9 @@ const PRE=[
   {name:'Level',say:'Flat. Nothing added',eq:[0,0,0,0,0,0,0,0,0,0],apple:'Flat',dye:'water',scene:'Seal',form:'blaze',d:[40,45,20,30]}];
 const QUICK=[['Home','https://music.apple.com/us/home'],['New','https://music.apple.com/us/new'],['Radio','https://music.apple.com/us/radio'],['Library','https://music.apple.com/us/library/recently-added']];
 const calm=matchMedia('(prefers-reduced-motion:reduce)');let still=calm.matches;const old=LS.get('sc.state',{});
-const S0=LS.get('sc.s2',{}),S=Object.assign({eq:[...PRE[0].eq],preset:'Full Horn',dye:'water',set:{},scene:'Horn',form:'blaze',face:'black',name:'',d:[70,65,40,25],vol:old.vol??80,keep:false,bpm:old.bpm??96,motion:true,awake:true},S0);
+const S0=LS.get('sc.s2',{}),S=Object.assign({eq:[...PRE[0].eq],preset:'Full Bore',dye:'water',set:{},scene:'Horn',form:'blaze',face:'black',name:'',d:[70,65,40,25],vol:old.vol??80,keep:false,bpm:old.bpm??96,motion:true,awake:true},S0);
 /* until someone ticks or unticks it here, the phone's own setting decides */
-if(S.mv===undefined&&S0.motion===false&&!still)S.mv=false;S.motion=S.mv??!still;
+if(S.preset==='Full Horn')S.preset='Full Bore';if(S.mv===undefined&&S0.motion===false&&!still)S.mv=false;S.motion=S.mv??!still;
 let dirty=true,bypass=false;const hist=[],C={};
 const save=()=>{LS.set('sc.s2',S);dirty=true};
 
@@ -489,8 +498,7 @@ function hit(v){kick=v;beats++;const n=Math.round(1+S.d[0]/100*7*v);for(let i=0;
 
 /* ---------- stage ---------- */
 const cv=$('cv'),x=cv.getContext('2d');let lite=0;let W=1,H=1,dpr=1,U=1,oy=0,tp=0,wl=0,parts=[],rings=[],T=0,rot=0,arm=0,open=0,glowS=null,seen=true;const pk=new Float32Array(NB);
-const SP=[];{let px=0,py=0;const N=48;for(let i=0;i<=N;i++){const t=i/N,h=-.22+5.9*(1-t)**2.1;SP.push({x:px,y:py,h,w:.012+.25*t**1.55});px+=Math.cos(h)*(.011+.046*t);py+=Math.sin(h)*(.011+.046*t)}
-  const xs=SP.map(p=>p.x),ys=SP.map(p=>p.y),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2;SP.forEach(p=>{p.x-=mx;p.y-=my})}
+
 function size(){const st=$('stage').getBoundingClientRect(),on=e=>e.offsetParent!==null&&e.offsetHeight>0;dpr=Math.min(devicePixelRatio||1,lite?1.4:2);W=Math.max(1,st.width);H=Math.max(1,st.height);seen=st.height>40&&getComputedStyle($('stage')).visibility!=='hidden';
   const h=$('hud'),l=$('srcs');tp=on(h)?h.offsetTop+h.offsetHeight+12:$('probe').offsetHeight+10;oy=on(l)?l.getBoundingClientRect().top-st.top-12:H-(document.body.classList.contains('rest')?H*.06:4);
   wl=tp+(oy-tp)*(oy-tp>W?.82:.87);cv.width=W*dpr;cv.height=H*dpr;U=Math.max(20,Math.min(W*.62,(wl-tp)*.98));bgc=null;dirty=true}
@@ -512,13 +520,10 @@ function thing(k,r){x.lineJoin='round';x.lineCap='round';const lw=Math.max(1.3,r
   else if(k===6){for(const[a,c]of[[0,.72],[-.38,.12],[.38,.12],[-.74,-.48],[0,-.5],[.74,-.48]]){x.fillStyle=C.deep;circ(a*r,c*r,r*.4,1);ln(C.bone,lw);circ(a*r,c*r,r*.4);x.beginPath();x.arc(a*r,c*r,r*.24,3.4,4.6);x.stroke()}x.beginPath();x.moveTo(0,-r*.9);x.quadraticCurveTo(r*.05,-r*1.3,r*.4,-r*1.35);x.stroke()}
   else if(k===7){x.beginPath();x.moveTo(0,-r);x.bezierCurveTo(r*.55,-r,r*.3,-r*.2,r*.75,r*.3);x.bezierCurveTo(r*1.05,r*1.15,-r*1.05,r*1.15,-r*.75,r*.3);x.bezierCurveTo(-r*.3,-r*.2,-r*.55,-r,0,-r);x.fillStyle=C.deep;x.fill();ln(C.bone,lw);x.stroke();for(let i=0;i<4;i++){x.beginPath();x.moveTo(r*(.62-i*.06),r*(.3+i*.17));x.lineTo(r*(.3-i*.06),r*(.36+i*.17));x.stroke()}x.beginPath();x.moveTo(0,-r);x.lineTo(r*.16,-r*1.4);x.stroke()}
   else{x.fillStyle=C.deep;circ(0,0,r,1);ln(C.bone,lw);circ(0,0,r);for(const f of[.82,.66,.5]){x.beginPath();x.arc(0,0,r*f,.2,1.9);x.stroke();x.beginPath();x.arc(0,0,r*f,3.3,5);x.stroke()}x.fillStyle=C.flame;circ(0,0,r*.3,1);x.fillStyle=C.deep;circ(0,0,r*.07,1)}}
-const place=()=>({cx:W*.43,cy:wl-Math.min((wl-tp)*.5,U*.62),s:U*(1+kick*.045*S.d[1]/60)});
-function mouth(){const{cx,cy,s}=place(),m=SP.at(-1);return{x:cx+m.x*s,y:cy+m.y*s,h:m.h,w:m.w*s,s}}
 const bars=()=>({l:16,sp:(W-32)/NB,y:tp+(oy-tp)*(oy-tp>W?.8:.7),h:(oy-tp)*(oy-tp>W?.62:.6)});
-function spill(v){if(parts.length>110||scene()==='Hands')return;const z=U/420,r=(12+Math.random()*17)*z*(.8+v*.4)+4,k=Math.floor(Math.random()*9);
+function spill(v){if(parts.length>110||scene()==='Hands'||scene()==='Lock')return;const z=U/420,r=(12+Math.random()*17)*z*(.8+v*.4)+4,k=Math.floor(Math.random()*9);
   let X,Y,a,sp=(170+Math.random()*300)*(.6+v*.7)*z,g=250*z;
-  if(scene()==='Horn'){const m=mouth(),o=(Math.random()-.5)*m.w*1.1;a=m.h-.3+(Math.random()-.5)*1.1;X=m.x-Math.sin(a)*o;Y=m.y+Math.cos(a)*o;if(PL.ok)X=place().cx-U*.05+(X-place().cx)*.79}
-  else if(scene()==='Lock'){a=-1.1+Math.random()*.9;X=W/2+12;Y=tp+(oy-tp)*.5}
+  if(scene()==='Horn'){const f=fan(),o=Math.random()*TAU;a=o+.9;X=f.X+Math.cos(o)*f.R*.5;Y=f.Y+Math.sin(o)*f.R*.5}
   else if(scene()==='Seal'){a=Math.random()*TAU;X=W/2;Y=tp+(oy-tp)*.5;g=0}
   else if(scene()==='Water'){const b=bars(),i=Math.floor(Math.random()*NB);a=-Math.PI/2+(Math.random()-.5)*.7;X=b.l+(i+.5)*b.sp;Y=b.y-B[i]*b.h*.9}
   else{a=-Math.PI/2+(Math.random()-.5)*1.5;X=W/2;Y=wl;sp*=1.25}
@@ -530,23 +535,17 @@ function water(cx,y,w,dt){ln(C.bone,1.5);x.beginPath();x.moveTo(0,y);x.lineTo(W,
   ripples(dt)}
 function ripples(dt){rings=rings.filter(r=>(r.l+=dt)<1.5&&r.x!=null);for(const r of rings){x.globalAlpha=(1-r.l/1.5)*.9;ln(C.flame,1.6);x.beginPath();x.ellipse(r.x,r.y,r.s*(.5+r.l*3),r.s*(.16+r.l*.85),0,0,TAU);x.stroke()}x.globalAlpha=1}
 
-function horn(dt){const m=mouth(),{cx,cy,s}=place(),pn=S.d[1]/70;glow(m.x,m.y,U*(.62+kick*.22),.3+bass*.5);
-  /* sixty degrees of light out of the mouth */
-  x.fillStyle=alpha(C.flame,.1+bass*.14);x.beginPath();x.moveTo(m.x,m.y);const L=W+H;x.lineTo(m.x+Math.cos(m.h-.52)*L,m.y+Math.sin(m.h-.52)*L);x.lineTo(m.x+Math.cos(m.h+.52)*L,m.y+Math.sin(m.h+.52)*L);x.fill();
-  water(m.x-W*.06,wl,W*.6,dt);
-  const N=SP.length-1,sec=i=>{const p=SP[i],b=B[Math.min(NB-1,Math.floor((1-i/N)*NB))],w=p.w*s*(1+b*.3*pn);return{x:cx+p.x*s,y:cy+p.y*s,nx:-Math.sin(p.h)*w,ny:Math.cos(p.h)*w,hx:Math.cos(p.h)*w*.34,hy:Math.sin(p.h)*w*.34,b,w}};
-  const Q=[];for(let i=0;i<=N;i++)Q.push(sec(i));
-  for(let i=0;i<N;i++){const p=Q[i],n=Q[i+1];x.beginPath();x.moveTo(p.x-p.nx,p.y-p.ny);x.quadraticCurveTo(p.x+p.hx*2,p.y+p.hy*2,p.x+p.nx,p.y+p.ny);x.lineTo(n.x+n.nx,n.y+n.ny);x.quadraticCurveTo(n.x+n.hx*2,n.y+n.hy*2,n.x-n.nx,n.y-n.ny);x.closePath();
-    x.fillStyle=C.deep;x.fill();const run=((i-Math.floor(T*(3+S.d[2]/6)))%6+6)%6===0;x.fillStyle=alpha(C.flame,clamp(p.b*.82+(run?.14:0),0,.9));x.fill();
-    if(i%2===0||p.w>16){ln(C.bone,i%6?.9:2);x.beginPath();x.moveTo(p.x-p.nx,p.y-p.ny);x.quadraticCurveTo(p.x+p.hx*2,p.y+p.hy*2,p.x+p.nx,p.y+p.ny);x.stroke()}
-    /* graver's ticks along the belly, spaced like the limb */
-    if(p.w>9)for(let j=0;j<4;j++){const u=j/4,X=p.x+(n.x-p.x)*u,Y=p.y+(n.y-p.y)*u,nx=p.nx+(n.nx-p.nx)*u,ny=p.ny+(n.ny-p.ny)*u,e=.94,f=j%2?.8:.68;ln(C.bone,.8);x.beginPath();x.moveTo(X+nx*e,Y+ny*e);x.lineTo(X+nx*f+p.hx*.5,Y+ny*f+p.hy*.5);x.stroke()}}
-  for(const sg of[-1,1]){ln(C.bone,2.4);x.beginPath();Q.forEach((p,i)=>x[i?'lineTo':'moveTo'](p.x+p.nx*sg,p.y+p.ny*sg));x.stroke()}
-  const w=Q[N].w;x.save();x.translate(m.x,m.y);x.rotate(m.h);x.fillStyle=C.deep;x.beginPath();x.ellipse(0,0,w*.44,w*1.1,0,0,TAU);x.fill();ln(C.bone,2.4);x.stroke();
-  for(let i=0;i<60;i++){const a=i/60*TAU,o=i%5?.93:.86;ln(i/60<bass?C.flame:C.bone,i%5?1:2);x.beginPath();x.moveTo(Math.cos(a)*w*.42,Math.sin(a)*w*1.06);x.lineTo(Math.cos(a)*w*.42*o,Math.sin(a)*w*1.06*o);x.stroke()}
-  ln(C.bone,1.2);x.beginPath();x.ellipse(w*.02,0,w*.33,w*.86,0,0,TAU);x.fillStyle=alpha(C.flame,.25+bass*.6);x.fill();x.stroke();
-  const pile=[[8,.02,-.5,.35],[6,.1,.55,.33],[7,.3,-.12,.34],[0,.22,.2,.32],[5,.5,-.06,.36],[4,.46,-.5,.24],[3,.56,.5,.26],[1,.7,.26,.2]];
-  pile.forEach(([k,a,b,r],i)=>{const j=B[(i*3)%NB];x.save();x.translate((a+j*.22)*w,(b-j*.06)*w);x.rotate(-m.h+Math.sin(T*1.7+i)*.12*(1+j));thing(k,r*w*(1+j*.2));x.restore()});x.restore();flung(dt,wl)}
+/* where the turbine and the balance stand, clear of the side buttons */
+const fan=mid=>{const R=Math.min(W*.345,(wl-tp)*.42)*(1+kick*S.d[1]/60*.02);return{R,X:mid?W/2:Math.min(W/2,Math.max(R*1.2+6,W*.45)),Y:wl-R*1.26}},scales=mid=>{const hh=wl-tp,L=Math.min(W*.285,hh*.6);return{hh,L,cx:mid?W/2:Math.min(W/2,L*1.06+W*.17),py:tp+hh*.27,r:Math.min(W*.14,hh*.17)}};
+/* the turbine, drawn */
+function turbine(dt){const{X,Y,R}=fan(),pn=S.d[1]/70;glow(X,Y,R*(1.4+kick*.4),.22+bass*.5);water(X,wl,W*.6,dt);x.fillStyle=C.deep;circ(X,Y,R*1.17,1);ln(C.bone,2.4);circ(X,Y,R*1.17);circ(X,Y,R);x.fillStyle=C.bone;for(let i=0;i<24;i++){const a=(i+.5)/24*TAU;circ(X+Math.sin(a)*R*1.085,Y-Math.cos(a)*R*1.085,R*.014,1)}
+  for(let i=0;i<NB;i++){const v=B[(i*7)%NB],L=R*(.74+.215*Math.min(1,v*1.15*pn+.12)),w=R*.075;x.save();x.translate(X,Y);x.rotate(i/NB*TAU+rot*2.2);x.beginPath();x.moveTo(-R*.026,-R*.25);x.lineTo(-w*.95,-L*.62);x.lineTo(-w*.5,-L*.93);x.lineTo(w*.35,-L);x.lineTo(w*1.25,-L*.95);x.lineTo(w*1.02,-L*.6);x.lineTo(R*.036,-R*.25);x.closePath();x.fillStyle=C.deep;x.fill();x.fillStyle=alpha(C.flame,.12+v*.7);x.fill();ln(C.bone,1.3);x.stroke();x.restore()}
+  x.save();x.translate(X,Y);x.rotate(rot*2.2);x.fillStyle=C.deep;circ(0,0,R*.28,1);seal(who(),R*.27,C.flame,C.bone,2,true);x.restore();ln(C.bone,2.4);for(const q of[-1,1]){x.beginPath();x.moveTo(X+q*R*.62,Y+R);x.lineTo(X+q*R*.86,wl);x.stroke()}flung(dt,wl)}
+/* the balance, drawn */
+function balance(dt){const p=X?X.p:{high:.5,mid:.5,low:.5},P=X?(p.high+p.mid+p.low)/3:live?1:.5;if(X){bandsOf(X.A,wA);bandsOf(X.B,wB)}else for(let i=0;i<NB;i++){wA[i]=live?wA[i]*.9:B[i];wB[i]=B[i]}
+  const{hh,L,cx,py,r}=scales(),t=(P-.5)*.56,ca=Math.cos(t),sa=Math.sin(t),on=(d,h=0)=>[cx+d*ca+h*sa,py+d*sa-h*ca];glow(cx+(P-.5)*L*2,py+r*2,W*.4,.16+bass*.4);water(cx,wl,W*.6,dt);ln(C.bone,5);x.beginPath();x.moveTo(cx,py);x.lineTo(cx,wl);x.stroke();ln(C.bone,2);x.strokeRect(cx-r*.9,wl-r*.16,r*1.8,r*.16);ln(C.bone,6);x.beginPath();x.moveTo(...on(-L*1.05));x.lineTo(...on(L*1.05));x.stroke();x.fillStyle=C.bone;circ(cx,py,7,1);
+  BANDS.forEach((b,i)=>{const s=r*[.22,.31,.42][i],q=on(L*((-1+2*p[b])*[.3,.52,.8][i]+(1-Math.abs(2*p[b]-1))*[-.36,-.03,.38][i]),s*1.1);x.save();x.translate(...q);x.rotate(t);x.fillStyle=C.deep;x.beginPath();x.moveTo(-s*.7,-s);x.lineTo(s*.7,-s);x.lineTo(s,s);x.lineTo(-s,s);x.closePath();x.fill();x.fillStyle=alpha(C.flame,.25+force(p[b]>.5?wB:wA,b)*.6);x.fill();ln(C.bone,2);x.stroke();x.restore()});
+  [[-1,X?X.A.t.name:live?'':S.name||'walker',1-P],[1,X?X.B.t.name:live?.t.name||S.name||'walker',P]].forEach(([q,name,s])=>{const h=on(q*L),y=h[1]+(wl-py)*.44,k=r*1.12;ln(C.bone,1.4);for(const o of[-1,1]){x.beginPath();x.moveTo(...h);x.lineTo(h[0]+o*k,y);x.stroke()}ln(C.bone,3);x.beginPath();x.moveTo(h[0]-k,y);x.quadraticCurveTo(h[0],y+r*.55,h[0]+k,y);x.closePath();x.stroke();if(name){const c=r*(.42+.5*s);x.save();x.translate(h[0],y-c-2);x.fillStyle=C.deep;circ(0,0,c,1);seal('name:'+name,c,C.flame,C.bone,1.8,true);x.restore()}});flung(dt,wl)}
 
 function instrument(R,s){const po=(r,a)=>[r*Math.sin(rad(a)),-r*Math.cos(rad(a))],A=(r,a,b)=>{x.beginPath();x.arc(0,0,r,rad(a-90),rad(b-90));x.stroke()},seg=(a,b)=>{x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()},a=-30+60*arm;
   x.fillStyle=alpha(C.flame,.2);x.beginPath();x.moveTo(0,0);x.arc(0,0,R,rad(-120),rad(a-90));x.fill();
@@ -723,7 +722,7 @@ function hud(){lv+=(clamp((bass*.5+mid*.45+tre*.3)*1.1,0,1)-lv)*.5;const a=-30+6
   bar.classList.toggle('beats',src==='ride'&&counted||src==='groove');bar.classList.toggle('ear',src==='mic');bar.classList.toggle('none',src==='ride'&&!counted||src==='blend'&&!live&&!X);if(src==='mic')ear();
   $('hb').style.width=(known?at/d*100:src==='blend'&&X?(X.p.high+X.p.mid+X.p.low)/3*100:src==='ride'||src==='groove'?(beats%4+1)*25:0)+'%';$('miles').textContent=known?'−'+mmss(Math.max(0,d-at)):'';$('miles').hidden=!known}
 /* the drawn scenes stay as the spare, for a browser that can't light metal */
-const DRAWN={Horn:horn,Sextant:sextant,Seal:sealS,Water:longWater,Lock:lockS},DRAW={...Object.fromEntries(Object.keys(DRAWN).map(k=>[k,dt=>plated(k,dt)])),Hands:handsS},scene=()=>document.body.classList.contains('hands')?'Hands':X?'Lock':S.scene;
+const DRAWN={Horn:turbine,Sextant:sextant,Seal:sealS,Water:longWater,Lock:balance},DRAW={...Object.fromEntries(Object.keys(DRAWN).map(k=>[k,dt=>plated(k,dt)])),Hands:handsS},scene=()=>document.body.classList.contains('hands')?'Hands':X?'Lock':S.scene;
 /* a phone that can't keep up gets a coarser picture, once, rather than a late one. The split is never what goes */
 let slowN=0;
 function frame(now){requestAnimationFrame(frame);const gap=now-last,dt=Math.min(.05,gap/1000||.016);last=now;if(!seen||document.hidden)return;if(gap<200){slowN=gap>30?slowN+1:Math.max(0,slowN-1);if(slowN>60&&!lite){lite=1;resize=true}}if(now-hudT>90){hudT=now;hud()}const busy=document.body.classList.contains('hands')||X;if(!S.motion&&!dirty&&!busy)return;
@@ -789,7 +788,7 @@ const amUrl=s=>{try{const u=new URL(/^https?:/i.test(s)?s:'https://'+s);return u
 /* saved presets and links live in this browser */
 let items=LS.get('sc.items',[]);
 const all=()=>[...PRE,...items.filter(i=>i.kind==='preset')];
-const worn=p=>`${SCENES.find(k=>k[0]===p.scene)?.[1]||'The Horn'} in ${(DYES[p.dye]||DYES.water).n}`;
+const worn=p=>`${SCENES.find(k=>k[0]===p.scene)?.[1]||'The Turbine'} in ${(DYES[p.dye]||DYES.water).n}`;
 const mixT=el('button',{id:'mixT',onclick(){jump($('tune'),()=>$('tune').scrollHeight);setTimeout(()=>$('pname').focus({preventScroll:true}),still?0:130)}},el('b',{textContent:'Your mix'}),el('span',{textContent:'Not a court yet. Name it and it is.'}));
 function render(){$('presets').replaceChildren(...all().map(p=>p.id?el('button',{'data-n':p.name,className:'own',onclick:()=>usePreset(p)},sigSVG('name:'+p.name),el('b',{textContent:p.name}),el('span',{textContent:'Yours. '+worn(p)})):el('button',{'data-n':p.name,onclick:()=>usePreset(p)},el('b',{textContent:p.name}),el('span',{textContent:p.say}))),mixT);
   const l=items.filter(i=>i.kind==='link'&&amUrl(i.url)).sort((a,b)=>a.at-b.at);$('empty').hidden=!!l.length;
@@ -854,7 +853,7 @@ const pulsed=e=>e.hold*(e.agree||0)>.15&&e.bars.length>7;
 /* five ways to cross. Each lane: when it changes hands (c) and how gently (w), both as a share of the crossing */
 const WAYS={
  long:{n:'The Long Water',say:'Both play together a while. The floor changes hands in the middle, so it is never shared.',beat:1,size:2,s:{high:[.38,.6],mid:[.56,.5],low:[.5,.1]}},
- lock:{n:'The Lock',say:'One part at a time: the air first, then the floor, the voice last.',beat:1,size:2,s:{high:[.18,.24],mid:[.84,.22],low:[.5,.1]}},
+ lock:{n:'The Relay',say:'One part at a time: the air first, then the floor, the voice last.',beat:1,size:2,s:{high:[.18,.24],mid:[.84,.22],low:[.5,.1]}},
  trade:{n:'Ask and Answer',say:'They take turns, a phrase each, until the new one keeps the last word.',beat:1,size:2,trade:1,s:{high:[.5,.1],mid:[.5,.1],low:[.76,.06]}},
  hand:{n:'The Handoff',say:'You hear a little of its air, then the new one takes everything at once.',size:0,s:{high:[.6,.6],mid:[.95,.08],low:[.97,.04]}},
  drain:{n:'The Drain',say:'The old song loses its floor and dissolves. The new one walks in clean.',size:1,wet:1,s:{high:[.62,.4],mid:[.55,.4],low:[.3,.2]}}};
@@ -1016,24 +1015,37 @@ const letAll=()=>{for(const f of[...F.values()])up(f,f.t,true);F.clear();duo=nul
 orb.onpointerup=e=>{const f=F.get(e.pointerId);if(f)up(f,e.timeStamp)};orb.onpointercancel=orb.onlostpointercapture=e=>{const f=F.get(e.pointerId);if(f)up(f,e.timeStamp,true)};orb.oncontextmenu=e=>e.preventDefault();for(const g of['gesturestart','gesturechange'])$('perf').addEventListener(g,e=>e.preventDefault());
 /* without touching it: arrows tip and roll, Shift and arrows twist, H T C S hold the moves, 1 to 4 say how deep, Escape leaves */
 const KEY={h:'hush',t:'throw',c:'catch',s:'sink'},kt={};addEventListener('keydown',e=>{if(!document.body.classList.contains('hands')||e.metaKey||e.ctrlKey||e.altKey)return;const a={ArrowUp:['low',1],ArrowDown:['low',-1],ArrowRight:['mid',1],ArrowLeft:['mid',-1]}[e.key];
-  if(a){e.preventDefault();const b=e.shiftKey?'high':a[0];turn(b,a[1]*.08);clearTimeout(kt[b]);kt[b]=setTimeout(()=>free(b),450);return}if(e.repeat)return;if(e.key==='Escape')return $('ask').hidden?hands(false):askCam(false);if(!$('ask').hidden)return;const k=KEY[e.key.toLowerCase()];if(k)press(k,.5);if('1234'.includes(e.key))for(const m in M)if(M[m].on)press(m,[.5,.7,.85,1][e.key-1])});
+  if(a){e.preventDefault();const b=e.shiftKey?'high':a[0];turn(b,a[1]*.08);clearTimeout(kt[b]);kt[b]=setTimeout(()=>free(b),450);return}if(e.repeat)return;if(!$('learn').hidden)return e.key==='Escape'?eye?.quit():undefined;if(e.key==='Escape')return $('ask').hidden?hands(false):askCam(false);if(!$('ask').hidden)return;const k=KEY[e.key.toLowerCase()];if(k)press(k,.5);if('1234'.includes(e.key))for(const m in M)if(M[m].on)press(m,[.5,.7,.85,1][e.key-1])});
 addEventListener('keyup',e=>{const k=KEY[e.key?.toLowerCase()];if(k)lift(k)});addEventListener('blur',()=>{letAll();for(const k in M)lift(k)});
 $('pB').onclick=()=>{if(X&&X.lead!=='it')letIn()};$('pA').onclick=()=>{if(X&&X.lead!=='it')sendOff()};
 $('pShape').onclick=()=>{hands(false);$('blend')._bar?.children[3]?.click()};$('pAgain').onclick=()=>{eyeStay=true;stopB();goB().finally(()=>{eyeStay=false;if(!document.body.classList.contains('hands'))camOff()})};$('pEnd').onclick=()=>{if(X){ride();drawB();tab('blend')}else{hands(false);$('after').scrollIntoView({block:'center'})}};$('bBack').onclick=()=>hands(true);
 /* ---- playing by camera. Nothing it needs is loaded until someone asks for it, and it is off again the moment they leave the orb ---- */
+/* the Cant, written: the ring is the orb, and the stroke is what is done to it */
+const MARK={open:'<circle cx="20" cy="24" r="8.500"/><path d="M9.500 16L6 13M14 11.500L12 7M20 10V5M26 11.500L28 7M30.500 16L34 13"/>',floor:'<circle cx="20" cy="20" r="8"/><path d="M20 3v9M20 28v9M15 3h10M15 37h10"/>',voice:'<circle cx="20" cy="20" r="8"/><path d="M3 20h9M28 20h9M3 15v10M37 15v10"/>',air:'<circle cx="20" cy="23" r="8"/><path d="M5 17A16 16 0 0 1 35 17M35 17l.8-5.500M35 17l-5.300-1.500"/>',catch:'<circle cx="20" cy="20" r="14"/><path fill="currentColor" d="M15 15h10v10H15z"/>',pin:'<circle cx="20" cy="24" r="11"/><path d="M20 3v8"/><circle cx="20" cy="13" r="3.200" fill="currentColor"/>',call:'<circle cx="20" cy="29" r="7.500"/><path d="M20 21.500V9"/><circle cx="20" cy="6" r="2.800" fill="currentColor"/>',sink:'<circle cx="20" cy="26" r="9"/><path d="M3 12q4.300-5 8.500 0t8.500 0 8.500 0 8.500 0"/>',hush:'<circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="8.500"/><circle cx="20" cy="20" r="2" fill="currentColor"/>',throw:'<circle cx="12" cy="28" r="7.500"/><path d="M18 23C31 11 39 20 30 25S17 11 35 4"/>',away:'<path d="M30 11A13 13 0 1 0 33 21M26 14l9-9M35 5h-6M35 5v6"/>'};
+const cant=k=>{const g=sv('svg',{viewBox:'0 0 40 40',class:'cant',fill:'none',stroke:'currentColor','stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});g.innerHTML=MARK[k];return g};
+$('signs').append(...[['open','Open hand','Plays. Up and down is Floor, side to side is Voice. Lean it like a clock hand for Air.'],['catch','Fist','Catch. Raise it for shorter. When the orb leads, a fist takes hold of it.'],['pin','Pinch','Pins one part while the other hand plays. Left pins Floor, right pins Air. Both pin Voice: raise them for Floor, tilt them like a wheel for Air.'],['call','Point','Calls. Hold it still for a beat. Tip it towards the new song to let it in, or towards the old one to send it off. Straight up passes the lead. After a crossing, the same two ways mean Next and Again.'],['sink','Push in','Sink. Further in goes deeper.'],['throw','Pull back fast','Throw.'],['hush','Wait, then press','Hush. Hold still for a beat, then press in slowly.'],['away','Palm away','Lets go. So does dropping your hand.']].flatMap(([k,n,t])=>[cant(k),el('dt',{textContent:n}),el('dd',{textContent:t})]));
+/* what a pointed finger asks for */
+const nextLead=()=>{const o=['you','us','it'];return o[(o.indexOf(BL.lead)+1)%3]};
+function called(to){const c=X;if(to==='up')return document.querySelector(`#perf .lead [data-lead=${nextLead()}]`).click();if(to==='new'){if(c){if(c.lead!=='it'&&(c.T===Infinity||c.u<0))letIn()}else if(!$('pNext').hidden&&!$('pNext').disabled)$('pNext').click()}else if(c){if(c.lead!=='it'&&!c.cut)sendOff()}else if(!$('pAgain').hidden&&!$('pAgain').disabled)$('pAgain').click()}
+function callSay(to,done){const c=X,n=k=>k&&k.length<17?k:'';if(done)return'';if(to==='up')return'Hold it there and '+{us:'we lead together.',it:'I take the lead.',you:'you lead.'}[nextLead()];if(c?.lead==='it')return'I have the lead. Point straight up to take it back.';if(to==='new')return c?c.T===Infinity||c.u<0?`Hold it there and ${n(c.B.t.name)||'the new one'} comes in.`:'It is already in.':'Hold it there for the next song.';return c?`Hold it there and ${n(c.A.t.name)||'the old one'} goes.`:'Hold it there to play it again.'}
+/* the lesson, on the page */
+let lnKey='';const lnG=$('lnE').getContext('2d');function drawLearn(){const l=eye?.lesson(),on=!!l;if($('learn').hidden===on){$('learn').hidden=!on;if(on){lnKey='';$('lnO').focus({preventScroll:true})}}if(!on)return;if(l.key!==lnKey){lnKey=l.key;$('lnN').textContent=`Teaching it your hand, ${l.i+1} of ${l.n}`;$('lnG').replaceChildren(cant(l.key));$('lnH').textContent=l.name}const t=l.lost?"I can't see your hand. Bring it back into view.":l.say;if($('lnT').textContent!==t)$('lnT').textContent=t;$('lnK').style.setProperty('--k',l.k.toFixed(2));bones($('lnE'),lnG)}
+$('lnO').onclick=()=>eye?.skip();$('lnX').onclick=()=>eye?.quit();$('askT').onclick=()=>{S.hand=null;S.told=false;save();$('askGo').click()};
 let eye=null,eyeStay=false,camMod=null;const AIR={hush:'wait, press',throw:'pull back',catch:'make a fist',sink:'push in'},eyeG=$('eye').getContext('2d'),isApp=document.documentElement.classList.contains('installed'),iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
 function drawCam(){$('eye').hidden=!eye;const t=eye?'Turn off':'Camera';if($('camS').textContent!==t){$('camS').textContent=t}$('cam').setAttribute('aria-pressed',!!eye);$('cam').setAttribute('aria-label',eye?'Turn the camera off':'Play by camera');for(const k in MV){const s=pad[k].children[1],w=eye?AIR[k]:matchMedia('(pointer:coarse)').matches?MV[k][1]:'hold '+MV[k][0][0];if(s.textContent!==w)s.textContent=w}}
-function camOff(why){const e=eye;eye=null;e?.stop();drawCam();pad.hush.classList.remove('rdy');if(why)toast(why,8000);if(document.body.classList.contains('hands'))drawP()}
+function camOff(why){const e=eye;eye=null;e?.stop();drawCam();pad.hush.classList.remove('rdy');$('learn').hidden=true;if(why)toast(why,8000);if(document.body.classList.contains('hands'))drawP()}
 const askCam=on=>{$('ask').hidden=!on;$('ask').firstElementChild.scrollTop=0;if(on)$('askGo').focus({preventScroll:true});else $('cam').focus({preventScroll:true})};
-$('cam').onclick=()=>{if(eye)return camOff();$('askP').textContent=matchMedia('(pointer:coarse)').matches?"Stand the phone up facing you, an arm's length away, so both hands are free. Don't hold it.":'Sit back until the camera can see both your hands.';$('askN').textContent='';askCam(true);
-  camMod=camMod||import('./cam/play.js?v=10').catch(e=>{camMod=null;throw e});camMod.then(async m=>{const kept=await m.isKept(),w=[];if(!kept)w.push('The first time, it fetches a hand tracker from this site, about 9 MB.');$('askN').textContent=w.join(' ')}).catch(()=>{$('askN').textContent='This part needs a connection the first time.'})};
+$('cam').onclick=()=>{if(eye)return camOff();$('askP').textContent=matchMedia('(pointer:coarse)').matches?"Stand the phone up facing you, an arm's length away, so both hands are free. Don't hold it.":'Sit back until the camera can see both your hands.';$('askN').textContent='';$('askL').hidden=!S.hand;askCam(true);
+  camMod=camMod||import('./cam/play.js?v=12').catch(e=>{camMod=null;throw e});camMod.then(async m=>{const kept=await m.isKept(),w=[];if(!kept)w.push('The first time, it fetches a hand tracker from this site, about 9 MB.');if(!S.hand&&!S.told)w.push('Then it learns your hand. Ten short moves, about a minute.');$('askN').textContent=w.join(' ')}).catch(()=>{$('askN').textContent='This part needs a connection the first time.'})};
 $('askNo').onclick=()=>askCam(false);$('ask').onclick=e=>{if(e.target===$('ask'))askCam(false)};
-$('askGo').onclick=async()=>{askCam(false);try{const m=await(camMod||import('./cam/play.js?v=10'));if(eye||!document.body.classList.contains('hands'))return;
-  eye=m.start({app:isApp&&iOS,ios:iOS,turn,free,press,lift,hold,sure:sureOf,at:b=>X?stand(X,b,ac.currentTime):1+toy[b],fling:(v,dx,dy)=>{const n=Math.hypot(dx,dy);n>.02?fling(v,-dy/n,dx/n,.3):fling(v,0,1,.3)},
+$('askGo').onclick=async()=>{askCam(false);try{const m=await(camMod||import('./cam/play.js?v=12'));if(eye||!document.body.classList.contains('hands'))return;
+  eye=m.start({me:S.hand,told:S.told,call:called,calling:callSay,learned(me){if(me)S.hand=me;S.told=true;save();toast(me?'I have your hand now. Thirteen numbers, and no picture':'I\'ll use the usual hand. You can teach me yours any time',5000);orb.focus({preventScroll:true});drawP()},app:isApp&&iOS,ios:iOS,turn,free,press,lift,hold,sure:sureOf,at:b=>X?stand(X,b,ac.currentTime):1+toy[b],fling:(v,dx,dy)=>{const n=Math.hypot(dx,dy);n>.02?fling(v,-dy/n,dx/n,.3):fling(v,0,1,.3)},
     now(){const d=X?X.A:live;return{lead:X?X.lead:'you',beat:d&&pulsed(d.e)?clamp(d.e.period/d.rate/d.pr,.35,.9):.6,touch:F.size>0}},
     /* opening a camera can nudge the sound on a phone, so make sure of it */
     opened(){if(!mic)session('playback');if(ac&&ac.state!=='running')ac.resume()},off:w=>camOff(w)});drawCam();drawP()}catch(e){console.warn(e);toast("I couldn't load the camera part. It needs a connection the first time",6000)}};
-function lookIn(dt){eye.frame(dt);const c=$('eye'),d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w)return;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}eyeG.setTransform(d,0,0,d,0,0);const k=X?X.A:live;eye.draw(eyeG,w,h,C,k&&pulsed(k.e)?clamp(k.e.period/k.rate/k.pr,.35,.9):.6);pad.hush.classList.toggle('rdy',eye.ready())}
+const beatOf=()=>{const k=X?X.A:live;return k&&pulsed(k.e)?clamp(k.e.period/k.rate/k.pr,.35,.9):.6};
+function bones(c,g){const d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w)return;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}g.setTransform(d,0,0,d,0,0);eye.draw(g,w,h,C,beatOf())}
+function lookIn(dt){eye.frame(dt);bones($('eye'),eyeG);drawLearn();pad.hush.classList.toggle('rdy',eye.ready())}
 function hands(on){if(!on&&!eyeStay)camOff();document.body.classList.toggle('hands',on);$('perf').hidden=!on;parts=[];if(on){drawP();size();drawLead();orb.focus({preventScroll:true})}else{letAll();for(const k in M)lift(k);tab('blend')}}
 /* the song that follows: down the list from the one playing, never straight back to the one that just left if there is another */
 let nx='';function carry(){const i=q.findIndex(t=>t.id===live.t.id),o=[...q.slice(i+1),...q.slice(0,i)],b=o.find(t=>t.id!==last5?.x.A.t.id)||o[0];BL.a=live.t.id;BL.b=b?.id||'';$('after').hidden=true;BL.way='';keepB();return b}
@@ -1051,7 +1063,7 @@ const lane=BANDS.map((b,i)=>{const d=el('div',{role:'slider',tabIndex:0,'aria-la
   d.onkeydown=e=>{const k={ArrowLeft:[-.03,1],ArrowRight:[.03,1],ArrowUp:[0,1.2],ArrowDown:[0,.83]}[e.key];if(!k||!BL.s)return;e.preventDefault();BL.s[b][0]+=k[0];BL.s[b][1]*=k[1];fit(BL.s);shaped();keepB()};return d});$('lanes').append(...lane);
 const inWords=([c,w])=>(c<.2?'right away':c<.42?'early':c<.6?'in the middle':c<.82?'late':'at the very end')+', '+(w<.1?'sharp':w<.3?'firm':w<.55?'gentle':'very gentle');
 function shaped(){if(X)X.s=copyS(BL.s);drawLanes()}
-function drawMoves(){const k=[...new Set((BL.moves||[]).map(m=>MV[m.k]?.[0]).filter(Boolean))];$('mvB').hidden=!k.length&&!BL.path;$('mvT').textContent=(BL.path?'This is how your hands moved. ':'')+(k.length?'Your moves are in here too: '+k.join(', ')+'.':'');$('mvX').hidden=!k.length}
+function drawMoves(){const k=[...new Set((BL.moves||[]).map(m=>MV[m.k]?.[0]).filter(Boolean))];$('mvB').hidden=!k.length&&!BL.path;$('mvT').textContent=(BL.path?'This is how your hands moved. ':'')+(k.length?'Your moves are in here too: '+k.join(', ')+'.':'');$('mvX').hidden=!k.length;const on={},w=[];for(const m of BL.moves||[]){if(m.v>0&&!on[m.k])w.push(m.k);on[m.k]=m.v>0}$('mvG').replaceChildren(...w.slice(0,18).map(cant))}
 $('mvX').onclick=()=>{BL.moves=null;keepB();drawMoves();drawLanes()};
 function drawLanes(){const c=$('lc'),g=c.getContext('2d'),R=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!R.width||!BL.s)return;c.width=R.width*d;c.height=R.height*d;g.scale(d,d);const w=R.width,h=58;
   BANDS.forEach((b,i)=>{const y=i*64,n=Math.round(w/3);g.fillStyle=C.slab;g.fillRect(0,y,w,h);
@@ -1118,6 +1130,8 @@ function handsS(dt){if(eye)lookIn(dt);const c=X,now=ac?ac.currentTime:0,st=$('st
   /* the two sigils stand off the orb, as the way in and the way out */
   const ring=(X0,Y0,r,k,a,col)=>{if(!mo)k=.12;x.globalAlpha=a;ln(col,2.2);circ(X0,Y0,r*(1+k));x.globalAlpha=1},ra=box($('pA')),rb=box($('pB')),r=Math.min(44,ra.h*.33),ya=ra.y+Math.min(48,ra.h*.36),yb=rb.y+Math.min(48,rb.h*.36),xa=ra.x+ra.w/2,xb=rb.x+rb.w/2;
   const face=(X0,Y0,id,a,sp,col)=>{x.save();x.globalAlpha=a;x.translate(X0,Y0);x.fillStyle=C.deep;circ(0,0,r,1);x.rotate(sp);seal(id,r,col,C.bone,1.8,true);x.restore()};face(xa,ya,oA,c?1-P*.72:.16,rot*.6,iA);face(xb,yb,oB,c?c.u<0?.4:.35+P*.65:1,-rot*.6,iB);
+  /* the song a finger is pointing at, and how nearly it has been called */
+  const cl=eye?.calling();if(cl&&cl.to!=='up'&&!(c&&c.lead==='it')){ln(C.bone,5);x.beginPath();x.arc(cl.to==='new'?xb:xa,cl.to==='new'?yb:ya,r*1.2,-QT,-QT+TAU*cl.k);x.stroke()}
   const d=c?c.A:live;let one=0;if(d&&pulsed(d.e)){const L=4*d.e.period/d.rate,f=(((where(d)-barAt(d,0))/L)%1+1)%1,z=c&&c.u>=0&&P>.5||!c;one=mo?Math.exp(-f*9):0;ring(z?xb:xa,z?yb:ya,r,.5*(1-f),.15+.6*f*f,C.bone)}if(c&&c.u<0&&c.T!==Infinity){const k=(c.T-now)/(2*pulseBar(c.A));if(k<1&&k>0)ring(xb,yb,r,1.1*k,1-k*.7,iB)}else if(c&&c.T===Infinity)ring(xb,yb,r,.1+.06*Math.sin(T*3),.8,iB);
   /* the body */
   const q=box(orb),g=geo(),R=g.R,sk=depth('sink'),hu=depth('hush'),th=depth('throw'),cx=q.x+g.x,cy=q.y+g.y+R*.12*sk;const st3=u=>mo?u:Math.round(u*16)/16;let M3=pose(st3(v.low),st3(v.mid),st3(v.high));
@@ -1152,15 +1166,8 @@ function handsS(dt){if(eye)lookIn(dt);const c=X,now=ac?ac.currentTime:0,st=$('st
   /* under water */
   if(sk>.01&&cut){const y=cy+R*(1.05-1.75*sk);x.save();x.fillStyle=alpha(C.deep,.46);x.beginPath();x.moveTo(q.x-12,q.y+q.h);for(let i=0;i<=30;i++)x.lineTo(q.x-12+(q.w+24)*i/30,y+Math.sin(i*.7+T*3)*3);x.lineTo(q.x+q.w+12,q.y+q.h);x.fill();ln('#7F8890',1.6);x.beginPath();for(let i=0;i<=30;i++)x[i?'lineTo':'moveTo'](q.x-12+(q.w+24)*i/30,y+Math.sin(i*.7+T*3)*3);x.stroke();x.restore()}else if(sk>.01){const y=cy+R*(1.05-1.75*sk);x.save();x.beginPath();x.rect(q.x-12,q.y,q.w+24,q.h);x.clip();x.fillStyle=alpha(C.deep,.5);x.beginPath();x.moveTo(q.x-12,q.y+q.h);for(let i=0;i<=30;i++)x.lineTo(q.x-12+(q.w+24)*i/30,y+Math.sin(i*.7+T*3)*4);x.lineTo(q.x+q.w+12,q.y+q.h);x.fill();ln(C.bone,2);x.beginPath();for(let i=0;i<=30;i++)x[i?'lineTo':'moveTo'](q.x-12+(q.w+24)*i/30,y+Math.sin(i*.7+T*3)*4);x.stroke();for(let i=1;i<7;i++){const L=q.w*(.2+.3*Math.abs(Math.sin(i*2.1)))*(1-i*.07),Y=y+i*18,o=Math.sin(T*1.3+i*1.9)*14;x.globalAlpha=.6-i*.07;ln(C.flame,2);x.beginPath();x.moveTo(cx+o-L/2,Y);x.lineTo(cx+o+L/2,Y);x.stroke()}x.restore();x.globalAlpha=1}}
 
-/* ---- The Lock: two waters finding their level, with a gate for each part of the sound ---- */
+/* ---- what each of the two songs is doing, band by band ---- */
 const wA=new Float32Array(NB),wB=new Float32Array(NB);function bandsOf(d,o){if(!d){for(let i=0;i<NB;i++)o[i]*=.92;return}d.an.getByteFrequencyData(d.fd);const hz=ac.sampleRate/1024;for(let i=0;i<NB;i++){const a=Math.floor(30*533**(i/NB)/hz),z=Math.max(a+1,Math.ceil(30*533**((i+1)/NB)/hz));let s=0;for(let j=a;j<z&&j<512;j++)s=Math.max(s,d.fd[j]);o[i]=clamp((s/255-.3)/.6,0,1)}}
-function lockS(dt){const p=X?X.p:{high:.5,mid:.5,low:.5},P=X?(p.high+p.mid+p.low)/3:live?1:.5;if(X){bandsOf(X.A,wA);bandsOf(X.B,wB)}else{for(let i=0;i<NB;i++){wA[i]=live?wA[i]*.9:B[i];wB[i]=B[i]}}
-  const F=oy+(H-oy)*.12,Y0=tp+(oy-tp)*.16,cx=W/2,lev=s=>F-(F-Y0)*(.12+.66*s),la=lev(1-P),lb=lev(P),r=Math.min(W*.15,(oy-tp)*.2);glow(cx+W*.24,lb,W*.5,.18+bass*.4);
-  const body=(x0,x1,y,arr,col,al)=>{const n=40,top=k=>y-arr[Math.min(NB-1,Math.floor(k/n*NB))]*r*.42*Math.sin(k*.95+T*3)-Math.sin(k*.5+T*1.4)*2.5;x.beginPath();for(let k=0;k<=n;k++)x.lineTo(x0+(x1-x0)*k/n,top(k));x.lineTo(x1,H);x.lineTo(x0,H);x.closePath();x.fillStyle=alpha(col,.1*al+.03);x.fill();ln(col,2);x.globalAlpha=al;x.beginPath();for(let k=0;k<=n;k++)x.lineTo(x0+(x1-x0)*k/n,top(k));x.stroke();for(let Y=y+12,i=0;Y<H;Y+=11+i*.35,i++){const v=arr[(i*3)%NB],L=(x1-x0)*(.22+v*.6),o=(x0+x1)/2+Math.sin(T*1.1+i*1.7)*(x1-x0)*.09;x.globalAlpha=al*Math.max(.14,.7-i*.045);x.beginPath();x.moveTo(o-L/2,Y);x.lineTo(o+L/2,Y);x.stroke()}x.globalAlpha=1};
-  body(0,cx-9,la,wA,C.bone,.25+.75*(1-P));body(cx+9,W,lb,wB,C.flame,.25+.75*P);
-  const boat=(X0,y,id,a,e)=>{x.save();x.globalAlpha=a;x.translate(X0,y-r*.72);x.rotate(Math.sin(T*1.1+X0)*.07);x.fillStyle=C.deep;circ(0,0,r,1);seal(id,r,C.flame,C.bone,Math.max(1.5,r/40),true);x.restore()},A=X?X.A.t.name:live?'':S.name||'walker',Bn=X?X.B.t.name:live?.t.name||S.name||'walker';if(A)boat(W*.27,la,'name:'+A,1-P*.8,wA);boat(W*.715,lb,'name:'+Bn,.2+P*.8,wB);
-  /* the gate, with a sluice for the air, the voice and the floor */
-  const g0=Math.min(la,lb)-26,gh=F-g0;x.fillStyle=C.deep;x.fillRect(cx-10,g0,20,H-g0);ln(C.bone,2);x.strokeRect(cx-10,g0,20,H-g0);x.fillStyle=C.bone;x.fillRect(cx-r*1.1,g0-9,r*2.2,6);BANDS.forEach((b,i)=>{const h=gh/3-10,y=g0+8+i*(gh/3),v=p[b],o=h*v;ln(C.bone,1.2);x.strokeRect(cx-6,y,12,h);x.fillStyle=C.flame;x.globalAlpha=.9;x.fillRect(cx-5,y+h-o,10,o);x.globalAlpha=1;const f=X?v*(1-v)*4*.8+(v>.02&&v<.98?.2:0):0;if(f>.02){ln(C.flame,1.6);for(let k=0;k<5;k++){const y0=y+h-o*(k+.5)/5,L=W*.2*(.5+.5*Math.abs(Math.sin(T*5+k*2+i)));x.globalAlpha=f*(1-k*.13);x.beginPath();x.moveTo(cx+10,y0);x.quadraticCurveTo(cx+10+L*.6,y0,cx+10+L,Math.max(y0+10,lb+6+k*4));x.stroke()}x.globalAlpha=1}});ripples(dt);flung(dt,lb)}
 
 /* ---- the five scenes, replated: the same forms and the same motion as before, cut in metal ---- */
 const NOW={rms:0,pk:.05,slow:0,fr:0},td=new Float32Array(1024);
@@ -1178,14 +1185,16 @@ function loose(dt,w){parts=parts.filter(p=>{p.l+=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.
 /* rings on the mercury */
 const wakes=dt=>{rings=rings.filter(r=>(r.l+=dt)<1.5&&r.x!=null);for(const r of rings){const f=1-r.l/1.5,a=r.s*(.5+r.l*3),b=r.s*(.16+r.l*.85),k=22;for(let i=0;i<k;i++){const s=i/k*TAU,e=(i+1)/k*TAU;PL.bar(r.x+Math.cos(s)*a,r.y+Math.sin(s)*b,r.x+Math.cos(e)*a,r.y+Math.sin(e)*b,1.8*f+.2,-300,-298,.5,[.05,.9*f])}}};
 const PLATE={
-Horn(go,dt){const{cx,s}=place(),c=place().cy,pn=S.d[1]/70,yaw=-.92,cw=Math.cos(yaw),sw=Math.sin(yaw),N=88,turn=(X,Y,z)=>[cx-U*.05+(X*cw-z*sw)*1.3,c+Y,-X*sw+z*cw+40],Q=[];
-  PL.pool(0,W,wl,H,.5+bass*1.1,B);wakes(dt);go();
-  const run=T*(3+S.d[2]/6)*.9;for(let i=0;i<=N;i++){const f=i/N*48,k=Math.min(47,Math.floor(f)),u=f-k,a=SP[k],b=SP[k+1],t=f/48,h=a.h+(b.h-a.h)*u,bi=(1-t)*(NB-1),j=Math.floor(bi),v=B[j]+(B[Math.min(NB-1,j+1)]-B[j])*(bi-j),fe=Math.exp(-((((f%8)-4)/.42)**2)),pulse=Math.max(0,Math.cos((f-run)*TAU/12))**10*.05;
-    const r=((a.w+(b.w-a.w)*u)*(1+v*.3*pn+pulse)+.085*t**8+fe*(.006+.012*t)*(t<.93))*s;Q.push({c:turn((a.x+(b.x-a.x)*u)*s,(a.y+(b.y-a.y)*u)*s,0),r,h,u:[-Math.sin(h)*cw,Math.cos(h),Math.sin(h)*sw],v:[-sw,0,cw]})}
-  const m=Q[N],ax=[Math.cos(m.h)*cw,Math.sin(m.h),-Math.cos(m.h)*sw],lip=m.r*.055,roll=[];for(let i=1;i<=9;i++){const a=i/9*Math.PI*1.35,o=Math.sin(a)*lip,q=(1-Math.cos(a))*lip;roll.push({...m,c:m.c.map((v,k)=>v+ax[k]*o),r:m.r+q})}
-  PL.loft(Q.concat(roll),lite?26:40,i=>[0,1,2]);
-  /* the bell is full of bearings, and they shift with the bands */
-  [[-.1,.1,.0,.3],[-.02,-.38,.18,.2],[.0,.5,.1,.2],[.1,.04,.42,.21],[.04,.36,-.34,.18],[.02,-.16,-.42,.17],[.2,.44,.42,.14],[.2,-.22,.52,.12]].forEach(([a,b,z,r],i)=>{const v=B[(i*3)%NB],R=m.r*.82;const p=m.c.map((q,k)=>q+ax[k]*(a+.02+v*.2)*R+m.u[k]*(b-v*.06)*R+m.v[k]*z*R);PL.ball(p[0],p[1],r*R*(1+v*.22),p[2]+r*R,PL.CH)});
+Horn(go,dt){const hit=kick*S.d[1]/60,{X,Y,R}=fan(REF),pn=S.d[1]/70,n=NB;PL.pool(0,W,wl,H,.5+bass*1.1,B);wakes(dt);go();
+  /* the casing: a deep lip, a bolted flange, and the dark behind the blades */
+  PL.arc(X,Y,0,R*.99,0,360,60,-60,-52,2,[.05,.5]);PL.arc(X,Y,R*1.0,R*1.17,0,360,72,-40,26,R*.05,PL.CH,.55);PL.hoop(X,Y,R*1.005,R*.03,22,PL.CH,64,8);PL.hoop(X,Y,R*1.165,R*.022,4,PL.GM,64,8);
+  for(let i=0;i<24;i++){const a=(i+.5)/24*TAU;PL.ball(X+Math.sin(a)*R*1.085,Y-Math.cos(a)*R*1.085,R*.019,30,i%6?PL.GM:PL.CH)}
+  /* still vanes behind, blades in front */
+  for(let i=0;i<9;i++){PL.at(X,Y,i/9*TAU+.2);PL.slab([[-R*.03,-R*.3],[-R*.05,-R*.98],[R*.05,-R*.98],[R*.03,-R*.3]],-50,-40,1.5,PL.GM,{round:.6})}
+  for(let i=0;i<n;i++){const v=B[(i*7)%NB],a=i/n*TAU+rot*2.2,L=R*(.74+.215*Math.min(1,v*1.15*pn+.12)),w=R*(.07+v*.018);PL.at(X,Y,a);PL.slab([[-R*.026,-R*.25],[-w*.95,-L*.62],[-w*.5,-L*.93],[w*.35,-L],[w*1.25,-L*.95],[w*1.02,-L*.6],[R*.036,-R*.25]],-20+(i%2)*5,-4+(i%2)*5+v*10,R*.014,PL.CH,{round:.95,tilt:.12+v*.25,key:'blade'})}
+  PL.home();PL.hoop(X,Y,R*.29,R*.03,10,PL.CH,44,8);PL.coin(who(),X,Y,R*.275*(1+bass*.05),rot*2.2,20+hit*8,B);
+  /* the stand it hangs in */
+  for(const q of[-1,1])PL.bar(X+q*R*.62,Y+R*1.0,X+q*R*.86,wl+3,R*.1,-46,-20,R*.03,PL.CH,{round:1.1});PL.slab([[X-R*1.02,wl-R*.05],[X+R*1.02,wl-R*.05],[X+R*1.08,wl+2],[X-R*1.08,wl+2]],-44,-14,R*.02,PL.CH,{tilt:.4});
   loose(dt,wl);go({mir:1,wl,wob:.6+bass*2,keep:1,sw:sweep()});go({sw:sweep()})},
 Sextant(go,dt){const R=Math.min((wl-tp)/1.33,(W-24)/1.18),s=R/220,X=W/2,Y=wl,po=(r,a)=>[X+r*Math.sin(rad(a)),Y-r*Math.cos(rad(a))];arm+=(clamp((bass*.55+mid*.4+tre*.25)*1.25,0,1)-arm)*Math.min(1,dt*7);open+=(clamp(mid*1.5,0,1)-open)*Math.min(1,dt*16);const a=-30+60*arm;
   PL.pool(0,W,wl,H,.5+bass*1.1,B);wakes(dt);go();
@@ -1214,18 +1223,20 @@ Water(go,dt){const b=bars(),mr=Math.min(W,oy)*.13*(1+kick*.05);PL.pool(0,W,b.y,H
   for(let i=0;i<NB;i++){const X=b.l+(i+.5)*b.sp,h=b.sp*.8+B[i]*b.h*(.4+.6*S.d[1]/80),w=b.sp*.74;pk[i]=Math.max(h,pk[i]-dt*b.h*.35);blade(X,b.y,w,h,10,S.form==='ghost'?PL.GM:PL.CH,1.05,Math.sin(i*2.4)*.13+B[i]*.3-.08);PL.stud(X,b.y-pk[i]-b.sp*.55,b.sp*.22,14)}
   loose(dt,b.y);go({mir:1,wl:b.y,wob:1+bass*3.4,keep:1,sw:sweep()});PL.coin(who(),W*.72,tp+(oy-tp)*.2,mr,rot*.4,20,B);go({sw:sweep()})},
 Lock(go,dt){const p=X?X.p:{high:.5,mid:.5,low:.5},P=X?(p.high+p.mid+p.low)/3:live?1:.5,arrs=REF?[B,B]:[wA,wB];if(!REF){if(X){bandsOf(X.A,wA);bandsOf(X.B,wB)}else for(let i=0;i<NB;i++){wA[i]=live?wA[i]*.9:B[i];wB[i]=B[i]}}
-  const F_=oy+(H-oy)*.12,Y0=tp+(oy-tp)*.16,cx=W/2,lev=s=>F_-(F_-Y0)*(.12+.66*s),la=lev(1-P),lb=lev(P),r=Math.min(W*.15,(oy-tp)*.2),pw=Math.max(11,W*.045);
-  /* the chamber: riveted leaves braced with beams, standing behind the water */
-  const g0=Math.min(la,lb)-26,wt=tp+(oy-tp)*.06,wh=F_-wt;for(const[a0,z0]of[[0,cx-pw],[cx+pw,W]]){const cw=(z0-a0)/3;for(let i=0;i<3;i++){const a=a0+cw*i,z=a+cw;PL.slab([[a+1,wt],[z-1,wt],[z-1,H],[a+1,H]],-520,-500,3,[.26,.17],{round:.3,tilt:-.1})}for(let j=0;j<4;j++){const y=wt+wh*(.05+j*.25);PL.slab([[a0,y],[z0,y],[z0,y+wh*.062],[a0,y+wh*.062]],-500,-470,3.5,[.1,.55],{tilt:.16-j*.09});for(let k=0;k<9;k++)PL.ball(a0+(k+.5)*(z0-a0)/9,y+wh*.031,2.6,-460,[.06,.8])}}go();
-  const wave=(q,arr,X_)=>Math.sin(X_*.075+T*3)*arr[Math.min(NB-1,Math.floor(X_/W*NB))]*r*.36+Math.sin(X_*.04+T*1.4)*2.5;
-  [[0,cx-pw,la,arrs[0]],[cx+pw,W,lb,arrs[1]]].forEach(([a,z,y,arr])=>{PL.pool(a,z,y,H,.4+arr[2]*.8,arr,20,14)});go({wl:Math.min(la,lb)});
-  [[0,cx-pw,la,arrs[0]],[cx+pw,W,lb,arrs[1]]].forEach(([a,z,y,arr])=>{const n=64;for(let i=0;i<n;i++){const A=a+(z-a)*i/n,Z=a+(z-a)*(i+1)/n;PL.bar(A,y-wave(0,arr,A),Z+.8,y-wave(0,arr,Z),3.4,4,8,1.6,PL.CH)}});
-  /* the gate: a post, a cap, a toothed rack, and a paddle for each part of the sound */
-  const gh=F_-g0;PL.slab([[cx-pw,wt-6],[cx+pw,wt-6],[cx+pw,H],[cx-pw,H]],10,30,4,PL.CH,{round:1.1});for(let y=wt+8;y<g0-4;y+=9)PL.bar(cx-pw*.5,y,cx+pw*.5,y,4,30,35,1.4,PL.CH,{tilt:.3});for(const y of[wt-8,g0-8]){PL.slab([[cx-r*1.15,y-7],[cx+r*1.15,y-7],[cx+r*1.15,y+6],[cx-r*1.15,y+6]],14,42,3.4,PL.CH,{tilt:.22});for(const q of[-1,1])PL.ball(cx+q*r*.98,y-.5,3,46)}
-  BANDS.forEach((b,i)=>{const h=gh/3-14,y=g0+10+i*(gh/3),v=p[b],iw=pw*.62;PL.slab([[cx-iw,y],[cx+iw,y],[cx+iw,y+h],[cx-iw,y+h]],30,31,1,[.5,.03]);const o=h*v;PL.slab([[cx-iw,y],[cx+iw,y],[cx+iw,y+Math.max(4,h-o)],[cx-iw,y+Math.max(4,h-o)]],31,40,2.4,PL.CH,{round:.5});for(let k=0;k<4;k++)PL.ball(cx+(k%2?1:-1)*(pw-3.4),y+(k<2?3:h-3),1.9,34,PL.CH);
-    const f=X?v*(1-v)*4*.8+(v>.02&&v<.98?.2:0):0;if(f>.02&&lb>y+8)for(let k=0;k<4;k++){const y0=y+h-o*(k+.5)/4,L=W*.16*(.5+.5*Math.abs(Math.sin(T*5+k*2+i)))*f+8;let q=[cx+pw,y0];for(let t=1;t<=7;t++){const u=t/7,z=[cx+pw+L*u,y0+(Math.max(y0+10,lb)-y0)*u*u];PL.bar(...q,...z,3.4*(1-u*.4),34,38,1.4,PL.CH);q=z}}});
-  const A=X?X.A.t.name:live?'':S.name||'walker',Bn=X?X.B.t.name:live?.t.name||S.name||'walker';if(!REF){if(A)PL.coin('name:'+A,W*.25,la-r*.8+Math.sin(T*1.1)*2,r*(.62+.38*(1-P)),Math.sin(T*1.1+W*.27)*.07,40,wA);PL.coin('name:'+Bn,W*.75,lb-r*.8+Math.sin(T*1.1+2)*2,r*(.62+.38*P),Math.sin(T*1.1+W*.7)*.07,40,wB)}
-  loose(dt,lb);go({sw:sweep()})}};
+  const{hh,L,cx,py,r}=scales(REF),t=(P-.5)*.56,ca=Math.cos(t),sa=Math.sin(t),on=(d,h=0)=>[cx+d*ca+h*sa,py+d*sa-h*ca];PL.pool(0,W,wl,H,.5+Math.max(arrs[0][2],arrs[1][2])*1.1,B);wakes(dt);go();
+  /* the column, on a stepped foot */
+  PL.bar(cx,py+6,cx,wl+2,r*.2,-30,-8,r*.05,PL.CH,{round:1.3});for(const[w,y]of[[1.35,0],[1.0,.12],[.62,.24]])PL.slab([[cx-r*w,wl-r*(y+.11)],[cx+r*w,wl-r*(y+.11)],[cx+r*w,wl-r*y+1],[cx-r*w,wl-r*y+1]],-34,-2-y*20,2.4,PL.CH,{tilt:.3});for(const y of[.42,.7])PL.slab([[cx-r*.17,py+(wl-py)*y-4],[cx+r*.17,py+(wl-py)*y-4],[cx+r*.17,py+(wl-py)*y+4],[cx-r*.17,py+(wl-py)*y+4]],-30,0,2,PL.CH,{round:1.2});
+  /* a graduated arc and a needle that say how far along it is */
+  const D=(wl-py)*.44;PL.arc(cx,py,D*.93,D,150,210,30,-20,-10,1.6,PL.GM);for(let i=0;i<=20;i++){const a=150+i*3,q=rad(a),l=i%5?.05:.1;PL.bar(cx+Math.sin(q)*D*.92,py-Math.cos(q)*D*.92,cx+Math.sin(q)*D*(.92-l),py-Math.cos(q)*D*(.92-l),i%5?1.3:2.4,-8,-3,.5,PL.CH)}PL.bar(...on(0,-r*.1),...on(0,-D*.9),r*.045,8,14,1,PL.CH,{round:.8});
+  /* the beam: a truss, thick in the middle */
+  const e=L*1.06,th=r*.2;PL.slab([on(-e,th*.18),on(-L*.5,th*.5),on(0,th*1.5),on(L*.5,th*.5),on(e,th*.18),on(e,-th*.18),on(0,-th*.55),on(-e,-th*.18)],-6,14,2.6,PL.CH,{tilt:.34,key:'beam'});for(let i=-9;i<=9;i++)if(i)PL.bar(...on(i*e*.1,-th*.16),...on(i*e*.1,th*(i%3?.08:.24)),1.5,14,15,.4,[.4,.05]);PL.arc(cx,py,0,r*.24,0,360,34,12,26,r*.05,PL.CH,.5);PL.ball(cx,py,r*.09*(1+kick*.4),32);
+  /* three weights: air, voice and floor. Each one rides from the old song's side to the new one's as it changes hands */
+  BANDS.forEach((b,i)=>{const d=L*((-1+2*p[b])*[.3,.52,.8][i]+(1-Math.abs(2*p[b]-1))*[-.36,-.03,.38][i]),s=r*[.22,.31,.42][i],v=force(p[b]>.5?arrs[1]:arrs[0],b),q=on(d,th*(1.5-Math.abs(d)/L)+s*1.0),lift=v*r*.12;PL.at(q[0],q[1]-lift,t);PL.slab([[-s*.7,-s],[s*.7,-s],[s,s*.75],[s*.78,s],[-s*.78,s],[-s,s*.75]],6,26+i*3,s*.16,PL.CH,{round:1,key:'w8'});PL.bar(-s*.42,-s*.25,s*.42,-s*.25,s*.13,26+i*3,28+i*3,.6,[.35,.05]);PL.hoop(0,-s*1.22,s*.24,s*.08,18,PL.CH,22,6);PL.home()});
+  /* the pans, hung on chains, each with its own song standing in it */
+  [[-1,X?X.A.t.name:live?'':S.name||'walker',1-P,arrs[0]],[1,X?X.B.t.name:live?.t.name||S.name||'walker',P,arrs[1]]].forEach(([q,name,s,arr])=>{const h=on(q*L*1.0,-th*.1),yp=h[1]+(wl-py)*.44,k=r*1.12;for(const o of[-1,0,1]){const m=[h[0]+o*k*.93,yp-2],nn=9;for(let i=0;i<nn;i++){const a=[h[0]+(m[0]-h[0])*i/nn,h[1]+(m[1]-h[1])*i/nn],c=[h[0]+(m[0]-h[0])*(i+.72)/nn,h[1]+(m[1]-h[1])*(i+.72)/nn];PL.bar(...a,...c,i%2?2.6:1.5,o?2:-10,o?6:-6,.7,PL.CH,{round:.8})}}
+    PL.hoop(h[0],h[1],r*.075,r*.03,12,PL.CH,22,6);const sh=[];for(let i=0;i<=8;i++){const a=i/8*Math.PI;sh.push([h[0]-Math.cos(a)*k*(1-.0*i),yp+Math.sin(a)*r*.3])}PL.slab([[h[0]-k,yp-3],[h[0]+k,yp-3],...sh.slice(1,-1).reverse()],-8,14,2,PL.CH,{round:1.1,tilt:-.3});PL.bar(h[0]-k*1.04,yp-3,h[0]+k*1.04,yp-3,3.6,-8,20,1.2,PL.CH,{tilt:.4});
+    if(name&&!REF)PL.coin('name:'+name,h[0],yp-3-r*(.42+.5*s),r*(.42+.5*s),Math.sin(T*1.1+q)*.06,18,arr);else if(REF)PL.ball(h[0],yp-r*.5,r*.45,20)});
+  loose(dt,wl);go({mir:1,wl,wob:.6+bass*2,keep:1,sw:sweep()});go({sw:sweep()})}};
 /* metal never runs under words: the scene is let down into the ground before it reaches them */
 function letDown(){const on=e=>e.offsetParent!==null&&e.offsetHeight>0;if(document.body.classList.contains('rest')){const w=$('wake');if(on(w)){const q=w.getBoundingClientRect(),X_=q.left+q.width/2,Y_=q.top+q.height/2;x.save();x.translate(X_,Y_);x.scale(q.width*.62/40,q.height*.95/40);const g=x.createRadialGradient(0,0,26,0,0,40);g.addColorStop(0,C.deep);g.addColorStop(1,alpha(C.deep,0));x.fillStyle=g;x.fillRect(-40,-40,80,80);x.restore()}return}if(on($('srcs'))){const g=x.createLinearGradient(0,oy-16,0,oy+8);g.addColorStop(0,alpha(C.deep,0));g.addColorStop(1,C.deep);x.fillStyle=g;x.fillRect(0,oy-16,W,H)}if(on($('hud'))){const g=x.createLinearGradient(0,tp-6,0,tp+8);g.addColorStop(0,C.deep);g.addColorStop(1,alpha(C.deep,0));x.fillStyle=g;x.fillRect(0,0,W,tp+8)}}
 const flat=()=>S.fl??matchMedia('(prefers-reduced-transparency:reduce)').matches;

@@ -1,5 +1,6 @@
 /* Playing by camera: opens it, hands each frame to the tracker, and hands the tracker's points to the reader. Loaded only when someone turns the camera on. */
-import{Reader,feel,sift}from'./read.js?v=10';
+import{Reader,feel,sift}from'./read.js?v=12';
+import{Lesson,STEPS,sound}from'./learn.js?v=12';
 const HANDS='cornucopia-hands-1',PARTS=[['see.js',342],['hands.task.gz',5818],['see.wasm.gz',2904]],KB=PARTS.reduce((s,p)=>s+p[1],0),here=n=>new URL(n,import.meta.url).href.split('?')[0];
 const BONES=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 const sad=(why,words)=>Object.assign(Error(why),{words});
@@ -21,7 +22,9 @@ const why=(e,app)=>e.words||({NotAllowedError:app?'The camera is blocked for thi
 export function start(api){
   let stream=null,see=null,on=true,busy=false,raf=0,last=null,lastT=0,ms=40,gap=33,twist=true,turned=0,votes=[],set=false,saw=false,note='Waiting for the camera.',noteT=1e12,stall=0,W=1,H=1;const v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';document.body.append(v);
   const tell=(s,for_=4)=>{note=s;noteT=performance.now()+for_*1000},now=()=>performance.now()/1000;
-  const rd=new Reader({at:api.at,turn:api.turn,free:b=>api.free(b),press:api.press,lift:api.lift,hold:api.hold,sure:api.sure,throw:(p,dx,dy)=>api.fling(p,dx,dy)});
+  const rd=new Reader({at:api.at,turn:api.turn,free:b=>api.free(b),press:api.press,lift:api.lift,hold:api.hold,sure:api.sure,throw:(p,dx,dy)=>api.fling(p,dx,dy),call:api.call},sound(api.me)?api.me:null);
+  /* the lesson: while it runs, the orb is left alone */
+  let les=null,lesT=0;const learn=()=>{rd.release();les=new Lesson();lesT=now()},unlearn=me=>{les=null;if(me)rd.me=me;api.learned(me)};
   const stop=()=>{if(!on)return;on=false;rd.release();stream?.getTracks().forEach(t=>t.stop());see?.stop();v.srcObject=null;v.remove();document.removeEventListener('visibilitychange',hid);removeEventListener('pagehide',stop)},hid=()=>{if(document.hidden)fail('I turned the camera off when you left. Turn it on again when you want it.')},fail=w=>{if(!on)return;stop();api.off(w)};
   document.addEventListener('visibilitychange',hid);addEventListener('pagehide',stop);
   (async()=>{await 0;try{
@@ -41,18 +44,25 @@ export function start(api){
   function took(r,t){last=r;
     /* some phones hand an installed app its picture sideways. The first open hand says which way is up */
     if(!set&&r.lm.length){const h=feel(r.lm[0],r.w[0],r.side[0],W,H,0);if(h.ext>1.13){votes.push(((Math.round(h.a/(Math.PI/2))%4)+4)%4);if(votes.length>7){turned=votes.sort((a,b)=>votes.filter(x=>x===a).length-votes.filter(x=>x===b).length).pop();set=true}}if(!set)return}
-    step(sift(r.lm.map((l,i)=>feel(l,r.w[i],r.side[i],W,H,turned))),t)}
+    const hs=sift(r.lm.map((l,i)=>feel(l,r.w[i],r.side[i],W,H,turned)));
+    /* the first hand it ever sees is the one it learns */
+    if(!saw&&hs.length){saw=true;noteT=0;if(!sound(api.me)&&!api.told)learn()}
+    if(les){const h=hs.find(k=>k.side===les.side)||hs.sort((a,b)=>b.size-a.size)[0];if(h){les.side=h.side;lesT=t;les.step(h,t);if(les.done)unlearn(les.result())}return}
+    step(hs,t)}
   function step(hs,t){const c=api.now(),had=rd.seen;twist=gap<(twist?125:80);c.twist=twist;rd.step(hs,t,c);
-    if(rd.seen&&!saw){saw=true;noteT=0}
     if(had&&!rd.seen)tell(c.lead==='it'?"I can't see your hand, so I have it.":c.lead==='you'?"I can't see your hand. The orb stays where you left it.":"I can't see your hand. The orb drifts back to the shape.",5)}
   return{stop,
     /* once a drawn frame: move the orb on, and notice when nothing has been seen for a while */
-    frame(dt){if(!on)return;rd.glide(dt,now());if(stall&&now()-stall>.6&&rd.seen)step([],now())},
+    frame(dt){if(!on||les)return;rd.glide(dt,now());if(stall&&now()-stall>.6&&rd.seen)step([],now())},
     /* what to say under the orb, or nothing if the page has something better */
-    line(k){if(performance.now()<noteT)return note;if(!saw)return'';if(rd.lock)return{low:'Floor',high:'Air',mid:'Voice'}[rd.lock]+' is held still.';if(k)return{hush:'Hush. Closer takes the voice, then all of it.',throw:'Thrown.',catch:'Caught. Raise your fist for shorter.',sink:'Under. Push in to go deeper.'}[k];return api.now().lead==='it'?'I have it. Close your fist to take hold.':''},
+    line(k){if(performance.now()<noteT)return note;if(!saw)return'';if(rd.call?.to){const s=api.calling(rd.call.to,rd.call.done);if(s)return s}if(rd.lock)return{low:'Floor',high:'Air',mid:'Voice'}[rd.lock]+' is held still.';if(k)return{hush:'Hush. Closer takes the voice, then all of it.',throw:'Thrown.',catch:'Caught. Raise your fist for shorter.',sink:'Under. Push in to go deeper.'}[k];return api.now().lead==='it'?'I have it. Close your fist to take hold.':''},
+    learn,skip(){if(!les)return;les.skip();if(les.done)unlearn(les.result())},quit(){if(les)unlearn(null)},lesson:()=>les&&!les.done?{i:les.i,n:STEPS.length,key:STEPS[les.i][0],name:STEPS[les.i][1],say:STEPS[les.i][2],k:les.k,lost:now()-lesT>1.2}:null,
+    /* who is being called, and how nearly */
+    calling:()=>rd.call?.to&&!rd.call.done?rd.call:null,
     seen:()=>saw,air:()=>twist,ready:()=>!!rd.ready,
     stats:()=>({ms:Math.round(ms),gap:Math.round(gap),turned,page:!!see?.slow,twist}),
     /* what the camera makes of you: bones, never the picture */
     draw(g,w,h,C,beat){g.clearRect(0,0,w,h);const r=last;if(!r?.lm.length)return;const q=turned%2,k=Math.min(w/(q?H:W),h/(q?W:H)),c=[1,0,-1,0][turned],s=[0,1,0,-1][turned],P=(p)=>{const u=(p.x-.5)*W,v=(p.y-.5)*H;return[w/2-(u*c-v*s)*k,h/2+(u*s+v*c)*k]};
       r.lm.forEach((l,i)=>{const p=l.map(P),me=!rd.m||rd.m.side==='both'||rd.m.side===r.side[i];g.strokeStyle=me?C.bone:C.dim;g.lineWidth=2;g.lineCap='round';g.beginPath();for(const[a,b]of BONES){g.moveTo(...p[a]);g.lineTo(...p[b])}g.stroke();
-        if(me&&rd.m&&rd.m.side!=='both'){const x=(p[0][0]+p[9][0])/2,y=(p[0][1]+p[9][1])/2,R=Math.hypot(p[9][0]-p[0][0],p[9][1]-p[0][1])*1.5,f=rd.hushing(beat);if(f>.3){g.strokeStyle=C.flame;g.lineWidth=f>=1?3:1.6;g.beginPath();g.arc(x,y,R,-Math.PI/2,-Math.PI/2+Math.PI*2*f);g.stroke()}}})}}}
+        if(rd.call?.to&&rd.call.side===r.side[i]&&!les){g.strokeStyle=C.flame;g.lineWidth=3;g.beginPath();g.arc(p[8][0],p[8][1],Math.max(6,Math.hypot(p[9][0]-p[0][0],p[9][1]-p[0][1])*.5),-Math.PI/2,-Math.PI/2+Math.PI*2*rd.call.k);g.stroke()}
+        if(me&&!les&&rd.m&&rd.m.side!=='both'){const x=(p[0][0]+p[9][0])/2,y=(p[0][1]+p[9][1])/2,R=Math.hypot(p[9][0]-p[0][0],p[9][1]-p[0][1])*1.5,f=rd.hushing(beat);if(f>.3){g.strokeStyle=C.flame;g.lineWidth=f>=1?3:1.6;g.beginPath();g.arc(x,y,R,-Math.PI/2,-Math.PI/2+Math.PI*2*f);g.stroke()}}})}}}
