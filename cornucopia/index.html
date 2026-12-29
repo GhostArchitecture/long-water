@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- nothing on this page can send anything to another site -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sonic Cornucopia</title>
 <meta name="description" content="A music visualizer, equalizer and launcher in the Striddent style.">
@@ -150,6 +152,11 @@ body.hands :is(#hud,#side,#low,#tabs,#veil,.sec,#wake){display:none!important}bo
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #perf .lead{grid-area:l;min-height:46px}#pE{grid-area:e;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#pE button{padding-left:4px;padding-right:4px}
 #perf.it #pM{opacity:.4}
+.mv.rdy{border-color:var(--bone)}
+/* playing by camera: a way to turn it on in one corner of the orb, and what it sees of your hands in the other */
+#cam{grid-area:g;justify-self:start;align-self:end;z-index:1;flex-direction:column;gap:2px;width:66px;min-height:54px;height:54px;padding:5px 2px;font-size:13px;line-height:1.1;color:var(--bone)}#cam[aria-pressed=true]{border-color:var(--paint)}
+#eye{grid-area:g;justify-self:end;align-self:end;z-index:1;width:66px;height:84px;pointer-events:none;border:1px solid var(--line);border-radius:4px;background:var(--deep)}
+#ask{position:fixed;inset:0;z-index:13;background:color-mix(in srgb,var(--deep) 72%,transparent);display:grid;align-items:end}#ask>div{background:var(--deep);border-top:1px solid var(--line);padding:18px 22px calc(20px + var(--b));max-height:92%;overflow:auto;overscroll-behavior:contain}#ask>div>*{max-width:560px;margin-left:auto;margin-right:auto}#ask h2{margin-top:0;margin-bottom:8px}#ask p{margin-top:0;margin-bottom:10px}#ask p:empty{display:none}#ask dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin-top:0;margin-bottom:14px;font-size:16px;line-height:1.3}#ask dt{font-weight:700;color:var(--bone)}#ask dd{margin:0;color:var(--dim)}#ask .row{position:sticky;bottom:calc(-20px - var(--b));margin-top:0;padding:10px 0 calc(20px + var(--b));margin-bottom:calc(-20px - var(--b));background:var(--deep)}#ask .row button{flex:1;min-height:50px}
 @media(max-height:520px){#perf{max-width:none;grid-template:"a g b" minmax(0,1fr) "h g m" 72px "l g e" 46px/minmax(180px,26vw) minmax(0,1fr) minmax(180px,26vw);gap:8px 10px}.sg{height:100%;padding-top:0}#pM{gap:2px 6px;grid-template-columns:1fr 1fr}#pHint{font-size:14px;line-height:1.2;-webkit-line-clamp:4}#perf .lead button{font-size:14px}}@media(max-width:360px){#perf{grid-template-columns:96px minmax(0,1fr) 96px}#pHint{font-size:14px;line-height:1.25}.mv small{font-size:12px}}
 #toast{position:fixed;left:12px;right:12px;top:calc(10px + var(--t));max-width:560px;margin:auto;min-height:66px;display:grid;place-content:center;background:var(--bone);color:var(--deep);font-weight:700;padding:11px 18px;border-radius:4px;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s;z-index:12}
 /* the way in, seen once */
@@ -190,12 +197,22 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
     <p id="pHint" role="status"></p>
     <button id="pB" class="sg"><b></b><small></small></button>
     <div id="orb" tabindex="0" role="application" aria-label="The orb. Up and down arrows turn the floor, left and right turn the voice, Shift and arrows turn the air. Hold H, T, C or S for the moves, and 1 to 4 for how deep." aria-describedby="orbT"><p id="orbT" class="vh"></p></div>
+    <button id="cam" aria-pressed="false" hidden><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 12V5.200a1.300 1.300 0 0 1 2.600 0V10M10.100 10V3.600a1.300 1.300 0 0 1 2.600 0V10M12.700 10V4.600a1.300 1.300 0 0 1 2.600 0V11M15.300 11V7a1.250 1.250 0 0 1 2.500 0v6.500c0 3.600-2.300 6-5.800 6-2.700 0-4.200-1.200-5.400-3.300l-2.300-4a1.300 1.300 0 0 1 2.200-1.400L7.500 12.400"/></svg><span id="camS">Camera</span></button>
+    <canvas id="eye" aria-hidden="true" hidden></canvas>
     <div id="pM" aria-hidden="true"></div>
     <div class="lead subnav glass" role="group" aria-label="Who leads"><i class="lens" aria-hidden="true"></i><button data-lead="you">You lead</button><button data-lead="us">Together</button><button data-lead="it">It leads</button></div>
     <div id="pE"><button id="pShape">Shape</button><button id="pAgain">Again</button><button id="pNext" class="main" aria-label="Next song">Next</button><button id="pEnd" class="main">Stop</button></div>
   </div>
   <button id="wake" class="glass">Back to the stage</button>
 </main>
+<div id="ask" role="dialog" aria-modal="true" aria-labelledby="askH" hidden><div>
+  <h2 id="askH">Play by camera</h2>
+  <p id="askP"></p>
+  <p><b>The camera looks for your hands and nothing else.</b> The picture stays on this device. It is never kept, and it goes nowhere.</p>
+  <p id="askN"></p>
+  <dl><dt>Open hand</dt><dd>Up and down is Floor. Side to side is Voice. Lean it like a clock hand for Air.</dd><dt>Push in</dt><dd>Sink. Further in goes deeper.</dd><dt>Pull back fast</dt><dd>Throw</dd><dt>Close a fist</dt><dd>Catch. Raise it for shorter. When the orb leads, a fist takes hold of it.</dd><dt>Wait, then press</dt><dd>Hush. Hold still for a beat, then press in slowly.</dd><dt>Pinch</dt><dd>Holds one part still while the other hand plays. Left holds Floor, right holds Air. Both hold Voice: raise them for Floor, tilt them like a wheel for Air.</dd><dt>Palm away</dt><dd>Lets go. So does dropping your hand.</dd></dl>
+  <div class="row"><button id="askNo">Not now</button><button id="askGo" class="main">Turn the camera on</button></div>
+</div></div>
 <input id="files" type="file" accept="audio/*,.mp3,.m4a,.wav,.flac,.aac,.ogg" multiple hidden>
 
 <section id="songs" class="sec" hidden><div>
@@ -227,6 +244,8 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
     <h3 data-n="Play">Play it</h3>
     <div class="lead subnav glass" role="group" aria-label="Who leads"><i class="lens" aria-hidden="true"></i><button data-lead="you">You lead</button><button data-lead="us">Together</button><button data-lead="it">It leads</button></div>
     <p id="leadT"></p>
+    <label class="ck"><input type="checkbox" id="camT"> Try playing by camera</label>
+    <p>Turn the orb with your hands in the air. This is a trial, and it hasn't been proven on an iPhone yet. Tick it and a Camera button joins the orb.</p>
     <button id="bGo" class="main wide">Take the orb</button>
     <button id="bBack" class="wide" style="margin-top:8px" hidden>Back to the orb</button>
     <div id="after" hidden><h3>How did that sit?</h3><div class="chips" id="verd"></div>
@@ -409,7 +428,7 @@ function setSrc(s){src=s;
   if(s==='ride'){ac?.suspend();session('auto');playing=true}}
 const say=t=>$('status').textContent=t;
 const title=()=>$('ttl').textContent={ride:'Ride along',mic:'The room',groove:'Test loop',file:q[qi]?.name||'Tracks',blend:X?X.A.t.name+' → '+X.B.t.name:live?.t.name||'Blend'}[src];
-let tt;const toast=s=>{const e=$('toast');e.textContent=s;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,3200)};
+let tt;const toast=(s,ms=3200)=>{const e=$('toast');e.textContent=s;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,ms)};
 const icon=()=>{$('playI').setAttribute('d',playing?'M4 3h4v14H4zM12 3h4v14h-4z':'M4 2v16l14-8z');$('play').setAttribute('aria-label',playing?'Pause':'Play')};
 let counted=false;const ride=()=>{setSrc('ride');say(counted?'Still on your last count. Tap again if the song has changed.':"I can't hear your song or see its place. Tap along and I'll follow.")};
 
@@ -730,7 +749,7 @@ $('vol').oninput=e=>{S.vol=+e.target.value;tune();save()};$('keep').onchange=e=>
 const DL=['spill','punch','spin','smear'];DL.forEach((k,i)=>$('d-'+k).oninput=e=>{S.d[i]=+e.target.value;save()});
 function clearStage(){parts=[];rings=[];pk.fill(0)}
 function usePreset(p){snap();S.eq=[...p.eq];S.preset=p.name;if(!S.keep){S.dye=DYES[p.dye]?p.dye:'water';S.set={...p.set};S.scene=DRAW[p.scene]?p.scene:'Horn';S.form=FORMS[p.form]?p.form:'blaze';if(p.d)S.d=[...p.d];clearStage()}refresh()}
-function refresh(){if(!DRAW[S.scene])S.scene='Horn';dress();drawEq();tune();save();if(document.body.dataset.tab==='blend')drawLanes();$('vol').value=S.vol;$('keep').checked=S.keep;$('motion').checked=S.motion;calmT();$('flat').checked=flat();$('awake').checked=S.awake;DL.forEach((k,i)=>$('d-'+k).value=S.d[i]);
+function refresh(){if(!DRAW[S.scene])S.scene='Horn';dress();drawEq();tune();save();if(document.body.dataset.tab==='blend')drawLanes();$('vol').value=S.vol;$('keep').checked=S.keep;$('motion').checked=S.motion;calmT();drawCam();$('flat').checked=flat();$('awake').checked=S.awake;DL.forEach((k,i)=>$('d-'+k).value=S.d[i]);
   document.querySelectorAll('#scenes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.scene));document.querySelectorAll('#forms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.form));$('f-black').setAttribute('aria-pressed',S.face!=='serif');$('f-serif').setAttribute('aria-pressed',S.face==='serif')}
 const own=()=>{$('mesig').replaceChildren(sigSVG('name:'+(S.name||'walker')));dirty=true};
 $('nm').value=S.name;$('nm').oninput=e=>{S.name=e.target.value.trim();own();save()};
@@ -952,7 +971,7 @@ function turn(b,dv){const c=X;if(!c){toy[b]=clamp(toy[b]+dv,-.45,.45);toy.on=tru
 function free(b,w=0){const c=X;if(!c){toy.on=false;toy.t=performance.now();return}if(!c.held[b])return;const now=ac.currentTime,v=stand(c,b,now);c.held[b]=false;if(c.lead==='you')return;delete c.grab[b];const pl=share(b,(now-c.T)/c.len,c);c.off[b]=c.lead==='it'?{t:now,v:v-pl,w:0,k:3.2}:{t:now,v:v-pl,w:clamp(w,-4,4),k:1.4}}
 /* four moves. depth 0..1. quiet: not written down until it is sure */
 const pad={},press=(k,v,quiet)=>{const m=M[k];if(!live||X&&X.lead==='it')return;m.on=true;m.v=v;pad[k].classList.add('on');pad[k].style.setProperty('--d',v);if(!quiet&&X&&X.u>=0&&(m.last===undefined||Math.abs(m.last-v)>.05)){m.last=v;X.ev.push({u:X.u,k,v})}},lift=k=>{const m=M[k];if(!m.on)return;m.on=false;pad[k].classList.remove('on');pad[k].style.setProperty('--d',0);if(X&&X.u>=0&&m.last!==undefined)X.ev.push({u:X.u,k,v:0});m.last=undefined};
-for(const k in MV)$('pM').append(pad[k]=el('span',{className:'mv'},el('b',{textContent:MV[k][0]}),el('small',{textContent:matchMedia('(pointer:coarse)').matches?MV[k][1]:'hold '+MV[k][0][0]})));
+for(const k in MV)$('pM').append(pad[k]=el('span',{className:'mv'},el('b',{textContent:MV[k][0]}),el('small')));
 /* a hard spin: it goes round once and comes back to where it was, and the sound goes into echo for a beat */
 let spin=null,thrown=0;function fling(v,ax,ay,a0){const d=X?X.A:live;if(!d||X?.lead==='it')return;press('throw',v);spin={t:performance.now(),ax,ay,a0};clearTimeout(thrown);thrown=setTimeout(()=>lift('throw'),clamp((d.e.period||.5)/d.rate/d.pr,.35,.8)*1000)}
 /* catch takes hold the moment a finger lands, which can't be heard until the bar comes round, and is written down once it is sure */
@@ -998,17 +1017,32 @@ const letAll=()=>{for(const f of[...F.values()])up(f,f.t,true);F.clear();duo=nul
 orb.onpointerup=e=>{const f=F.get(e.pointerId);if(f)up(f,e.timeStamp)};orb.onpointercancel=orb.onlostpointercapture=e=>{const f=F.get(e.pointerId);if(f)up(f,e.timeStamp,true)};orb.oncontextmenu=e=>e.preventDefault();for(const g of['gesturestart','gesturechange'])$('perf').addEventListener(g,e=>e.preventDefault());
 /* without touching it: arrows tip and roll, Shift and arrows twist, H T C S hold the moves, 1 to 4 say how deep, Escape leaves */
 const KEY={h:'hush',t:'throw',c:'catch',s:'sink'},kt={};addEventListener('keydown',e=>{if(!document.body.classList.contains('hands')||e.metaKey||e.ctrlKey||e.altKey)return;const a={ArrowUp:['low',1],ArrowDown:['low',-1],ArrowRight:['mid',1],ArrowLeft:['mid',-1]}[e.key];
-  if(a){e.preventDefault();const b=e.shiftKey?'high':a[0];turn(b,a[1]*.08);clearTimeout(kt[b]);kt[b]=setTimeout(()=>free(b),450);return}if(e.repeat)return;if(e.key==='Escape')return hands(false);const k=KEY[e.key.toLowerCase()];if(k)press(k,.5);if('1234'.includes(e.key))for(const m in M)if(M[m].on)press(m,[.5,.7,.85,1][e.key-1])});
+  if(a){e.preventDefault();const b=e.shiftKey?'high':a[0];turn(b,a[1]*.08);clearTimeout(kt[b]);kt[b]=setTimeout(()=>free(b),450);return}if(e.repeat)return;if(e.key==='Escape')return $('ask').hidden?hands(false):askCam(false);if(!$('ask').hidden)return;const k=KEY[e.key.toLowerCase()];if(k)press(k,.5);if('1234'.includes(e.key))for(const m in M)if(M[m].on)press(m,[.5,.7,.85,1][e.key-1])});
 addEventListener('keyup',e=>{const k=KEY[e.key?.toLowerCase()];if(k)lift(k)});addEventListener('blur',()=>{letAll();for(const k in M)lift(k)});
 $('pB').onclick=()=>{if(X&&X.lead!=='it')letIn()};$('pA').onclick=()=>{if(X&&X.lead!=='it')sendOff()};
-$('pShape').onclick=()=>{hands(false);$('blend')._bar?.children[3]?.click()};$('pAgain').onclick=()=>{stopB();goB()};$('pEnd').onclick=()=>{if(X){ride();drawB();tab('blend')}else{hands(false);$('after').scrollIntoView({block:'center'})}};$('bBack').onclick=()=>hands(true);
-function hands(on){document.body.classList.toggle('hands',on);$('perf').hidden=!on;parts=[];if(on){drawP();size();drawLead();orb.focus({preventScroll:true})}else{letAll();for(const k in M)lift(k);tab('blend')}}
+$('pShape').onclick=()=>{hands(false);$('blend')._bar?.children[3]?.click()};$('pAgain').onclick=()=>{eyeStay=true;stopB();goB().finally(()=>{eyeStay=false;if(!document.body.classList.contains('hands'))camOff()})};$('pEnd').onclick=()=>{if(X){ride();drawB();tab('blend')}else{hands(false);$('after').scrollIntoView({block:'center'})}};$('bBack').onclick=()=>hands(true);
+/* ---- playing by camera. Nothing it needs is loaded until someone asks for it, and it is off again the moment they leave the orb ---- */
+let eye=null,eyeStay=false,camMod=null;const AIR={hush:'wait, press',throw:'pull back',catch:'make a fist',sink:'push in'},eyeG=$('eye').getContext('2d'),isApp=document.documentElement.classList.contains('installed'),iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+function drawCam(){$('cam').hidden=!S.cam;$('eye').hidden=!eye;$('camT').checked=!!S.cam;const t=eye?'Turn off':'Camera';if($('camS').textContent!==t){$('camS').textContent=t}$('cam').setAttribute('aria-pressed',!!eye);$('cam').setAttribute('aria-label',eye?'Turn the camera off':'Play by camera');for(const k in MV){const s=pad[k].children[1],w=eye?AIR[k]:matchMedia('(pointer:coarse)').matches?MV[k][1]:'hold '+MV[k][0][0];if(s.textContent!==w)s.textContent=w}}
+function camOff(why){const e=eye;eye=null;e?.stop();drawCam();pad.hush.classList.remove('rdy');if(why)toast(why,8000);if(document.body.classList.contains('hands'))drawP()}
+const askCam=on=>{$('ask').hidden=!on;$('ask').firstElementChild.scrollTop=0;if(on)$('askGo').focus({preventScroll:true});else $('cam').focus({preventScroll:true})};
+$('camT').onchange=e=>{S.cam=e.target.checked;save();if(!S.cam)camOff();drawCam()};
+$('cam').onclick=()=>{if(eye)return camOff();$('askP').textContent=matchMedia('(pointer:coarse)').matches?"Stand the phone up facing you, an arm's length away, so both hands are free. Don't hold it.":'Sit back until the camera can see both your hands.';$('askN').textContent='';askCam(true);
+  camMod=camMod||import('./cam/play.js?v=10').catch(e=>{camMod=null;throw e});camMod.then(async m=>{const kept=await m.isKept(),w=[];if(!kept)w.push('The first time, it fetches a hand tracker from this site, about 9 MB.');if(isApp&&iOS)w.push("I haven't been proven in the installed app yet. If the camera won't open here, use the page in Safari.");$('askN').textContent=w.join(' ')}).catch(()=>{$('askN').textContent='This part needs a connection the first time.'})};
+$('askNo').onclick=()=>askCam(false);$('ask').onclick=e=>{if(e.target===$('ask'))askCam(false)};
+$('askGo').onclick=async()=>{askCam(false);try{const m=await(camMod||import('./cam/play.js?v=10'));if(eye||!document.body.classList.contains('hands'))return;
+  eye=m.start({app:isApp&&iOS,ios:iOS,turn,free,press,lift,hold,sure:sureOf,at:b=>X?stand(X,b,ac.currentTime):1+toy[b],fling:(v,dx,dy)=>{const n=Math.hypot(dx,dy);n>.02?fling(v,-dy/n,dx/n,.3):fling(v,0,1,.3)},
+    now(){const d=X?X.A:live;return{lead:X?X.lead:'you',beat:d&&pulsed(d.e)?clamp(d.e.period/d.rate/d.pr,.35,.9):.6,touch:F.size>0}},
+    /* opening a camera can nudge the sound on a phone, so make sure of it */
+    opened(){if(!mic)session('playback');if(ac&&ac.state!=='running')ac.resume()},off:w=>camOff(w)});drawCam();drawP()}catch(e){console.warn(e);toast("I couldn't load the camera part. It needs a connection the first time",6000)}};
+function lookIn(dt){eye.frame(dt);const c=$('eye'),d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w)return;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}eyeG.setTransform(d,0,0,d,0,0);const k=X?X.A:live;eye.draw(eyeG,w,h,C,k&&pulsed(k.e)?clamp(k.e.period/k.rate/k.pr,.35,.9):.6);pad.hush.classList.toggle('rdy',eye.ready())}
+function hands(on){if(!on&&!eyeStay)camOff();document.body.classList.toggle('hands',on);$('perf').hidden=!on;parts=[];if(on){drawP();size();drawLead();orb.focus({preventScroll:true})}else{letAll();for(const k in M)lift(k);tab('blend')}}
 /* the song that follows: down the list from the one playing, never straight back to the one that just left if there is another */
 let nx='';function carry(){const i=q.findIndex(t=>t.id===live.t.id),o=[...q.slice(i+1),...q.slice(0,i)],b=o.find(t=>t.id!==last5?.x.A.t.id)||o[0];BL.a=live.t.id;BL.b=b?.id||'';$('after').hidden=true;BL.way='';keepB();return b}
 $('pNext').onclick=async()=>{if(!live||X||mood||nx)return;const b=carry();if(!b)return;nx=b.name;drawP();await readB();if(live&&rel&&BL.b===b.id)await goB();else if(live)toast("I couldn't listen to "+b.name);nx='';if(document.body.classList.contains('hands'))drawP()};
 const TELL=matchMedia('(pointer:coarse)').matches?'Up is Floor, across is Voice, two fingers twist Air.':'Up is Floor, across is Voice, Shift and arrows twist Air.',SAY={hush:'Hush. Tighter takes the voice, then all of it.',throw:'Thrown.',catch:'Caught. Slide up for shorter.',sink:'Under. Pull down to go deeper.'};
 let hintT='';function drawP(){const c=X,A=c?c.A.t.name:last5?.a||'',Bn=c?c.B.t.name:live?.t.name||'';for(const[i,n,t]of[['pA',A,c?c.cut?'leaving':'tap to send off':'gone'],['pB',Bn,c?c.T===Infinity?'tap to let in':c.u<0?'coming':'in':'has the stage']]){const e=$(i),b=e.children[0],m=e.children[1];if(b.textContent!==n)b.textContent=n;if(m.textContent!==t)m.textContent=t}
-  const l=BL.lead,h0=!c?nx?`Getting ${nx.length<19?nx:'the next one'} ready. Keep playing.`:'That was yours. The moves still work.':c.lead==='it'?'I have it. Grab it and it pushes back.':c.T===Infinity?BANDS.some(b=>c.q[b]>.03)?'It will come in turned like this.':`Tap ${Bn.length<19?Bn:'its sigil'} when you want it.`:c.u<0?'Here it comes.':c.lead==='you'?TELL:BANDS.some(b=>c.held[b])?'Yours.':'Turn it and it is yours.',ho=Object.keys(M).find(k=>M[k].on),h=ho&&SAY[ho]||h0;if(h!==hintT)$('pHint').textContent=hintT=h;
+  const l=BL.lead,h0=!c?nx?`Getting ${nx.length<19?nx:'the next one'} ready. Keep playing.`:'That was yours. The moves still work.':c.lead==='it'?'I have it. Grab it and it pushes back.':c.T===Infinity?BANDS.some(b=>c.q[b]>.03)?'It will come in turned like this.':`Tap ${Bn.length<19?Bn:'its sigil'} when you want it.`:c.u<0?'Here it comes.':c.lead==='you'?eye?eye.air()?'Up is Floor, across is Voice, lean your hand for Air.':'Up is Floor, across is Voice. I see too slowly for Air here, so twist it by touch.':TELL:BANDS.some(b=>c.held[b])?'Yours.':'Turn it and it is yours.',ho=Object.keys(M).find(k=>M[k].on),h=eye?.line(ho)||ho&&SAY[ho]||h0;if(h!==hintT)$('pHint').textContent=hintT=h;
   if($('pEnd').textContent!==(c?'Stop':'Done'))$('pEnd').textContent=c?'Stop':'Done';$('pAgain').hidden=$('pNext').hidden=!!c;$('pAgain').disabled=$('pNext').disabled=!!nx;$('pEnd').classList.toggle('main',!!c);$('pE').style.gridTemplateColumns=c?'1fr 1fr':'';$('perf').classList.toggle('it',l==='it');$('bBack').hidden=!(c||live&&src==='blend')}
 for(const g of document.querySelectorAll('.lead'))g.onclick=e=>{const l=e.target.dataset?.lead;if(!l)return;const c=X;letAll();BL.lead=l;keepB();if(c){for(const b of BANDS)c.q[b]=stand(c,b,ac.currentTime);if(l==='you')for(const b of BANDS)c.hand[b]=c.q[b];else if(c.lead==='you'){for(const b of BANDS)c.off[b]={t:ac.currentTime,v:c.q[b]-share(b,c.u,c),w:0,k:1.4};c.lead=l;if(c.T===Infinity){const t=nextOne(c.A,2);c.T=t;cue(c.B,t,c.off0)}}if(l==='it')for(const k in M)lift(k);c.lead=l;c.used=c.used||l==='you'}drawLead();drawP()};
 function drawLead(){for(const g of document.querySelectorAll('.lead')){for(const b of g.querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.lead===BL.lead);lensTo(g,cur(g))}$('leadT').textContent=LEAD[BL.lead]}
@@ -1079,7 +1113,7 @@ const seedOf=n=>{let h=7;for(const c of n)h=(h*31+c.charCodeAt(0))%6283;return h
 function lay(M,L,R,front,back,at){for(const q of L){let X0=0,Y0=0,f0=0,s0=0,pen=0;for(let i=0;i<q.length;i+=3){const a=q[i],b=q[i+1],c=q[i+2],X=(M[0]*a+M[1]*b+M[2]*c)*R,Y=-(M[3]*a+M[4]*b+M[5]*c)*R,f=M[6]*a+M[7]*b+M[8]*c>-.01?1:2,s=at(X,Y),P=f===1?front:back;
   if(i){if(f!==f0)pen=0;if(P){if(s0>=0&&s>=0){if(!pen)P.moveTo(X0,Y0);P.lineTo(X,Y);pen=1}else if(s0>=0!==s>=0){const t=s0/(s0-s),x1=X0+(X-X0)*t,y1=Y0+(Y-Y0)*t;if(s>=0){P.moveTo(x1,y1);P.lineTo(X,Y);pen=1}else{if(!pen)P.moveTo(X0,Y0);P.lineTo(x1,y1);pen=0}}else pen=0}}X0=X;Y0=Y;f0=f;s0=s}}}
 let shadeC=null,shadeK='';function shade(R){const k=R+C.deep+(C.glow||C.bone);if(k!==shadeK){shadeK=k;shadeC=document.createElement('canvas');const n=shadeC.width=shadeC.height=Math.ceil(R*2),g=shadeC.getContext('2d');g.translate(R,R);const h=g.createRadialGradient(-R*.38,-R*.42,R*.1,0,0,R);h.addColorStop(0,alpha(C.glow||C.bone,.13));h.addColorStop(.45,alpha(C.deep,0));h.addColorStop(1,alpha(C.deep,.62));g.fillStyle=h;g.beginPath();g.arc(0,0,R,0,TAU);g.fill()}return shadeC}
-function handsS(dt){const c=X,now=ac?ac.currentTime:0,st=$('stage').getBoundingClientRect(),box=e=>{const q=e.getBoundingClientRect();return{x:q.left-st.left,y:q.top-st.top,w:q.width,h:q.height}},mo=S.motion;if(c){bandsOf(c.A,wA);bandsOf(c.B,wB)}else{for(let i=0;i<NB;i++)wA[i]*=.9;if(live)bandsOf(live,wB)}
+function handsS(dt){if(eye)lookIn(dt);const c=X,now=ac?ac.currentTime:0,st=$('stage').getBoundingClientRect(),box=e=>{const q=e.getBoundingClientRect();return{x:q.left-st.left,y:q.top-st.top,w:q.width,h:q.height}},mo=S.motion;if(c){bandsOf(c.A,wA);bandsOf(c.B,wB)}else{for(let i=0;i<NB;i++)wA[i]*=.9;if(live)bandsOf(live,wB)}
   /* where the body is: the three parts, plus whatever a fast hand has not yet committed */
   const v={};if(!toy.on&&(toy.low||toy.mid||toy.high)){const k=mo?Math.exp(-(performance.now()-toy.t)/260):0;for(const b of BANDS)toy[b]=k<.02?0:toy[b]*Math.exp(-dt*7)*(mo?1:0)}for(const b of BANDS)v[b]=c?stand(c,b,now):1+toy[b];for(const f of F.values())if(f.role==='turn'){v.low+=f.pl;v.mid+=f.pm}
   const p=c?c.p:{high:1,mid:1,low:1},P=(p.high+p.mid+p.low)/3,oA='name:'+(c?c.A.t.name:last5?.a||'walker'),oB='name:'+(c?c.B.t.name:live?.t.name||'walker'),own2=ownDyes(oA,oB),iA=inkOf(own2[0]),iB=inkOf(own2[1]);
