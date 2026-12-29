@@ -1,6 +1,6 @@
 /* Teaching it your hand. Ten short moves, each one a word of the Cant, and each one measured while you make it.
    What it keeps is thirteen numbers. Never a picture. */
-import{ANY}from'./read.js?v=13';
+import{ANY}from'./read.js?v=14';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),deg=Math.PI/180,mid=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export const STEPS=[['open','Open hand','Hold up an open hand, fingers up. Keep it still.'],['floor','Floor','Raise it as high as feels easy, then bring it back.'],['voice','Voice','Move it side to side, as far as feels easy.'],['air','Air','Lean it left, then right, like a clock hand.'],['catch','Catch','Close your fist and hold it.'],['pin','Pin','Pinch your thumb and first finger. Leave the others up.'],['call','Call','Point straight up with one finger. Fold the others.'],['sink','Sink','Open hand again. Push it in, then come back.'],['hush','Hush','Hold still for a beat, then press in slowly and come back.'],['throw','Throw','Pull back fast, as if you were yanking a cord.']];
 export class Lesson{
@@ -10,7 +10,7 @@ export class Lesson{
   next(){this.i++;this.fresh();if(this.i>=STEPS.length)this.done=true}
   skip(){this.next()}
   /* the fastest it has moved towards or away, over at least a fifteenth of a second */
-  speed(s){const L=this.L;let v=0,p=0;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const w=L[j].t-L[i].t;if(w>.065){const q=(L[i].z-L[j].z)*s/w;if(q>v)v=q;break}}return v}
+  speed(s){const L=this.L;let v=0;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const w=L[j].t-L[i].t;if(w>.065){const q=(L[i].z-L[j].z)*s/w;if(q>v)v=q;break}}return v}
   /* a sweep there and back: how far it reached, and whether it has turned round enough */
   sweep(f,least,turns){const v=this.L.map(f),a=Math.min(...v),b=Math.max(...v),now=v.at(-1),R=b-a;if(this.last===null)this.last=now;const d=now-this.last;if(this.dir*d<0&&Math.abs(d)>Math.max(least*.25,R*.22)){this.turns++;this.dir=Math.sign(d);this.last=now}else if(!this.dir&&Math.abs(d)>least*.35){this.dir=Math.sign(d);this.last=now}else if(this.dir*d>0)this.last=now;
     this.k=clamp(R/least*.6+this.turns/turns*.4,0,1);const L=this.L,t=L.at(-1).t,q=L.filter(k=>t-k.t<.45).map(f),still=t-L[0].t>1.4&&Math.max(...q)-Math.min(...q)<least*.1;return R>=least&&(this.turns>=turns||still&&this.turns>=turns-1)?R:0}

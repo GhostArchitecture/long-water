@@ -1,7 +1,7 @@
 {
   "name": "Sonic Cornucopia",
   "short_name": "Cornucopia",
-  "description": "A music visualizer, equalizer and launcher in the Striddent style.",
+  "description": "A music stage and two-song blender you play by hand or on camera, in the Striddent style.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

@@ -90,7 +90,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function notes(x, sr, beats) {
   const size = 8192, hop = 2048, hz = sr / size, h = size / 2, lo = Math.ceil(65 / hz), hi = Math.min(h - 2, Math.floor(1700 / hz)), fr = [], tune = new Float32Array(100);
   windows(x, size, hop, (f, m) => {
-    const c = new Float32Array(12), pk = []; let top = 0; for (let k = lo; k < hi; k++) if (m[k] > top) top = m[k];
+    const pk = []; let top = 0; for (let k = lo; k < hi; k++) if (m[k] > top) top = m[k];
     if (top > 1e-3) for (let k = lo; k < hi; k++) if (m[k] > m[k - 1] && m[k] >= m[k + 1] && m[k] > top * .02) {
       const a = m[k - 1], b = m[k], d = m[k + 1], q = k + .5 * (a - d) / ((a - 2 * b + d) || -1), n = 69 + 12 * Math.log2(q * hz / 440), g = Math.sqrt(b) * (q * hz < 180 ? 1.25 : 1); pk.push(n, g); tune[Math.floor((n - Math.floor(n)) * 100) % 100] += g }
     fr.push(pk);
@@ -136,7 +136,7 @@ function ease(chs, sr, rate, semis) {
   if (Math.abs(st - 1) > 1e-4) {
     const seq = Math.round(sr * .072), ov = Math.round(sr * .012), seek = Math.round(sr * .015), L = chs[0].length, step = seq - ov, n = Math.floor(L / st), mono = new Float32Array(L);
     for (const c of chs) for (let i = 0; i < L; i++) mono[i] += c[i];
-    out = chs.map(() => new Float32Array(n + seq * 2)); const tail = new Float32Array(ov); let o = 0, pos = 0;
+    out = chs.map(() => new Float32Array(n + seq * 2)); let o = 0;
     for (const [c, d] of chs.map((c, i) => [c, out[i]])) d.set(c.subarray(0, seq)); let src = 0; o = step;
     while (o < n) {
       const want = Math.round((o + seq / 2) * st - seq / 2), nat = src + step; /* what would have come next, to match against */

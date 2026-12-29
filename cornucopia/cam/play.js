@@ -1,8 +1,8 @@
 /* Playing by camera: opens it, hands each frame to the tracker, and hands the tracker's points to the reader. Loaded only when someone turns the camera on. */
-import{Reader,feel,sift}from'./read.js?v=13';
-import{Baton}from'./baton.js?v=13';
-import{stand,Ears,Senses,Drum}from'./strike.js?v=13';
-import{Lesson,STEPS,sound}from'./learn.js?v=13';
+import{Reader,feel,sift}from'./read.js?v=14';
+import{Baton}from'./baton.js?v=14';
+import{stand,Ears,Senses,Drum}from'./strike.js?v=14';
+import{Lesson,STEPS,sound}from'./learn.js?v=14';
 const HANDS='cornucopia-hands-1',PARTS=[['see.js',342],['hands.task.gz',5818],['see.wasm.gz',2904]],KB=PARTS.reduce((s,p)=>s+p[1],0),BODY=['body.task.gz',4853],here=n=>new URL(n,import.meta.url).href.split('?')[0];
 const BONES=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 /* how far the camera runs behind the microphone here. Learnt from the first few slaps, and kept until the page closes */
@@ -35,7 +35,7 @@ function tracker(code,alone){const url=URL.createObjectURL(new Blob([code],{type
   return{async start(model,wasm){inside();const copy=model.slice(0);let a=await say({init:1,model,wasm},[model]);if(a.err&&alone)throw Error(a.err);if(a.err){console.warn('hands',a.err);w.terminate();await onPage();a=await say({init:1,model:copy,wasm});this.slow=true;if(a.err)throw sad(a.err,"This device can't run the hand tracker. Touch still works.")}return a},look:(img,t)=>say({img,t},[img]),stop(){try{w?.terminate()}catch{}URL.revokeObjectURL(url)}}}
 const why=(e,app)=>e.words||({NotAllowedError:app?'The camera is blocked for this app. Look in Settings, Apps, Safari, Camera. If it still won\'t open, use the page in Safari. Touch still works.':"The camera wasn't allowed, so it stays off. Touch still works.",NotFoundError:"I can't find a camera on this device. Touch still works.",OverconstrainedError:"I can't find a camera that faces you. Touch still works.",NotReadableError:'Something else is using the camera. Touch still works.',AbortError:"The camera didn't start. Touch still works."}[e.name])||"The camera didn't start. Touch still works.";
 export function start(api){
-  let stream=null,see=null,on=true,busy=false,raf=0,last=null,lastT=0,ms=40,gap=33,twist=true,turned=0,votes=[],set=false,saw=false,note='Waiting for the camera.',noteT=1e12,stall=0,W=1,H=1,shot=0;const v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';document.body.append(v);
+  let stream=null,see=null,on=true,busy=false,last=null,lastT=0,ms=40,gap=33,twist=true,turned=0,votes=[],set=false,saw=false,note='Waiting for the camera.',noteT=1e12,stall=0,W=1,H=1,shot=0;const v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';document.body.append(v);
   const tell=(s,for_=4,least=0)=>{note=s;noteT=performance.now()+for_*1000;shown=performance.now();queue=[];must=least},now=()=>performance.now()/1000;
   /* what a phrase or a strike is answered with. It speaks at once, unless another answer has only just begun */
   let queue=[],shown=0,must=0,frozen=false;const say=(s,for_=2.6)=>{const n=performance.now();if(n<noteT&&n-shown<must){queue.push([s,for_]);return}note=s;noteT=n+for_*1000;shown=n;must=900},unsay=s=>{if(note===s)noteT=0;queue=queue.filter(q=>q[0]!==s)},next=()=>{const n=performance.now();if(queue.length&&(n>=noteT||n-shown>must)){const q=queue.shift();note=q[0];noteT=n+q[1]*1000;shown=n;must=900}};

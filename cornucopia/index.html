@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sonic Cornucopia</title>
-<meta name="description" content="A music visualizer, equalizer and launcher in the Striddent style.">
+<meta name="description" content="A music stage and two-song blender you play by hand or on camera, in the Striddent style.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,7 +22,7 @@
 @font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Alegreya;font-weight:400;font-display:swap;src:url(fonts/alegreya-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2")}
-:root{--t:env(safe-area-inset-top,0px);--gap:0px;--b:max(env(safe-area-inset-bottom,0px) - 8px,var(--gap));--side:0px;color-scheme:dark;--deep:#07191E;--slab:#0D262C;--line:#28464C;--bone:#F0E9D8;--dim:#B5BDB4;--rubric:#F0714A;--paint:#4FB3FF;--act:#4FB3FF;--act2:#4FB3FF;--onact:#07191E;--glass:#07191EEB;--lampfield:none;--head:"Grenze Gotisch","Alegreya",Georgia,serif;--body:"Alegreya",Georgia,serif}
+:root{--t:env(safe-area-inset-top,0px);--gap:0px;--b:max(env(safe-area-inset-bottom,0px) - 8px,var(--gap));--side:0px;color-scheme:dark;--deep:#07191E;--slab:#0D262C;--line:#28464C;--bone:#F0E9D8;--dim:#B5BDB4;--paint:#4FB3FF;--act:#4FB3FF;--act2:#4FB3FF;--onact:#07191E;--glass:#07191EEB;--lampfield:none;--head:"Grenze Gotisch","Alegreya",Georgia,serif;--body:"Alegreya",Georgia,serif}
 body.serif{--head:"Fraunces",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--deep);color:var(--bone);font:500 16px/1.4 "Alegreya Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
@@ -123,7 +123,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 input[type=range]::-moz-range-thumb{width:11px;height:32px;background:var(--paint);border:2px solid var(--deep);border-radius:0}
 #dyes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dye{flex-direction:column;height:84px;padding:8px;font-size:15px;background:none}.dye span{display:flex;width:100%;height:34px}.dye i{flex:1}.dye i:first-child{flex:2}
 .tune label{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:9px 0}.tune small{display:block}.tune input{width:74px;height:46px;padding:3px;flex:none}
-#forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#forms button{flex-direction:column;height:94px;padding:6px 2px;font-size:14px;background:none}#forms svg{width:17px;height:44px}#forms path{fill:var(--paint)}
+
 .who{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center}.who svg{width:92px;height:92px;display:block}
 ul{list-style:none;margin:0;padding:0}
 li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-top:1px solid var(--line)}
@@ -284,7 +284,7 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
   <div class="chips"><button id="undo">Undo</button><button id="byp" aria-pressed="false">Bypass</button></div>
   <p id="match"></p></div>
   <div class="pane"><h3 data-n="Make one">Make a court</h3>
-  <p>A court is a sound and a stage worn together. This keeps what you have now: the curve, the scene, the dye, the mark and the motion.</p>
+  <p>A court is a sound and a stage worn together. This keeps what you have now: the curve, the scene, the dye and the motion.</p>
   <p id="worn" class="lore"></p>
   <div class="row"><input id="pname" type="text" maxlength="28" placeholder="Name your court" aria-label="Name of your court"><button id="psave" class="main">Make the court</button></div>
   <div id="pown" class="row" hidden><button id="psend">Send this court</button><button id="pdel">Take it down</button></div></div>
@@ -300,8 +300,6 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
   <div class="tune" id="cols"></div>
   <p id="nudge" aria-live="polite"></p>
   <button id="unset" hidden>Undo my tuning</button>
-  <h3 data-n="Mark">The mark</h3>
-  <div id="forms"></div>
   <h3 data-n="Sigil">Your name in the Order</h3>
   <div class="who"><div id="mesig"></div><div><input id="nm" type="text" maxlength="24" autocomplete="off" aria-label="Your name in the Order"><p>It draws your own sigil, the same one as in Striddent. A track or shelf link with the same name draws it too.</p></div></div>
   <h3 data-n="Motion">Motion</h3>
@@ -317,7 +315,7 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
   <h3 data-n="Lettering">Lettering</h3>
   <div class="chips"><button id="f-black" style="font:600 21px/1 'Grenze Gotisch',serif">Blackletter</button><button id="f-serif" style="font:600 18px/1 Fraunces,serif">Fraunces</button></div>
   <h3 data-n="Backup">Backup</h3>
-  <p>Your courts, kept blends, shelf and look, as text. Songs are not included. This is version 18. This box also takes a blend or a court someone sent you, and a Striddent backup, of which only the look is read.</p>
+  <p>Your courts, kept blends, shelf and look, as text. Songs are not included. This is version 19. This box also takes a blend or a court someone sent you, and a Striddent backup, of which only the look is read.</p>
   <textarea id="pack" rows="3" aria-label="Backup" placeholder="Paste a backup, a blend or a court"></textarea>
   <div class="row"><button id="bcopy">Copy my backup</button><button id="bload">Load it</button></div>
 </div></section>
@@ -357,8 +355,7 @@ const DYES={water:{n:'Long Water',ground:'#07191E',ink:'#F0E9D8',flame:'#4FB3FF'
  deepwater:{...CODEX,n:'Deepwater',flame:'#6BBDFF',lamp:'#007BFC',relic:'#23A095',deed:'#FFCC00',deed2:'#CB8A00'},
  acid:{...CODEX,n:'Acid',flame:'#A9FF00',lamp:'#970CFF',relic:'#57BA59',deed:'#FFE400',deed2:'#D19F00'},
  sunset:{...CODEX,n:'Sunset',flame:'#FFC476',lamp:'#FFB300',relic:'#13A16E',deed:'#FFBE00',deed2:'#C87D00'}};
-const TUNE=[['flame','Flame','What the chrome reflects'],['deed','Deed','Buttons that decide'],['relic','Relic','A second light in it'],['ground','Ground','Behind everything'],['ink','Ink','Words and lines']];
-const FORMS={blaze:['Blaze','M0 0H30V90H0Z'],vee:['The V','M0 0H10L15 60L20 0H30L19 90H11Z'],razor:['Razor','M7 90V12L23 0V90Z'],obelisk:['Obelisk','M15 0L24 14L30 90H0L6 14Z'],arch:['Arch','M0 90V15A15 15 0 0 1 30 15V90H22V16A7 7 0 0 0 8 16V90Z'],twin:['Twin','M13 0H30V42H13ZM0 48H17V90H0Z'],ring:['Ring','M15 0A15 15 0 1 1 14.9 0ZM15 8A7 7 0 1 0 15.1 8ZM11 32H19V90H11Z'],ghost:['Ghost','M0 0H30V90H0Z']};
+const TUNE=[['flame','Flame','What the material reflects'],['deed','Deed','Buttons that decide'],['relic','Relic','A second light in it'],['ground','Ground','Behind everything'],['ink','Ink','Words and lines']];
 const rnd=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
 const sigil=(id,size=100)=>{const r=rnd('sigil'+id),n=7+Math.floor(r()*3),p=i=>{const a=i/n*Math.PI*2-Math.PI/2;return[size/2+Math.cos(a)*size*.38,size/2+Math.sin(a)*size*.38]},k=2+Math.floor(r()*2),lines=[];
  let at=0;for(let i=0;i<n;i++){const to=(at+k)%n;if(r()>.18)lines.push([p(at),p(to)]);at=to===0&&i<n-1?(at+k+1)%n:to}return{n,lines,dot:p(Math.floor(r()*n)),R:size*.46,r:size*(.1+r()*.1)}};
@@ -374,31 +371,31 @@ const SCENES=[['Horn','The Turbine'],['Sextant','The Sextant'],['Seal','The Seal
 /* apple = closest built-in iPhone EQ by character (a judgement, not a measured match). Left out where nothing is close.
    Water, Masks, Air and the Razor are the four Courts of the Order in Striddent, so nothing else here is ever called a Court of anything */
 const PRE=[
-  {name:'Full Bore',g:0,say:'Lows and highs lifted',eq:[6,5,3,0,-2,-1,1,3,4,5],apple:'Loudness',dye:'water',scene:'Horn',form:'blaze',d:[70,65,40,25]},
-  {name:'Court of Water',g:1,say:'Deep bass',eq:[8,7,4,1,-1,-1,0,1,2,2],apple:'Bass Booster',dye:'deepwater',scene:'Water',form:'blaze',d:[60,85,30,45]},
-  {name:'Court of Masks',g:2,say:'Voice forward',eq:[-3,-2,0,1,3,4,4,2,0,-1],apple:'Vocal Booster',dye:'obsidian',scene:'Sextant',form:'arch',d:[45,60,35,35]},
-  {name:'Court of Air',g:1,say:'Bright and open',eq:[-2,-2,-1,0,0,1,3,5,6,6],apple:'Treble Booster',dye:'acid',scene:'Seal',form:'vee',d:[65,60,70,55]},
-  {name:'Court of the Razor',g:0,say:'Mud cut out',eq:[2,3,0,-4,-5,-2,1,3,3,2],apple:'Rock',dye:'astro',scene:'Water',form:'razor',d:[50,75,50,20]},
-  {name:'The Glut',g:0,say:'One more of everything',eq:[12,11,8,4,2,3,6,9,11,12],apple:'Loudness',dye:'sunset',scene:'Horn',form:'twin',d:[100,100,80,70]},
-  {name:'Small Room',g:3,say:'For a phone speaker',eq:[-6,-4,0,3,4,3,3,2,1,0],apple:'Small Speakers',dye:'sunset',scene:'Sextant',form:'blaze',d:[40,55,30,20]},
-  {name:'Level',g:0,say:'Flat. Nothing added',eq:[0,0,0,0,0,0,0,0,0,0],apple:'Flat',dye:'water',scene:'Seal',form:'blaze',d:[40,45,20,30]},
-  {name:'The Hammers',g:1,say:'Drums up front',eq:[-4,8,6,-3,-6,-3,3,7,1,-4],apple:'Dance',dye:'acid',scene:'Hammer',form:'obelisk',d:[80,95,30,20]},
-  {name:'The Embers',g:1,say:'Warm, with the edge off',eq:[1,3,5,4,2,0,-3,-5,-6,-7],apple:'Treble Reducer',dye:'astro',scene:'Bellows',form:'blaze',d:[45,60,30,45]},
-  {name:'The Luthier',g:1,say:'Wood and strings',eq:[-6,-3,3,5,2,-1,-1,3,6,3],apple:'Acoustic',dye:'sunset',scene:'Harp',form:'vee',d:[25,70,30,40]},
-  {name:'The Foundry',g:1,say:'Guitars up front',eq:[1,4,1,-4,0,4,7,5,-1,-5],dye:'deepwater',scene:'Movement',form:'twin',d:[45,70,70,20]},
-  {name:'The Cypher',g:2,say:'Low end and the words',eq:[8,6,1,-4,-2,3,4,2,0,1],apple:'Hip-Hop',dye:'obsidian',scene:'Orrery',form:'ring',d:[50,85,60,35]},
-  {name:'The Lectern',g:2,say:'For talk and stand-up',eq:[-12,-9,-5,-1,1,3,5,4,0,-4],apple:'Spoken Word',dye:'water',scene:'Bellows',form:'arch',d:[15,60,20,25]},
-  {name:'Open Mic',g:2,say:'Voice pulled back. Sing it yourself',eq:[2,2,2,1,-3,-7,-8,-5,0,1],dye:'acid',scene:'Harp',form:'vee',d:[35,85,40,30]},
-  {name:'The Front Seat',g:3,say:'For the car',eq:[-3,4,8,5,0,0,4,4,1,-2],dye:'astro',scene:'Movement',form:'razor',d:[35,75,85,30]},
-  {name:'The Stone Hall',g:3,say:'For a room that booms',eq:[-1,-5,-9,-7,-1,2,2,1,-1,-3],apple:'Bass Reducer',dye:'water',scene:'Peal',form:'arch',d:[30,80,30,50]},
-  {name:'The Small Hours',g:3,say:'For late. Less bass in the walls',eq:[-10,-7,-3,1,3,2,-1,-4,-6,-8],apple:'Bass Reducer',dye:'deepwater',scene:'Orrery',form:'ring',d:[10,35,35,60]},
-  {name:'The Wireless',g:3,say:'An old radio',eq:[-12,-12,-5,2,5,5,2,-4,-10,-12],dye:'astro',scene:'Sextant',form:'obelisk',d:[15,45,20,65]},
-  {name:'The Next Room',g:3,say:'Heard through a wall',eq:[5,4,2,-2,-6,-9,-12,-12,-12,-12],dye:'obsidian',scene:'Water',form:'ghost',d:[15,50,20,80]}];
+  {name:'Full Bore',g:0,say:'Lows and highs lifted',eq:[6,5,3,0,-2,-1,1,3,4,5],apple:'Loudness',dye:'water',scene:'Horn',d:[70,65,40,25]},
+  {name:'Court of Water',g:1,say:'Deep bass',eq:[8,7,4,1,-1,-1,0,1,2,2],apple:'Bass Booster',dye:'deepwater',scene:'Water',d:[60,85,30,45]},
+  {name:'Court of Masks',g:2,say:'Voice forward',eq:[-3,-2,0,1,3,4,4,2,0,-1],apple:'Vocal Booster',dye:'obsidian',scene:'Sextant',d:[45,60,35,35]},
+  {name:'Court of Air',g:1,say:'Bright and open',eq:[-2,-2,-1,0,0,1,3,5,6,6],apple:'Treble Booster',dye:'acid',scene:'Seal',d:[65,60,70,55]},
+  {name:'Court of the Razor',g:0,say:'Mud cut out',eq:[2,3,0,-4,-5,-2,1,3,3,2],apple:'Rock',dye:'astro',scene:'Water',d:[50,75,50,20]},
+  {name:'The Glut',g:0,say:'One more of everything',eq:[12,11,8,4,2,3,6,9,11,12],apple:'Loudness',dye:'sunset',scene:'Horn',d:[100,100,80,70]},
+  {name:'Small Room',g:3,say:'For a phone speaker',eq:[-6,-4,0,3,4,3,3,2,1,0],apple:'Small Speakers',dye:'sunset',scene:'Sextant',d:[40,55,30,20]},
+  {name:'Level',g:0,say:'Flat. Nothing added',eq:[0,0,0,0,0,0,0,0,0,0],apple:'Flat',dye:'water',scene:'Seal',d:[40,45,20,30]},
+  {name:'The Hammers',g:1,say:'Drums up front',eq:[-4,8,6,-3,-6,-3,3,7,1,-4],apple:'Dance',dye:'acid',scene:'Hammer',d:[80,95,30,20]},
+  {name:'The Embers',g:1,say:'Warm, with the edge off',eq:[1,3,5,4,2,0,-3,-5,-6,-7],apple:'Treble Reducer',dye:'astro',scene:'Bellows',d:[45,60,30,45]},
+  {name:'The Luthier',g:1,say:'Wood and strings',eq:[-6,-3,3,5,2,-1,-1,3,6,3],apple:'Acoustic',dye:'sunset',scene:'Harp',d:[25,70,30,40]},
+  {name:'The Foundry',g:1,say:'Guitars up front',eq:[1,4,1,-4,0,4,7,5,-1,-5],dye:'deepwater',scene:'Movement',d:[45,70,70,20]},
+  {name:'The Cypher',g:2,say:'Low end and the words',eq:[8,6,1,-4,-2,3,4,2,0,1],apple:'Hip-Hop',dye:'obsidian',scene:'Orrery',d:[50,85,60,35]},
+  {name:'The Lectern',g:2,say:'For talk and stand-up',eq:[-12,-9,-5,-1,1,3,5,4,0,-4],apple:'Spoken Word',dye:'water',scene:'Bellows',d:[15,60,20,25]},
+  {name:'Open Mic',g:2,say:'Voice pulled back. Sing it yourself',eq:[2,2,2,1,-3,-7,-8,-5,0,1],dye:'acid',scene:'Harp',d:[35,85,40,30]},
+  {name:'The Front Seat',g:3,say:'For the car',eq:[-3,4,8,5,0,0,4,4,1,-2],dye:'astro',scene:'Movement',d:[35,75,85,30]},
+  {name:'The Stone Hall',g:3,say:'For a room that booms',eq:[-1,-5,-9,-7,-1,2,2,1,-1,-3],apple:'Bass Reducer',dye:'water',scene:'Peal',d:[30,80,30,50]},
+  {name:'The Small Hours',g:3,say:'For late. Less bass in the walls',eq:[-10,-7,-3,1,3,2,-1,-4,-6,-8],apple:'Bass Reducer',dye:'deepwater',scene:'Orrery',d:[10,35,35,60]},
+  {name:'The Wireless',g:3,say:'An old radio',eq:[-12,-12,-5,2,5,5,2,-4,-10,-12],dye:'astro',scene:'Sextant',d:[15,45,20,65]},
+  {name:'The Next Room',g:3,say:'Heard through a wall',eq:[5,4,2,-2,-6,-9,-12,-12,-12,-12],dye:'obsidian',scene:'Water',d:[15,50,20,80]}];
 /* what each set of courts is for. The last holds the ones you make */
 const SETS=[['Whole song','All of it, leaned one way.'],['Up front','One part steps forward. From the lowest to the brightest.'],['Voices','Singing, rapping, talking, or you.'],['Rooms','For where you are. The last two are elsewhere.'],['Yours','The ones you made.']],SORT=['Court of Water','The Hammers','The Embers','The Luthier','The Foundry','Court of Air','Small Room','The Front Seat','The Stone Hall','The Small Hours','The Wireless','The Next Room'];
 const QUICK=[['Home','https://music.apple.com/us/home'],['New','https://music.apple.com/us/new'],['Radio','https://music.apple.com/us/radio'],['Library','https://music.apple.com/us/library/recently-added']];
-const calm=matchMedia('(prefers-reduced-motion:reduce)');let still=calm.matches;const old=LS.get('sc.state',{});
-const S0=LS.get('sc.s2',{}),S=Object.assign({eq:[...PRE[0].eq],preset:'Full Bore',dye:'water',set:{},scene:'Horn',form:'blaze',face:'black',name:'',d:[70,65,40,25],vol:old.vol??80,keep:false,bpm:old.bpm??96,motion:true,awake:true},S0);
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let still=calm.matches;
+const S0=LS.get('sc.s2',{}),S=Object.assign({eq:[...PRE[0].eq],preset:'Full Bore',dye:'water',set:{},scene:'Horn',face:'black',name:'',d:[70,65,40,25],vol:80,keep:false,bpm:96,motion:true,awake:true},S0);
 /* until someone ticks or unticks it here, the phone's own setting decides */
 if(S.preset==='Full Horn')S.preset='Full Bore';if(S.mv===undefined&&S0.motion===false&&!still)S.mv=false;S.motion=S.mv??!still;
 let dirty=true,bypass=false;const hist=[],C={};
@@ -410,7 +407,7 @@ function dress(){const D=DYES[S.dye]||DYES.water,v={...D,...S.set},nudged=[],fit
   C.deep=D.sys&&!S.set.ground?mix(v.ground,'#000000',.18):v.ground;C.bone=fit('Ink',v.ink,C.deep,7);C.slab=mix(C.deep,C.bone,.05);C.line=mix(C.deep,C.bone,.18);C.dim=mix(C.bone,C.deep,.24);
   C.flame=fit('Flame',v.flame,C.deep,4.5);C.relic=fit('Relic',v.relic,C.deep,3);C.act=fit('Deed',v.deed,C.deep,3);C.lamp=v.lamp&&!S.set.flame?v.lamp:C.flame;C.glow=mix(C.flame,'#FFFFFF',.72);
   const R=document.documentElement.style,on=con(C.act,'#0B0A10')>=con(C.act,'#FFFFFF')?'#0B0A10':'#FFFFFF';
-  for(const[k,x]of Object.entries({deep:C.deep,slab:C.slab,line:C.line,bone:C.bone,dim:C.dim,paint:C.flame,rubric:C.relic,act:C.act,act2:D.sys&&!S.set.deed?D.deed2:C.act,onact:on,glass:alpha(C.deep,.93)}))R.setProperty('--'+k,x);
+  for(const[k,x]of Object.entries({deep:C.deep,slab:C.slab,line:C.line,bone:C.bone,dim:C.dim,paint:C.flame,act:C.act,act2:D.sys&&!S.set.deed?D.deed2:C.act,onact:on,glass:alpha(C.deep,.93)}))R.setProperty('--'+k,x);
   C.lamps=[];if(D.sys){const r=rnd('lamp');for(let i=0;i<9;i++){const x=r()*100,y=r()*100,z=26+r()*34;C.lamps.push([x,y,z],[x+6+r()*5,y+(r()-.5)*7,z*.62])}}
   R.setProperty('--lampfield',D.sys?C.lamps.map(q=>`radial-gradient(circle ${q[2].toFixed(0)}px at ${q[0].toFixed(1)}% ${q[1].toFixed(1)}%,${alpha(C.lamp,.26)} 0,${alpha(C.lamp,.18)} 48%,transparent 100%)`).join(','):'none');
   document.querySelector('meta[name=theme-color]').content=C.deep;R.colorScheme=lum(C.deep)<.2?'dark':'light';document.body.classList.toggle('cut',!!D.sys);document.body.classList.toggle('serif',S.face==='serif');
@@ -531,17 +528,15 @@ function listenBands(now){
 function hit(v){kick=v;beats++;if(sounding()){VZ.bon=Math.min(1,VZ.bon+.08*(law().up||1));VZ.burst=v}camV+=(.55+.9*v)*(.4+S.d[1]/110)}
 
 /* ---------- stage ---------- */
-const cv=$('cv'),x=cv.getContext('2d');let lite=0;let W=1,H=1,dpr=1,U=1,oy=0,tp=0,wl=0,T=0,rot=0,glowS=null,seen=true;
+const cv=$('cv'),x=cv.getContext('2d');let lite=0;let W=1,H=1,dpr=1,oy=0,tp=0,wl=0,T=0,rot=0,glowS=null,seen=true;
 
 function size(){const st=$('stage').getBoundingClientRect(),on=e=>e.offsetParent!==null&&e.offsetHeight>0;dpr=Math.min(devicePixelRatio||1,lite?1.4:2);W=Math.max(1,st.width);H=Math.max(1,st.height);seen=st.height>40&&getComputedStyle($('stage')).visibility!=='hidden';
   const h=$('hud'),l=$('srcs');tp=on(h)?h.offsetTop+h.offsetHeight+12:$('probe').offsetHeight+10;oy=on(l)?l.getBoundingClientRect().top-st.top-12:H-(document.body.classList.contains('rest')?H*.06:4);
-  wl=tp+(oy-tp)*(oy-tp>W?.82:.87);cv.width=W*dpr;cv.height=H*dpr;U=Math.max(20,Math.min(W*.62,(wl-tp)*.98));bgc=null;dirty=true}
+  wl=tp+(oy-tp)*(oy-tp>W?.82:.87);cv.width=W*dpr;cv.height=H*dpr;bgc=null;dirty=true}
 function ground(){bgc=document.createElement('canvas');bgc.width=Math.ceil(W/2);bgc.height=Math.ceil(H/2);const g=bgc.getContext('2d');g.scale(.5,.5);g.fillStyle=C.deep;g.fillRect(0,0,W,H);
   if(!PL.ok)for(const[a,b,z]of C.lamps){const R=z*2,X=a/100*W,Y=b/100*oy,q=g.createRadialGradient(X,Y,0,X,Y,R);q.addColorStop(0,alpha(C.lamp,.3));q.addColorStop(.48,alpha(C.lamp,.2));q.addColorStop(1,alpha(C.lamp,0));g.fillStyle=q;g.fillRect(X-R,Y-R,R*2,R*2)}}
 function glow(X,Y,R,a){if(!glowS){glowS=document.createElement('canvas');glowS.width=glowS.height=128;const g=glowS.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,alpha(C.lamp,.9));q.addColorStop(.4,alpha(C.lamp,.34));q.addColorStop(1,alpha(C.lamp,0));g.fillStyle=q;g.fillRect(0,0,128,128)}x.globalAlpha=clamp(a,0,1);x.drawImage(glowS,X-R,Y-R,R*2,R*2);x.globalAlpha=1}
-const P2={};const ln=(c,w)=>{x.strokeStyle=c;x.lineWidth=w},circ=(X,Y,r,f)=>{x.beginPath();x.arc(X,Y,Math.max(0,r),0,TAU);f?x.fill():x.stroke()};
-function mark(X,foot,w,h,c,edge){const f=FORMS[S.form]||FORMS.blaze,p=P2[S.form]=P2[S.form]||new Path2D(f[1]),gh=S.form==='ghost',a=x.globalAlpha;x.save();x.translate(X-w/2,foot-h);x.scale(w/30,h/90);x.fillStyle=c;if(gh)x.globalAlpha=a*.35;x.fill(p,'evenodd');x.restore();
-  if(gh||edge){x.globalAlpha=a;x.save();x.translate(X-w/2,foot-h);x.beginPath();ln(gh?c:C.deep,2);x.rect(0,0,w,h);if(gh)x.stroke();x.restore()}}
+const ln=(c,w)=>{x.strokeStyle=c;x.lineWidth=w},circ=(X,Y,r,f)=>{x.beginPath();x.arc(X,Y,Math.max(0,r),0,TAU);f?x.fill():x.stroke()};
 const dia=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(X,Y-r*1.3);x.lineTo(X+r,Y);x.lineTo(X,Y+r*1.3);x.lineTo(X-r,Y);x.fill()};
 const SG={};function seal(id,r,c1,c2,lw,live){const s=SG[id]=SG[id]||sigil(id),k=r/46;ln(c2,lw);circ(0,0,r);circ(0,0,s.r*k*(live?1+bass*.7:1));s.lines.forEach((l,i)=>{ln(live&&i%2?c2:c1,live?lw*(.7+B[(i*3)%NB]*3.2):lw);x.beginPath();x.moveTo((l[0][0]-50)*k,(l[0][1]-50)*k);x.lineTo((l[1][0]-50)*k,(l[1][1]-50)*k);x.stroke()});x.fillStyle=c1;circ((s.dot[0]-50)*k,(s.dot[1]-50)*k,4*k*(live?1+kick:1),1)}
 
@@ -841,7 +836,7 @@ void main(){vec2 p=(uv*2.-1.)*uK;vec4 c=texture(t,uv);float s=side(p),old=1.-smo
 const sh=(t,q)=>{const s=gl.createShader(t);gl.shaderSource(s,q);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s},prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={},c=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<c;i++){const k=gl.getActiveUniform(p,i).name;u[k]=gl.getUniformLocation(p,k)}return{p,u}};
 function init(){try{gl=cvs.getContext('webgl2',{alpha:true,antialias:false,depth:false,premultipliedAlpha:true,powerPreference:'high-performance'});if(!gl)return;P={o:prog(QV,only(OF.replace('if(uW>.004&&uFlat<.5)c=field','if(false)c=field'),0)),k:prog(QV,OC)};for(const k in PC)delete PC[k];rT=wT=mv=mb=null;
   quad=gl.createVertexArray();gl.bindVertexArray(quad);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);orbF={};for(const f of ref){f.w=0;f.t=f.b=null}etched.clear();ok=true}catch(e){console.warn('plate',e);ok=false}}
-const tex=(w,h,lin=true)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t};
+const tex=(w,h)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t};
 const plate=(f,w,h)=>{if(f.w===w&&f.h===h)return f;if(f.t)gl.deleteTexture(f.t);if(f.b)gl.deleteFramebuffer(f.b);f.w=w;f.h=h;f.t=tex(w,h);f.b=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f.b);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,f.t,0);return f};
 const lin=h=>rgb(h).map(v=>(v/255)**2.2),full1=h=>{const c=rgb(h),m=Math.max(...c,1);return c.map(v=>v/m)};
 /* ---- running a frame ---- */
@@ -902,16 +897,16 @@ $('byp').onclick=()=>{bypass=!bypass;$('byp').setAttribute('aria-pressed',bypass
 $('vol').oninput=e=>{S.vol=+e.target.value;tune();save()};$('keep').onchange=e=>{S.keep=e.target.checked;save()};$('motion').onchange=e=>{S.mv=S.motion=e.target.checked;save();calmT()};const calmT=()=>$('calmT').hidden=!calm.matches||S.mv!==undefined;calm.addEventListener?.('change',()=>{still=calm.matches;if(S.mv===undefined)S.motion=!still;refresh()});$('flat').onchange=e=>{S.fl=e.target.checked;save()};$('awake').onchange=e=>{S.awake=e.target.checked;save();S.awake?awake():lock?.release()};
 const DL=['spill','punch','spin','smear'];DL.forEach((k,i)=>$('d-'+k).oninput=e=>{S.d[i]=+e.target.value;save()});
 function clearStage(){dirty=true}
-function usePreset(p){snap();S.eq=[...p.eq];S.preset=p.name;if(!S.keep){S.dye=DYES[p.dye]?p.dye:'water';S.set={...p.set};S.scene=DRAW[p.scene]?p.scene:'Horn';S.form=FORMS[p.form]?p.form:'blaze';if(p.d)S.d=[...p.d];setLaw(lawOf(p));clearStage()}refresh()}
+function usePreset(p){snap();S.eq=[...p.eq];S.preset=p.name;if(!S.keep){S.dye=DYES[p.dye]?p.dye:'water';S.set={...p.set};S.scene=DRAW[p.scene]?p.scene:'Horn';if(p.d)S.d=[...p.d];setLaw(lawOf(p));clearStage()}refresh()}
 function refresh(){if(!DRAW[S.scene])S.scene='Horn';if(follow())render();dress();drawEq();tune();save();if(document.body.dataset.tab==='blend')drawLanes();$('vol').value=S.vol;$('keep').checked=S.keep;$('motion').checked=S.motion;calmT();drawCam();$('flat').checked=flat();$('awake').checked=S.awake;DL.forEach((k,i)=>$('d-'+k).value=S.d[i]);
-  document.querySelectorAll('#scenes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.scene));document.querySelectorAll('#forms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.form));$('f-black').setAttribute('aria-pressed',S.face!=='serif');$('f-serif').setAttribute('aria-pressed',S.face==='serif')}
+  document.querySelectorAll('#scenes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.scene));$('f-black').setAttribute('aria-pressed',S.face!=='serif');$('f-serif').setAttribute('aria-pressed',S.face==='serif')}
 const own=()=>{$('mesig').replaceChildren(sigSVG('name:'+(S.name||'walker')));dirty=true};
 $('nm').value=S.name;$('nm').oninput=e=>{S.name=e.target.value.trim();own();save()};
 $('scenes').append(...SCENES.map(([k,n])=>el('button',{textContent:n,'data-k':k,onclick(){snap();S.scene=k;S.preset='';clearStage();refresh()}})));
 $('dyes').append(...Object.entries(DYES).map(([k,d])=>{const s=el('span');s.append(...[d.ground,d.lamp||d.flame,d.flame,d.deed,d.relic].map(c=>{const i=el('i');i.style.background=c;return i}));return el('button',{className:'dye','data-k':k,onclick(){snap();S.dye=k;S.set={};refresh()}},s,d.n)}));
 $('cols').append(...TUNE.map(([k,n,t])=>el('label',{},el('span',{},el('b',{textContent:n}),el('small',{textContent:t})),el('input',{type:'color',id:'c-'+k,oninput(e){S.set={...S.set,[k]:e.target.value.toUpperCase()};dress();save()}}))));
 $('unset').onclick=()=>{snap();S.set={};refresh()};
-$('forms').append(...Object.entries(FORMS).map(([k,f])=>{const g=sv('svg',{viewBox:'-3 -3 36 96','aria-hidden':'true'}),p=sv('path',{d:f[1],'fill-rule':'evenodd'});if(k==='ghost'){p.setAttribute('fill-opacity',.35);p.setAttribute('stroke','var(--paint)');p.setAttribute('stroke-width',3)}g.append(p);return el('button',{'data-k':k,'aria-label':f[0],title:f[0],onclick(){snap();S.form=k;refresh()}},g,f[0])}));
+
 $('f-black').onclick=()=>{S.face='black';refresh();hudAt(true)};$('f-serif').onclick=()=>{S.face='serif';refresh();hudAt(true)};
 /* Glass pills: the sliding lens and the section pills, with the game's own behaviour */
 function lensTo(bar,b){if(!bar||!b)return;const l=bar.querySelector('.lens');if(!b.offsetWidth)return;const was=l.style.getPropertyValue('--x'),x=b.offsetLeft+'px';l.style.setProperty('--x',x);l.style.setProperty('--w',b.offsetWidth+'px');
@@ -969,13 +964,13 @@ $('pdel').onclick=()=>{const m=items.find(i=>i.kind==='preset'&&i.name===S.prese
 const keepLocal=()=>LS.set('sc.items',items);
 function put(it){items=[...items,{id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),...it}];keepLocal();render();navigator.storage?.persist?.()}
 function drop(id){items=items.filter(i=>i.id!==id);keepLocal();render()}
-$('psave').onclick=()=>{const n=$('pname').value.trim();if(!n){$('pname').focus();return toast('It needs a name')}const name=ownName(n);const was=items.find(i=>i.kind==='preset'&&i.name===name);if(was)items=items.filter(i=>i!==was);S.preset=name;$('pname').value='';$('pname').blur();lawsOwn[name]=lawN;LS.set('sc.laws',lawsOwn);save();put({kind:'preset',name,eq:[...S.eq],dye:S.dye,set:{...S.set},scene:S.scene,form:S.form,d:[...S.d]});toast(was?name+' holds what you have now':name+' is a court now')};
+$('psave').onclick=()=>{const n=$('pname').value.trim();if(!n){$('pname').focus();return toast('It needs a name')}const name=ownName(n);const was=items.find(i=>i.kind==='preset'&&i.name===name);if(was)items=items.filter(i=>i!==was);S.preset=name;$('pname').value='';$('pname').blur();lawsOwn[name]=lawN;LS.set('sc.laws',lawsOwn);save();put({kind:'preset',name,eq:[...S.eq],dye:S.dye,set:{...S.set},scene:S.scene,d:[...S.d]});toast(was?name+' holds what you have now':name+' is a court now')};
 $('pname').onkeydown=e=>{if(e.key==='Enter')$('psave').click()};
 $('lform').onsubmit=e=>{e.preventDefault();const u=amUrl($('lurl').value.trim());if(!u){toast('That needs to be a music.apple.com link');return}put({kind:'link',name:$('lname').value.trim()||'Untitled',url:u});$('lname').value=$('lurl').value='';toast('On the shelf')};
 
 /* Striddent keeps its save at this same address. Only the look is read, and nothing is written to it */
-const HX=/^#[0-9a-f]{6}$/i,lookOf=j=>{const l=j&&j.look;return l&&typeof l==='object'?{dye:DYES[l.dye]?l.dye:'water',set:Object.fromEntries(TUNE.map(([k])=>[k,l.set?.[k]]).filter(e=>HX.test(e[1]))),form:FORMS[l.form]?l.form:'blaze',face:l.face==='serif'?'serif':'black',name:String(l.name||'').slice(0,24)}:null};
-const wear=l=>{snap();S.dye=l.dye;S.set=l.set;S.form=l.form;S.face=l.face;if(l.name){S.name=l.name;$('nm').value=l.name}own();refresh()};
+const HX=/^#[0-9a-f]{6}$/i,lookOf=j=>{const l=j&&j.look;return l&&typeof l==='object'?{dye:DYES[l.dye]?l.dye:'water',set:Object.fromEntries(TUNE.map(([k])=>[k,l.set?.[k]]).filter(e=>HX.test(e[1]))),face:l.face==='serif'?'serif':'black',name:String(l.name||'').slice(0,24)}:null};
+const wear=l=>{snap();S.dye=l.dye;S.set=l.set;S.face=l.face;if(l.name){S.name=l.name;$('nm').value=l.name}own();refresh()};
 {const l=lookOf(LS.get('longwater.v1',null));$('fromS').hidden=!l}
 $('fromS').onclick=()=>{const l=lookOf(LS.get('longwater.v1',null));if(l)wear(l)};
 /* everything that leaves as text opens with what it is and its version. Raise FMT when the shape changes, and add a step to UP so older text still loads */
@@ -986,7 +981,7 @@ function readText(t){const i=t.search(/\{\s*["\u201c]/),k=t.lastIndexOf('}');if(
 /* one careful look at anything that arrives as text, whoever wrote it */
 function clean(i){const n=Number.isFinite,t=(v,m)=>typeof v==='string'&&v?v.slice(0,m):null;if(!i||typeof i!=='object')return null;const o={kind:i.kind,name:t(i.name,200)};if(!o.name)return null;
   if(i.kind==='link'){o.url=typeof i.url==='string'&&amUrl(i.url);return o.url?o:null}
-  if(i.kind==='preset'){if(!Array.isArray(i.eq)||i.eq.length!==10||!i.eq.every(n))return null;const l=lookOf({look:i});return{...o,eq:i.eq.map(v=>clamp(v,-12,12)),dye:l.dye,set:l.set,form:l.form,scene:SCENES.some(k=>k[0]===i.scene)?i.scene:'Horn',...(Array.isArray(i.d)&&i.d.length===4&&i.d.every(n)?{d:i.d.map(v=>clamp(v,0,100))}:{})}}
+  if(i.kind==='preset'){if(!Array.isArray(i.eq)||i.eq.length!==10||!i.eq.every(n))return null;const l=lookOf({look:i});return{...o,eq:i.eq.map(v=>clamp(v,-12,12)),dye:l.dye,set:l.set,scene:SCENES.some(k=>k[0]===i.scene)?i.scene:'Horn',...(Array.isArray(i.d)&&i.d.length===4&&i.d.every(n)?{d:i.d.map(v=>clamp(v,0,100))}:{})}}
   if(i.kind==='blend'){o.a=t(i.a,200);o.b=t(i.b,200);if(!o.a||!o.b||!i.s||!BANDS.every(b=>Array.isArray(i.s[b])&&i.s[b].length===2&&i.s[b].every(n)))return null;const p=played(i);return{...o,way:WAYS[i.way]?i.way:'long',size:n(i.size)?clamp(Math.round(i.size),0,4):2,s:fit(copyS(i.s)),lean:!!i.lean,slide:n(i.slide)?clamp(Math.round(i.slide),-4,4):0,...(p.path?{turn:toTurn(p.path),base:p.base,n:p.n}:{}),...(p.moves?.length?{moves:p.moves}:{})}}
   return null}
 /* a performance is the road the orb took: 97 places, each three digits of tip, of roll and of twist */
@@ -1249,9 +1244,9 @@ let strikesOn=false,bodyNew=false;const drawAsk=()=>{for(const[g,v]of[[$('askB')
 $('askB').onclick=e=>{const v=e.target.dataset?.v;if(v===undefined)return;S.baton=v;save();drawAsk()};$('askK').onclick=e=>{const v=e.target.dataset?.v;if(v===undefined)return;strikesOn=!!v;drawAsk();strikeNote()};
 const askCam=on=>{$('ask').hidden=!on;if(on){drawAsk();strikeNote()}$('ask').firstElementChild.scrollTop=0;if(on)$('askGo').focus({preventScroll:true});else $('cam').focus({preventScroll:true})};
 $('cam').onclick=()=>{if(eye)return camOff();$('askP').textContent=matchMedia('(pointer:coarse)').matches?"Stand the phone up facing you, an arm's length away, so both hands are free. Don't hold it.":'Sit back until the camera can see both your hands.';$('askN').textContent='';$('askL').hidden=!(S.hand||S.told);$('askT').textContent=S.hand?'Teach it my hand again':'Teach it my hand';askCam(true);
-  camMod=camMod||import('./cam/play.js?v=13').catch(e=>{camMod=null;throw e});camMod.then(async m=>{const kept=await m.isKept(),w=[];if(!kept)w.push('The first time, it fetches a hand tracker from this site, about 9 MB.');if(!S.hand&&!S.told)w.push('Then it learns your hand. Ten short moves, about a minute.');$('askN').textContent=w.join(' ')}).catch(()=>{$('askN').textContent='This part needs a connection the first time.'})};
+  camMod=camMod||import('./cam/play.js?v=14').catch(e=>{camMod=null;throw e});camMod.then(async m=>{const kept=await m.isKept(),w=[];if(!kept)w.push('The first time, it fetches a hand tracker from this site, about 9 MB.');if(!S.hand&&!S.told)w.push('Then it learns your hand. Ten short moves, about a minute.');$('askN').textContent=w.join(' ')}).catch(()=>{$('askN').textContent='This part needs a connection the first time.'})};
 $('askNo').onclick=()=>askCam(false);$('ask').onclick=e=>{if(e.target===$('ask'))askCam(false)};
-$('askGo').onclick=async()=>{askCam(false);try{const m=await(camMod||import('./cam/play.js?v=13'));if(eye||!document.body.classList.contains('hands'))return;
+$('askGo').onclick=async()=>{askCam(false);try{const m=await(camMod||import('./cam/play.js?v=14'));if(eye||!document.body.classList.contains('hands'))return;
   eye=m.start({me:S.hand,told:S.told,call:called,calling:callSay,phrases:PH,strikes:strikesOn,batonNow:()=>S.baton==='Right'?'Right':'Left',baton:S.baton==='Right'?'Right':'Left',ears:()=>({ac,out:volN}),heard(){session('play-and-record')},quiet(){strikesOn=false;if(!mic)session('playback')},learned(me){if(me)S.hand=me;S.told=true;save();toast(me?'I have your hand now. Thirteen numbers, and no picture':'I\'ll use the usual hand. You can teach me yours any time',5000);orb.focus({preventScroll:true});drawP()},app:isApp&&iOS,ios:iOS,turn,free,press,lift,hold,sure:sureOf,at:b=>X?stand(X,b,ac.currentTime):1+toy[b],fling:(v,dx,dy)=>{const n=Math.hypot(dx,dy);n>.02?fling(v,-dy/n,dx/n,.3):fling(v,0,1,.3)},
     now(){const d=X?X.A:live;return{lead:X?X.lead:'you',beat:d&&pulsed(d.e)?clamp(d.e.period/d.rate/d.pr,.35,.9):.6,touch:F.size>0,on:!!X,swells:PH.swells()}},
     /* opening a camera can nudge the sound on a phone, so make sure of it */
@@ -1346,7 +1341,7 @@ const roads=new WeakMap(),turned=(A,B)=>{let t=0;for(let i=0;i<9;i++)t+=A[i]*B[i
 function roadOf(c,u){let r=roads.get(c);if(!r){const N=480;r={p:[],d:[0],N};let M=null;for(let i=0;i<=N;i++){const v={};for(const b of BANDS)v[b]=share(b,i/N,c);const m=pose(v.low,v.mid,v.high);if(M)r.d.push(r.d[i-1]+turned(M,m));M=m;r.p.push(v)}roads.set(c,r)}
   const s=clamp(u,0,1)*r.d[r.N];let a=0,z=r.N;while(z-a>1){const k=a+z>>1;r.d[k]<=s?a=k:z=k}const f=clamp((s-r.d[a])/((r.d[z]-r.d[a])||1),0,1),o={};for(const b of BANDS)o[b]=r.p[a][b]+(r.p[z][b]-r.p[a][b])*f;return o}
 let paceW=0;
-let shadeC=null,shadeK='';function shade(R){const k=R+C.deep+(C.glow||C.bone);if(k!==shadeK){shadeK=k;shadeC=document.createElement('canvas');const n=shadeC.width=shadeC.height=Math.ceil(R*2),g=shadeC.getContext('2d');g.translate(R,R);const h=g.createRadialGradient(-R*.38,-R*.42,R*.1,0,0,R);h.addColorStop(0,alpha(C.glow||C.bone,.13));h.addColorStop(.45,alpha(C.deep,0));h.addColorStop(1,alpha(C.deep,.62));g.fillStyle=h;g.beginPath();g.arc(0,0,R,0,TAU);g.fill()}return shadeC}
+let shadeC=null,shadeK='';function shade(R){const k=R+C.deep+(C.glow||C.bone);if(k!==shadeK){shadeK=k;shadeC=document.createElement('canvas');shadeC.width=shadeC.height=Math.ceil(R*2),g=shadeC.getContext('2d');g.translate(R,R);const h=g.createRadialGradient(-R*.38,-R*.42,R*.1,0,0,R);h.addColorStop(0,alpha(C.glow||C.bone,.13));h.addColorStop(.45,alpha(C.deep,0));h.addColorStop(1,alpha(C.deep,.62));g.fillStyle=h;g.beginPath();g.arc(0,0,R,0,TAU);g.fill()}return shadeC}
 function handsS(dt){if(eye)lookIn(dt);const c=X,now=ac?ac.currentTime:0,st=$('stage').getBoundingClientRect(),box=e=>{const q=e.getBoundingClientRect();return{x:q.left-st.left,y:q.top-st.top,w:q.width,h:q.height}},mo=S.motion;if(c){bandsOf(c.A,wA);bandsOf(c.B,wB)}else{for(let i=0;i<NB;i++)wA[i]*=.9;if(live)bandsOf(live,wB)}
   /* where the body is: the three parts, plus whatever a fast hand has not yet committed */
   const v={};if(!toy.on&&(toy.low||toy.mid||toy.high)){const k=mo?Math.exp(-(performance.now()-toy.t)/260):0;for(const b of BANDS)toy[b]=k<.02?0:toy[b]*Math.exp(-dt*7)*(mo?1:0)}for(const b of BANDS)v[b]=c?stand(c,b,now):1+toy[b];for(const f of F.values())if(f.role==='turn'){v.low+=f.pl;v.mid+=f.pm}
@@ -1360,7 +1355,7 @@ function handsS(dt){if(eye)lookIn(dt);const c=X,now=ac?ac.currentTime:0,st=$('st
   const cl=eye?.calling();if(cl&&cl.to!=='up'&&!(c&&c.lead==='it')){ln(C.bone,5);x.beginPath();x.arc(cl.to==='new'?xb:xa,cl.to==='new'?yb:ya,r*1.2,-QT,-QT+TAU*cl.k);x.stroke()}
   const d=c?c.A:live;let one=0;if(d&&pulsed(d.e)){const L=4*d.e.period/d.rate,f=(((where(d)-barAt(d,0))/L)%1+1)%1,z=c&&c.u>=0&&P1>.5||!c;one=mo?Math.exp(-f*9):0;ring(z?xb:xa,z?yb:ya,r,.5*(1-f),.15+.6*f*f,C.bone)}if(c&&c.u<0&&c.T!==Infinity){const k=(c.T-now)/(2*pulseBar(c.A));if(k<1&&k>0)ring(xb,yb,r,1.1*k,1-k*.7,iB)}else if(c&&c.T===Infinity)ring(xb,yb,r,.1+.06*Math.sin(T*3),.8,iB);
   /* the body */
-  const q=box(orb),g=geo(),R=g.R,sk=depth('sink'),hu=depth('hush'),th=depth('throw'),cx=q.x+g.x,cy=q.y+g.y+R*.12*sk;const st3=u=>mo?u:Math.round(u*16)/16;let M3=pose(st3(vs.low),st3(vs.mid),st3(vs.high));
+  const q=box(orb),g=geo(),R=g.R,sk=depth('sink'),hu=depth('hush'),cx=q.x+g.x,cy=q.y+g.y+R*.12*sk;const st3=u=>mo?u:Math.round(u*16)/16;let M3=pose(st3(vs.low),st3(vs.mid),st3(vs.high));
   if(c&&mo){let o=0;for(const b of BANDS)if(c.off[b]&&!c.held[b])o=Math.max(o,Math.abs(v[b]-share(b,c.u,c)));if(o>.01){const a=Math.min(.075,o*.3);M3=mm(rv(Math.cos(T*4.2)*a,Math.sin(T*4.2)*a,0),M3)}}
   if(spin){const s=(performance.now()-spin.t)/900;if(s>=1||!mo)spin=null;else{const e=1-(1-s)**3,a=spin.a0+(TAU-spin.a0)*e;M3=mm(rv(spin.ax*a,spin.ay*a,0),M3)}}
   const cut=plateOrb(c,v,P,M3,cx,cy,R,sk,hu,oA,oB,mo,...own2,vs,P1,paceW);if(!cut)glow(cx,cy,R*(1.9+kick*.12),(.16+bass*.4)*(1-sk*.5));x.save();x.translate(cx,cy);if(!cut){
@@ -1409,10 +1404,10 @@ let wear2=['','','',''];function ownDyes(a,b){const w=wear2;if(w[0]!==a||w[2]!==
 const inkOf=c=>{let x=c,i=0;const to=lum(C.deep)<.2?'#FFFFFF':'#000000';while(con(x,C.deep)<4.5&&i++<24)x=mix(x,to,.07);return x};
 
 /* ---- the orb in plate ---- */
-const EQ=(()=>{const a=[-BACK[2],-BACK[5],1-BACK[8]],l=Math.hypot(...a);return a.map(v=>v/l)})(),wasV={low:0,mid:0,high:0},vel={low:0,mid:0,high:0};let velT=0,refKey='';const soft=(a,b,e)=>{const t=clamp((e-a)/(b-a),0,1);return t*t*(3-2*t)};
+const EQ=(()=>{const a=[-BACK[2],-BACK[5],1-BACK[8]],l=Math.hypot(...a);return a.map(v=>v/l)})(),wasV={low:0,mid:0,high:0},vel={low:0,mid:0,high:0};let velT=0,refKey='';
 function plateOrb(c,v,P,M3,cx,cy,R,sk,hu,oA,oB,mo,ca,cb,vs=v,P1=P,idle=0){if(!PL.ok)return false;
   /* what it mirrors: each side plays its own song, one a frame. With less motion it is a still picture */
-  if(mo){refN++;if(c&&(refN%2||refKey!=='run'))reflectOf(0,wA);if(!c||!(refN%2)||refKey!=='run')reflectOf(1,wB);if(refKey!=='run'&&!c)reflectOf(0,wB);refKey='run'}else{const k=lawN+S.scene+C.flame+C.lamp+S.form+lite;if(k!==refKey){refKey=k;const a=new Float32Array(NB).fill(.35);reflectOf(0,a);reflectOf(1,a)}}
+  if(mo){refN++;if(c&&(refN%2||refKey!=='run'))reflectOf(0,wA);if(!c||!(refN%2)||refKey!=='run')reflectOf(1,wB);if(refKey!=='run'&&!c)reflectOf(0,wB);refKey='run'}else{const k=lawN+S.scene+C.flame+C.lamp+lite;if(k!==refKey){refKey=k;const a=new Float32Array(NB).fill(.35);reflectOf(0,a);reflectOf(1,a)}}
   /* three things move the split and nothing else does: the blend, how fast it turns, and how far it is off its road */
   const t=performance.now(),d=clamp((t-velT)/1000,.008,.1),k=1-Math.exp(-d*15);velT=t;let sv={low:0,mid:0};if(spin){const s=clamp((t-spin.t)/900,0,1),w=(TAU-spin.a0)*3*(1-s)**2/.9/TURN;sv={low:-spin.ax*w,mid:spin.ay*w}}for(const b of BANDS){vel[b]+=(((vs[b]-wasV[b])/d+(sv[b]||0))-vel[b])*k;wasV[b]=vs[b]}
   const m=[0,0,0];if(mo){const lim=(a,z)=>{const l=Math.hypot(...a)||1,q=z*Math.tanh(l/z)/l;return a.map(u=>u*q)},a=lim([vel.mid*.042,vel.low*.042,vel.high*.05],.11);let b=[0,0,0];if(c&&c.lead!=='you'){const o=q=>v[q]-share(q,c.u,c),w=c.lead==='it'?.42:.2;b=lim([o('mid')*w,o('low')*w,o('high')*w*.8],.11);/* pushing against its own turn must widen the split, never cancel it */if(a[0]*b[0]+a[1]*b[1]+a[2]*b[2]<0)b=b.map(u=>-u)}for(let i=0;i<3;i++)m[i]=Math.abs(a[i]+b[i])<.0015?0:a[i]+b[i];/* while it leads, the split breathes even when nothing turns */if(idle>.01){const w=.010*idle*(.5-.5*Math.cos(T*1.15)),g=T*.21;m[0]+=Math.cos(g)*w;m[1]+=Math.sin(g)*w}}
