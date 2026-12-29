@@ -161,7 +161,7 @@ body.hands :is(#hud,#side,#low,#tabs,#veil,.sec,#wake){display:none!important}bo
 /* playing by camera: a way to turn it on in one corner of the orb, and what it sees of your hands in the other */
 #cam{grid-area:g;justify-self:start;align-self:end;z-index:1;flex-direction:column;gap:2px;width:66px;min-height:54px;height:54px;padding:5px 2px;font-size:13px;line-height:1.1;color:var(--bone)}#cam[aria-pressed=true]{border-color:var(--paint)}
 #eye{grid-area:g;justify-self:end;align-self:end;z-index:1;width:66px;height:84px;pointer-events:none;border:1px solid var(--line);border-radius:4px;background:var(--deep)}
-#ask{position:fixed;inset:0;z-index:13;background:color-mix(in srgb,var(--deep) 72%,transparent);display:grid;align-items:end}#ask>div{background:var(--deep);border-top:1px solid var(--line);padding:18px 22px calc(20px + var(--b));max-height:92%;overflow:auto;overscroll-behavior:contain}#ask>div>*{max-width:560px;margin-left:auto;margin-right:auto}#ask h2{margin-top:0;margin-bottom:8px}#ask p{margin-top:0;margin-bottom:10px}#ask p:empty{display:none}#ask dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin-top:0;margin-bottom:14px;font-size:16px;line-height:1.3}#ask dt{font-weight:700;color:var(--bone)}#ask dd{margin:0;color:var(--dim)}#ask .row{position:sticky;bottom:calc(-20px - var(--b));margin-top:0;padding:10px 0 calc(20px + var(--b));margin-bottom:calc(-20px - var(--b));background:var(--deep)}#ask .row button{flex:1;min-height:50px}
+#ask{position:fixed;inset:0;z-index:13;background:color-mix(in srgb,var(--deep) 72%,transparent);display:grid;align-items:end}#ask>div{background:var(--deep);border-top:1px solid var(--line);padding:18px 22px calc(20px + var(--b));max-height:92%;overflow:auto;overscroll-behavior:contain}#ask>div>*{max-width:560px;margin-left:auto;margin-right:auto}#ask h2{margin-top:0;margin-bottom:8px}#ask p{margin-top:0;margin-bottom:10px}#ask p:empty{display:none}#ask .pick{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;color:var(--bone)}#ask .pick .subnav{min-height:46px;margin:0}#ask .pick .subnav::after{display:none}#ask .pick button{flex:1}#ask dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin-top:0;margin-bottom:14px;font-size:16px;line-height:1.3}#ask dt{font-weight:700;color:var(--bone)}#ask dd{margin:0;color:var(--dim)}#ask .row{position:sticky;bottom:calc(-20px - var(--b));margin-top:0;padding:10px 0 calc(20px + var(--b));margin-bottom:calc(-20px - var(--b));background:var(--deep)}#ask .row button{flex:1;min-height:50px}
 @media(max-height:520px){#perf{max-width:none;grid-template:"a g b" minmax(0,1fr) "h g m" 72px "l g e" 46px/minmax(180px,26vw) minmax(0,1fr) minmax(180px,26vw);gap:8px 10px}.sg{height:100%;padding-top:0;justify-content:flex-end}#pM{gap:2px 6px;grid-template-columns:1fr 1fr}#pHint{font-size:14px;line-height:1.2;-webkit-line-clamp:4}#perf .lead button{font-size:14px}}@media(max-width:360px){#perf{grid-template-columns:96px minmax(0,1fr) 96px}#pHint{font-size:14px;line-height:1.25}.mv small{font-size:12px}}
 #toast{position:fixed;left:12px;right:12px;top:calc(10px + var(--t));max-width:560px;margin:auto;min-height:66px;display:grid;place-content:center;background:var(--bone);color:var(--deep);font-weight:700;padding:11px 18px;border-radius:4px;text-align:center;pointer-events:none;opacity:0;z-index:12}#toast.go{transition:opacity .09s}
 /* the header prints the scene's name too, so the two never share a frame */
@@ -213,8 +213,11 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
 <div id="ask" role="dialog" aria-modal="true" aria-labelledby="askH" hidden><div>
   <h2 id="askH">Play by camera</h2>
   <p id="askP"></p>
-  <p><b>The camera looks for your hands and nothing else.</b> The picture stays on this device. It is never kept, and it goes nowhere.</p>
+  <p><b id="askS">The camera looks for your hands and nothing else.</b> The picture stays on this device. It is never kept, and it goes nowhere.</p>
   <p id="askN"></p>
+  <p class="pick"><span id="askBl">Baton hand</span><span class="subnav glass" id="askB" role="group" aria-labelledby="askBl"><i class="lens" aria-hidden="true"></i><button data-v="Left">Left</button><button data-v="Right">Right</button></span></p>
+  <p class="pick"><span id="askKl">Strikes</span><span class="subnav glass" id="askK" role="group" aria-labelledby="askKl"><i class="lens" aria-hidden="true"></i><button data-v="">Off</button><button data-v="1">On</button></span></p>
+  <p id="askKn" class="dim"></p>
   <h3>The Cant</h3>
   <p>The signs the orb understands. Open plays, a fist holds, a pinch pins, a point calls.</p>
   <dl class="signs" id="signs"></dl>
@@ -314,7 +317,7 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
   <h3 data-n="Lettering">Lettering</h3>
   <div class="chips"><button id="f-black" style="font:600 21px/1 'Grenze Gotisch',serif">Blackletter</button><button id="f-serif" style="font:600 18px/1 Fraunces,serif">Fraunces</button></div>
   <h3 data-n="Backup">Backup</h3>
-  <p>Your courts, kept blends, shelf and look, as text. Songs are not included. This is version 17. This box also takes a blend or a court someone sent you, and a Striddent backup, of which only the look is read.</p>
+  <p>Your courts, kept blends, shelf and look, as text. Songs are not included. This is version 18. This box also takes a blend or a court someone sent you, and a Striddent backup, of which only the look is read.</p>
   <textarea id="pack" rows="3" aria-label="Backup" placeholder="Paste a backup, a blend or a court"></textarea>
   <div class="row"><button id="bcopy">Copy my backup</button><button id="bload">Load it</button></div>
 </div></section>
@@ -555,23 +558,25 @@ const BY={Horn:'Full Bore',Sextant:'Court of Masks',Seal:'Level',Water:'Court of
 /* the law goes with the look. Changing the scene changes the form and leaves the court's archetype and material alone */
 let lawN=LS.get('sc.law','');if(!LAWS[lawN])lawN=PRE.some(p=>p.name===S.preset&&p.scene===S.scene)?S.preset:BY[S.scene]||'Full Bore';const lawsOwn=LS.get('sc.laws',{});
 const law=()=>LAWS[lawN]||LAWS['Full Bore'],setLaw=n=>{lawN=LAWS[n]?n:'Full Bore';LS.set('sc.law',lawN)},lawOf=p=>LAWS[p.name]&&!p.id?p.name:lawsOwn[p.name]||BY[p.scene]||'Full Bore';
-const RN=64,RT=new Float32Array(RN*8),VAL=new Map(),VZ={now:null,name:'',at:0,tot:0,slow:0,run:0,bon:0,tgt:0,cross:0,orb:0,orbP:0,orbHi:false,f:0,s:0,was:null,hold:false},WV=new Float32Array(256),td=new Float32Array(1024);let wPk=.05,breath=0,cam=0,camV=0,cut=0;
+const RN=64,RT=new Float32Array(RN*8),VAL=new Map(),VZ={mk:0,roll:false,now:null,name:'',at:0,tot:0,slow:0,run:0,bon:0,tgt:0,cross:0,orb:0,orbP:0,orbHi:false,f:0,s:0,was:null,hold:false},WV=new Float32Array(256),td=new Float32Array(1024);let wPk=.05,breath=0,cam=0,camV=0,cut=0;
 function court(){let s=VAL.get(lawN);const L=law();if(!s){const f=()=>new Float32Array(RN);s={L,g:0,v:f(),p:f(),k:f(),ev:new Uint8Array(RN),hi:new Uint8Array(RN),h:f(),e:f(),c:f(),ch:f(),ed:f(),fl:0,hub:0,hubHi:0,qt:0,mo:[],fk:[]};VAL.set(lawN,s)}
   if(VZ.now!==s){s.g=0;s.fl=0;s.v.fill(0);s.k.fill(0);s.ev.fill(0);s.hi.fill(0);s.hubHi=0;s.mo=[];VZ.now=s;VZ.name=lawN}return s}
 const chase=(v,t,dt,up,dn)=>v+(t-v)*(1-Math.exp(-dt/(t>v?up:dn)));
+/* a mark from a kept path comes round */
+const flare=()=>{VZ.mk=1};
 /* what is sounding, or null when nothing is */
 const sounding=()=>src==='mic'?!!an:src==='ride'?counted:src==='blend'?!!live||!!X:playing;
 /* the crossing, read through the split: it rises as the two come apart, and peaks where they meet again */
 const crossT=()=>{const c=X;if(!c||c.u<0)return null;const P=clamp((c.p.high+c.p.mid+c.p.low)/3,0,1),open=Math.min(1,P/.08),split=open*(1-P)/.92;return P<.08?.35*open:.35+.65*(1-Math.min(1,split))};
 /* how much the sound is asking for: a little for being loud, a lot for being louder than it has been. So a song that is loud all through still has somewhere to rise from */
 function valence(dt){{const n=performance.now(),q=(n-VZ.at)/1000;VZ.at=n;if(q<.25)dt=Math.max(dt,q)}const s=court(),L=s.L,lock=flat(),hot=sounding(),ct=crossT(),e0=.40*bass+.36*mid+.24*tre;VZ.tot+=(e0-VZ.tot)*(1-Math.exp(-dt/.30));VZ.bon*=Math.exp(-dt/.5);if(hot){VZ.run+=dt;VZ.slow+=(VZ.tot-VZ.slow)*(1-Math.exp(-dt/(VZ.run>4?8:1.2)))}else VZ.run=0;
-  let t=!hot?0:ct!==null?ct:clamp(VZ.tot*.6+(VZ.tot-VZ.slow)*3,0,1)+(src==='mic'?0:VZ.bon);if(ct===null||L.up)t*=L.up||1;t=VZ.tgt=clamp(t,0,1);s.g=chase(s.g,t,dt,.12,L.dec||2.5);if(s.g<.0005)s.g=0;
+  let t=!hot?0:ct!==null?ct:clamp(VZ.tot*.6+(VZ.tot-VZ.slow)*3,0,1)+(src==='mic'?0:VZ.bon);if(ct===null||L.up)t*=L.up||1;t=VZ.tgt=clamp(t,0,1);const atk=VZ.roll?.06:.12;s.g=chase(s.g,t,dt,atk,L.dec||2.5);if(s.g<.0005)s.g=0;
   /* the crossing by itself, for the orb. It may never pass .85 */
-  VZ.cross=chase(VZ.cross,ct??0,dt,.12,2.5);VZ.orb=Math.min(.85,VZ.cross);
+  VZ.cross=chase(VZ.cross,ct??0,dt,atk,2.5);VZ.mk*=Math.exp(-dt/.45);if(VZ.mk<.004)VZ.mk=0;VZ.orb=Math.min(.85,VZ.cross+.25*VZ.mk);
   if(L.k===4){const r=t>s.fl?.24:.12,d=t-s.fl;s.fl=Math.abs(d)<=r*dt?t:s.fl+Math.sign(d)*r*dt}
   const n=L.n,pn=S.d[1]/70;let m=0;for(let i=0;i<n;i++){const a=i/n*NB,z=(i+1)/n*NB;let q=0,w=0;for(let j=Math.floor(a);j<z;j++){const k=Math.min(z,j+1)-Math.max(a,j);q+=B[j]*k;w+=k}s.e[i]=q/w;m+=s.e[i]/n}
   const cand=[];for(let i=0;i<n;i++){const j=L.a==='ra'?(i*7)%n:L.a==='tu'?(i*5)%n:i,e=s.e[j],b=clamp((e-m)*.9+(e-.42)*.30,-.15,.35),tv=hot?clamp(s.g+(s.g>.02?b:Math.max(0,b)),0,1):0;
-    s.v[i]=L.k===4?s.fl:chase(s.v[i],tv,dt,.12,L.dec||2.5);if(s.v[i]<.0005)s.v[i]=0;
+    s.v[i]=L.k===4?s.fl:chase(s.v[i],tv,dt,atk,L.dec||2.5);if(s.v[i]<.0005)s.v[i]=0;
     if(s.v[i]>=.75){s.hi[i]=1;if(!s.ev[i]&&L.k!==4)cand.push([e,i])}else{if(s.ev[i]){s.k[i]-=dt/.8;if(s.k[i]<=0){s.k[i]=0;s.ev[i]=0}}if(s.v[i]<.35&&s.hi[i]){s.hi[i]=0;if(!lock)s.p[i]=Math.min(1,s.p[i]+(L.pg||.2))}}
     if(s.ev[i]&&s.v[i]>=.75)s.k[i]=Math.min(1,s.k[i]+(S.motion?dt/.19:1));
     /* how far each one stands, and the cap that hangs over it */
@@ -1090,36 +1095,63 @@ async function goB(){if(mood)return;if(X){ride();return drawB()}const a=song(BL.
     const S1=copyS(BL.s);if(r.share&&n>1&&!BL.path)S1.low[0]=clamp(Math.round(S1.low[0]*n),1,n)/n;
     const bb=(eB.period*4/render/pr)||bar;let off;if(eB.bars.length){const z=Math.max(eB.first,eB.drop-Math.round(S1.low[0]*len/bb));off=beatAt(B,(eB.bars[0]||0)+z*4+BL.slide);if(off<0){off+=eB.period*4/render}}else off=0;
     for(const g of BANDS){A.g[g].gain.setValueAtTime(1,t);B.g[g].gain.setValueAtTime(0,t)}if(A!==wasLive){A.in.gain.setValueAtTime(0,t);A.in.gain.linearRampToValueAtTime(A.trim,t+.35)}if(you)T=Infinity;else cue(B,T,off);
-    live=A;X={A,B,T,len,n,off0:off,share:r.share,q:{high:0,mid:0,low:0},grab:{},mv:{},ev:[],path:BL.path,base:BL.base,moves:BL.moves||[],mi:0,last:t,u:-1,p:{high:0,mid:0,low:0},hand:{},held:{},off:{},used:false,trace:[],s:S1,way:BL.way,top:BL.path?null:picks[0]?.k,lead:BL.lead,wet:w.wet};playing=true;awake();clearInterval(bT);bT=setInterval(tickB,30);mood='';drawGo();title();say('Crossing by '+(BL.path?'your own hands':w.n)+'.');hands(true)}catch(x){console.warn(x);mood='';toast("I couldn't open one of those songs");ride();drawB()}}
+    live=A;X={A,B,T,len,n,off0:off,share:r.share,q:{high:0,mid:0,low:0},grab:{},mv:{},ev:[],path:BL.path,base:BL.base,moves:BL.moves||[],mi:0,last:t,u:-1,p:{high:0,mid:0,low:0},hand:{},held:{},off:{},used:false,trace:[],s:S1,way:BL.way,top:BL.path?null:picks[0]?.k,lead:BL.lead,wet:w.wet,u0:0,tu:-1e9,r:1,sp:1,cl:null,fz:false,sw:0,sv:0};playing=true;awake();clearInterval(bT);bT=setInterval(tickB,30);mood='';drawGo();title();say('Crossing by '+(BL.path?'your own hands':w.n)+'.');hands(true)}catch(x){console.warn(x);mood='';toast("I couldn't open one of those songs");ride();drawB()}}
 function setSrcB(){if(src!=='blend')setSrc('blend')}
 /* the four moves, and how deep each one is */
-const MV={hush:['Hush','squeeze'],throw:['Throw','spin hard'],catch:['Catch','add a finger'],sink:['Sink','press']},M={hush:{},throw:{},catch:{},sink:{}},depth=k=>M[k].on?M[k].v:X?.mv[k]||0;let CT=null,mute={low:1,mid:1,high:1};
+const MV={hush:['Hush','squeeze'],throw:['Throw','spin hard'],catch:['Catch','add a finger'],sink:['Sink','press']},M={hush:{},throw:{},catch:{},sink:{}},depth=k=>M[k].on?M[k].v:X?.mv[k]||0;let CT=null,relax=0,mute={low:1,mid:1,high:1};
 /* catch: hold a piece of the front song in the air. The song runs on underneath, so letting go lands where it would have been */
 function catchB(v){const now=ac?ac.currentTime:0;if(v>0&&!CT){const d=X?((X.p.high+X.p.mid+X.p.low)/3<.5||X.u<0?X.A:X.B):live;if(!d)return;const pos=where(d);let bar=4*d.e.period/d.rate,st;if(pulsed(d.e))st=Math.max(0,barAt(d,Math.floor((pos-barAt(d,0))/bar)));else{bar=2.4;st=Math.max(0,pos-.3)}
-    const n=ac.createBufferSource();n.buffer=d.buf;n.playbackRate.value=d.pr;n.loop=true;n.loopStart=st;n.loopEnd=st+bar;n.connect(d.in);n.start(now+.01,pos+.01*d.pr);d.main.gain.setTargetAtTime(0,now+.01,.003);CT={d,n,st,bar,L:bar,p:pos-st,t:now}}
+    const n=ac.createBufferSource();n.buffer=d.buf;n.playbackRate.value=d.pr;n.loop=true;n.loopStart=st;n.loopEnd=st+bar;const g=ac.createGain();n.connect(g);g.connect(d.in);d.main.gain.cancelScheduledValues(now);n.start(now+.01,pos+.01*d.pr);d.main.gain.setTargetAtTime(0,now+.01,.003);CT={d,n,g,st,bar,L:bar,p:pos-st,t:now}}
   else if(v>0){const want=v<.62?CT.bar:v<.76?CT.bar/2:v<.9?CT.bar/4:CT.bar/8;let p=CT.p+(now-CT.t)*CT.d.pr;while(p>=CT.L)p-=CT.L;if(want!==CT.L&&(want>CT.L||p<want-.05)){CT.n.loopEnd=CT.st+want;CT.p=p;CT.t=now;CT.L=want}}
+  else if(CT&&relax){/* over two beats the piece in the air thins out and the song comes up from under it */const z=now+relax,m=CT.d.main.gain;relax=0;m.cancelScheduledValues(now);m.setValueAtTime(0,now);m.linearRampToValueAtTime(1,z);CT.g.gain.setValueAtTime(1,now);CT.g.gain.linearRampToValueAtTime(0,z);CT.n.stop(z+.01);CT=null}
   else if(CT){CT.d.main.gain.setTargetAtTime(1,now,.003);CT.n.stop(now+.015);CT=null}}
+/* the Shape keeps its own time. Left alone it walks with the songs. A conducted beat re-times it, a raised hand holds it, a cue hurries it. The songs themselves are never re-timed */
+const uOf=(c,now)=>{if(!(now>=c.T))return(now-c.T)/c.len;const k=c.back;if(k){const f=(now-k.t)/k.d;if(f<1)return k.u*(1-ease3(f));return(now-k.t-k.d)*c.r/c.len}return c.u0+(now-Math.max(c.tu,c.T))*c.r/c.len};
+const stepOf=d=>d.e.period/d.rate/d.pr,pace=c=>{const n=ac.currentTime;if(n>=c.T&&!c.back){c.u0=uOf(c,n);c.tu=n}let q=1;if(c.cl){q=clamp((pulsed(c.A.e)?stepOf(c.A):.6)/c.cl.per,.5,2);const at=c.u0*c.n*4;if(n>=c.T)q*=1+clamp(Math.round(at)-at,-.5,.5)*.5}c.r=c.fz?0:q*c.sp;if(c.r!==1)c.bent=true};
+/* the next beat of whichever clock rules */
+function nextBeat(c,min=.05){const now=ac.currentTime,k=c.cl;if(k)return k.at+Math.ceil((now+min-k.at)/k.per)*k.per;const d=c.A;if(!pulsed(d.e))return now+min;let i=Math.floor((where(d)-beatAt(d,0))/(d.e.period/d.rate))-6;for(;;i++){const t=now+(beatAt(d,i)-where(d))/d.pr;if(t>=now+min)return t}}
+/* what the phrases and strikes may ask for. Each says whether it took */
+const LEAN=.12,PH={
+  clock(k){const c=X;if(!c)return;c.cl=k&&{per:k.per,at:ac.currentTime-(performance.now()/1000-k.at)};pace(c)},
+  cut(){const c=X;if(!c)return false;const t=nextBeat(c);if(c.cut&&c.cut<=t)return c.cut-ac.currentTime;if(!(ac.currentTime>c.T-.04)){c.T=t;cue(c.B,t,c.off0)}c.used=true;c.cut=t;return t-ac.currentTime},
+  /* time stands still for the crossing while both songs play on. Before it has begun, the beginning waits */
+  hold(on){const c=X;if(!c)return;if(on&&c.lead!=='you'&&ac.currentTime<c.T-.06&&c.T!==Infinity){c.T=Infinity;c.wait=true;halt1(c.B)}else if(!on&&c.wait){c.wait=false;if(c.T===Infinity){const t=nextOne(c.A);c.T=t;cue(c.B,t,c.off0)}}c.fz=on;pace(c)},
+  /* a side brought in. The new one comes early and the rest of the Shape closes up behind it. The old one takes the stage again, and the Shape goes round once more */
+  cue(to){const c=X,n=ac.currentTime,nm=d=>bits(d.t.name)[1];if(!c){if(to==='old'&&last5&&performance.now()-last5.t<1500&&PB.again.isConnected&&!PB.again.disabled){const a=nm(last5.x.A);PB.again.click();return a}return''}
+    c.used=true;if(to==='new'){if(c.T===Infinity||n<c.T-.04)letIn();c.sp=2;pace(c);return nm(c.B)}
+    c.cut=0;c.sp=1;const d=pulseBar(c.A)||2;if(n<c.T){if(c.T!==Infinity){c.T+=c.len;cue(c.B,c.T,c.off0);c.bent=true}}else if(c.lead==='you')c.ez={t:n,d,v:{...c.hand}};else{const u=Math.min(1,uOf(c,n));c.back={t:n,d,u};c.off={};c.bent=true}pace(c);return nm(c.A)},
+  /* how present the new song is, ahead of the Shape or behind it. Says which end it has run into */
+  swell(d){const c=X;if(!c||c.u<0)return'';const was=c.sw;c.sw=clamp(c.sw+d,-1,1);c.used=true;return c.sw>=.98&&was<.98?'hi':c.sw<=-.98&&was>-.98?'lo':''},
+  /* a mark in the kept path. Nothing shows now; it flares when the path is played back */
+  mark(){const c=X;if(!c||c.u<0||c.back)return false;c.ev.push({u:c.u,k:'mark',v:1});return true},
+  roll(on){VZ.roll=on},on:()=>!!X,swells:()=>!!X&&X.u>=0};
+const halt1=d=>{if(d.src){d.src.onended=null;try{d.src.stop()}catch{}}};
+/* a held or sent-back crossing outlasts the road it was planned on. The old song goes back whole bars, on a bar, so it never runs dry */
+function moreRoad(c,road,now){if(!c.bent||c.cut||c.T===Infinity||now<c.T||c.lead==='you'&&!c.fz&&!c.ez||now<(c.jp||0))return;const need=c.lead==='you'?6:(1-clamp(c.u,0,1))*c.len/clamp(c.r||1,.5,2)+(c.back?c.back.d:0)+.8;if(road>need)return;const d=c.A,p=pulsed(d.e),bar=p?4*d.e.period/d.rate:2,t=p?nextOne(d,.09):now+.09,at=where(d,t),n=Math.min(Math.floor(at/bar),Math.max(4,Math.ceil((need-road)*d.pr/bar)));if(n<1)return;cue(d,t,at-n*bar);c.jp=t+.05}
 function tickB(){const now=ac.currentTime,c=X;if(!c&&!live)return;
-  if(c){const dt=Math.min(.1,now-c.last);c.last=now;c.u=(now-c.T)/c.len;const u=c.u,you=c.lead==='you';
-    if(!you)while(c.mi<c.moves.length&&c.moves[c.mi].u<=u){const m=c.moves[c.mi++];c.mv[m.k]=m.v}
+  if(c?.back&&now>=c.back.t+c.back.d){c.u0=0;c.tu=c.back.t+c.back.d;c.back=null;c.trace=[];c.ev=[];c.mi=0;c.mv={}}
+  if(c){const dt=Math.min(.1,now-c.last);c.last=now;c.u=uOf(c,now);const u=c.u,you=c.lead==='you';
+    if(!you)while(c.mi<c.moves.length&&c.moves[c.mi].u<=u&&!c.back){const m=c.moves[c.mi++];if(m.k==='mark')flare();else c.mv[m.k]=m.v}
+    if(c.ez){if(!you)c.ez=null;else{const f=(now-c.ez.t)/c.ez.d;for(const b of BANDS)if(!c.held[b])c.hand[b]=(c.ez.v[b]||0)*(1-ease3(f));if(f>=1)c.ez=null}}
+    c.sv+=(c.sw-c.sv)*(1-Math.exp(-dt/.07))
     for(const b of BANDS){const v=stand(c,b,now);c.q[b]=v;c.p[b]=u<0?0:v}}
   /* hush: the floor goes first, then the voice, then everything */
-  const h=depth('hush');mute={low:h>.02?0:1,mid:h>.72?0:1,high:h>.92?0:1};for(const b of BANDS){const k=mute[b]===mute['_'+b]?.018:.006,p=c?c.p[b]:1;if(c)c.A.g[b].gain.setTargetAtTime(Math.cos(p*Math.PI/2)*mute[b],now,k);(c?c.B:live).g[b].gain.setTargetAtTime(Math.sin(p*Math.PI/2)*mute[b],now,k)}
+  const h=depth('hush');mute={low:h>.02?0:1,mid:h>.72?0:1,high:h>.92?0:1};/* the Swell bears on the new song alone, and lets go of it as it takes the stage */const sw=c&&c.sv?c.sv*(1-ease3(((c.p.high+c.p.mid+c.p.low)/3-.7)/.3)):0,pres=p=>sw>0?p+(1-p)*sw:p*(1+sw);for(const b of BANDS){const k=mute[b]===mute['_'+b]?.018:.006,p=c?c.p[b]:1;if(c)c.A.g[b].gain.setTargetAtTime(Math.cos(p*Math.PI/2)*mute[b],now,k);(c?c.B:live).g[b].gain.setTargetAtTime(Math.sin((sw&&c.u>=0?pres(p):p)*Math.PI/2)*mute[b],now,k)}
   const th=depth('throw'),front=c?c.A:live;front.send.gain.setTargetAtTime(Math.max(th*.95,c?.wet?clamp(c.p.mid*1.3,0,1)*.8+clamp(c.u,0,1)*.2:0),now,.02);
   sinkF.frequency.setTargetAtTime(20000*Math.pow(.011,depth('sink')),now,M.sink.on?.07:.12);catchB(depth('catch'));
-  if(!c)return;const u=c.u;if(u>=0&&(!c.trace.length||u-c.trace.at(-1).u>.004))c.trace.push({u,...c.p});
-  const road=(c.A.buf.duration-where(c.A))/c.A.pr;if(c.T===Infinity&&road<Math.max(5,c.len*.35)){letIn();toast(c.A.t.name+' is running out of road, so I let the new one in')}
-  if(c.cut&&now>=c.cut-.012){for(const b of BANDS)c.p[b]=1;c.trace.push({u:Math.max(u,.02),high:1,mid:1,low:1});return endB()}
+  if(!c)return;const u=c.u;if(u>=0&&!c.back&&(!c.trace.length||u-c.trace.at(-1).u>.004))c.trace.push({u,...c.p});
+  const road=(c.A.buf.duration-where(c.A))/c.A.pr;moreRoad(c,road,now);if(c.T===Infinity&&road<Math.max(5,c.len*.35)){letIn();toast(c.A.t.name+' is running out of road, so I let the new one in')}
+  if(c.cut&&now>=c.cut-.036){for(const b of BANDS)c.p[b]=1;c.trace.push({u:Math.max(u,.02),high:1,mid:1,low:1});return endB()}
   const held=BANDS.some(b=>c.held[b]);if((c.lead==='you'?u>=0&&!held&&BANDS.every(b=>c.p[b]>.985):u>=1&&!held&&(BANDS.every(b=>c.p[b]>.985)||u>1+5/c.len))||road<.25)endB()}
 /* tap the new one to let it in on the next one; tap the old one to send it off */
 function letIn(){const c=X;if(!c||ac.currentTime>c.T-.04)return;const t=c.share?nextOne(c.A):ac.currentTime+.05;if(t<c.T-.04){c.T=t;cue(c.B,t,c.off0);c.used=true}}
 function sendOff(){const c=X;if(!c)return;const wait=ac.currentTime<c.T;if(wait)letIn();c.used=true;c.cut=wait?c.T:c.share?nextOne(c.A):ac.currentTime+.03}
-function endB(){const x=X,now=ac.currentTime;if(CT?.d===x.A)catchB(0);for(const b of BANDS)x.A.g[b].gain.setTargetAtTime(0,now,x.cut?.004:.03);x.A.send.gain.setTargetAtTime(0,now+.1,.2);halt(x.A,now+(x.cut?.05:.6));live=x.B;X=null;last5={x,a:x.A.t.name,b:x.B.t.name};
+function endB(){const x=X,now=Math.max(ac.currentTime,x.cut||0);if(CT?.d===x.A)catchB(0);if(x.cut)for(const b of BANDS)x.B.g[b].gain.setTargetAtTime(mute[b],now,.004);for(const b of BANDS)x.A.g[b].gain.setTargetAtTime(0,now,x.cut?.004:.03);x.A.send.gain.setTargetAtTime(0,now+.1,.2);halt(x.A,now+(x.cut?.05:.6));live=x.B;X=null;VZ.roll=false;last5={x,a:x.A.t.name,b:x.B.t.name,t:performance.now()};
   $('after').hidden=false;$('kHands').hidden=!x.used&&!x.ev.length;$('kOn').textContent='Carry on from '+x.B.t.name;verdicts(true);title();say(`${x.B.t.name} has the stage.`);drawGo();drawP()}
 let last5=null;
 /* read a performance back as a shape, wobbles and all */
 function asShape(x){const m=Math.max(x.trace.at(-1)?.u||1,.01),s={},path={},T=x.trace;for(const b of BANDS){const at=v=>{let u=0;for(const t of T)if(t[b]<v)u=t.u;return u/m};s[b]=[at(.5),Math.max(.04,(at(.9)-at(.1))*1.25)];let j=0;path[b]=[...Array(97)].map((_,i)=>{const u=i/96*m;while(j<T.length-2&&T[j+1].u<u)j++;const p=T[j],n=T[j+1]||p,f=n.u>p.u?clamp((u-p.u)/(n.u-p.u),0,1):0;return+(p[b]+(n[b]-p[b])*f).toFixed(3)})}
-  fit(s);return{s,path,base:copyS(s),n:Math.max(1,Math.round(x.n*m)),moves:[...x.moves.slice(0,x.lead==='you'?0:x.mi),...x.ev].map(e=>({u:+(e.u/m).toFixed(4),k:e.k,v:+e.v.toFixed(2)})).sort((a,b)=>a.u-b.u)}}
+  fit(s);return{s,path,base:copyS(s),n:Math.max(1,Math.round(x.n*m)),moves:[...x.moves.slice(0,x.lead==='you'?0:x.mi),...x.ev].map(e=>({u:+(e.k==='mark'?Math.round(e.u/m*96)/96:e.u/m).toFixed(4),k:e.k,v:+e.v.toFixed(2)})).sort((a,b)=>a.u-b.u)}}
 /* ---- hands ---- */
 const LEAD={you:'The orb goes where your hand takes it and stays there. I only keep the two in step and in key.',us:'The orb leans toward the shape. Turn it and it is yours; let go and it drifts back. A flick carries on a little first.',it:'The orb turns itself along the shape, with any moves you kept. The line keeps an even pace from one song to the other, and the three pointers say where each part is. Grab it and it pushes back.'};
 /* ---- the orb: one body, three ways to turn it. Tip is the floor, roll is the voice, twist is the air ---- */
@@ -1127,15 +1159,16 @@ const orb=$('orb'),TURN=1.396,QT=Math.PI/2,geo=()=>{const w=orb.clientWidth,h=or
 /* a push that fades back to the plan with no swing past it, and the give of a body that would rather keep turning */
 const sway=(o,t)=>(o.v+(o.w+o.k*o.v)*t)*Math.exp(-o.k*t),give=z=>.22*Math.tanh(z*1.5);
 /* where one axis stands now: 0 is the old song, 1 is the new one */
-function stand(c,b,now){if(c.lead==='you')return c.hand[b]??0;const pl=share(b,(now-c.T)/c.len,c),g=c.grab[b],o=c.off[b];if(g)return clamp(pl+give(g.d-(pl-g.p)),0,1);if(c.held[b])return c.hand[b];if(!o)return pl;const t=Math.max(0,now-o.t),z=sway(o,t);if(t>.5&&Math.abs(z)<.004){delete c.off[b];return pl}return clamp(pl+z,0,1)}
+const plan=(c,b,now)=>{const u=uOf(c,now),p=share(b,u,c);return c.lead==='us'&&c.sv?clamp(p+LEAN*c.sv*4*clamp(u,0,1)*(1-clamp(u,0,1)),0,1):p};
+function stand(c,b,now){if(c.lead==='you')return c.hand[b]??0;const pl=plan(c,b,now),g=c.grab[b],o=c.off[b];if(g)return clamp(pl+give(g.d-(pl-g.p)),0,1);if(c.held[b])return c.hand[b];if(!o)return pl;const t=Math.max(0,now-o.t),z=sway(o,t);if(t>.5&&Math.abs(z)<.004){delete c.off[b];return pl}return clamp(pl+z,0,1)}
 const toy={low:0,mid:0,high:0,t:0,on:false};
 /* a hand on one axis, and the hand coming off it. w is how fast it was going */
 function turn(b,dv){const c=X;if(!c){toy[b]=clamp(toy[b]+dv,-.45,.45);toy.on=true;return}const now=ac.currentTime;
-  if(c.lead==='it'){let g=c.grab[b];if(!g){const pl=share(b,(now-c.T)/c.len,c),z=clamp((stand(c,b,now)-pl)/.22,-.98,.98);g=c.grab[b]={d:Math.atanh(z)/1.5,p:pl}}g.d+=dv;c.held[b]=true;if(dv)c.used=true;return}
+  if(c.lead==='it'){let g=c.grab[b];if(!g){const pl=share(b,uOf(c,now),c),z=clamp((stand(c,b,now)-pl)/.22,-.98,.98);g=c.grab[b]={d:Math.atanh(z)/1.5,p:pl}}g.d+=dv;c.held[b]=true;if(dv)c.used=true;return}
   if(!c.held[b]){c.hand[b]=stand(c,b,now);c.held[b]=true;delete c.off[b]}c.hand[b]=clamp(c.hand[b]+dv,0,1);c.used=true}
-function free(b,w=0){const c=X;if(!c){toy.on=false;toy.t=performance.now();return}if(!c.held[b])return;const now=ac.currentTime,v=stand(c,b,now);c.held[b]=false;if(c.lead==='you')return;delete c.grab[b];const pl=share(b,(now-c.T)/c.len,c);c.off[b]=c.lead==='it'?{t:now,v:v-pl,w:0,k:3.2}:{t:now,v:v-pl,w:clamp(w,-4,4),k:1.4}}
+function free(b,w=0,slow){const c=X;if(!c){toy.on=false;toy.t=performance.now();return}if(!c.held[b])return;const now=ac.currentTime,v=stand(c,b,now);c.held[b]=false;if(c.lead==='you')return;delete c.grab[b];const pl=plan(c,b,now);c.off[b]=c.lead==='it'?{t:now,v:v-pl,w:0,k:slow?2.37/beatOf():3.2}:{t:now,v:v-pl,w:clamp(w,-4,4),k:1.4}}
 /* four moves. depth 0..1. quiet: not written down until it is sure */
-const pad={},press=(k,v,quiet)=>{const m=M[k];if(!live||X&&X.lead==='it')return;m.on=true;m.v=v;pad[k].classList.add('on');pad[k].style.setProperty('--d',v);if(!quiet&&X&&X.u>=0&&(m.last===undefined||Math.abs(m.last-v)>.05)){m.last=v;X.ev.push({u:X.u,k,v})}},lift=k=>{const m=M[k];if(!m.on)return;m.on=false;pad[k].classList.remove('on');pad[k].style.setProperty('--d',0);if(X&&X.u>=0&&m.last!==undefined)X.ev.push({u:X.u,k,v:0});m.last=undefined};
+const pad={},press=(k,v,quiet)=>{const m=M[k];if(!live||X&&X.lead==='it')return;m.on=true;m.v=v;pad[k].classList.add('on');pad[k].style.setProperty('--d',v);if(!quiet&&X&&X.u>=0&&(m.last===undefined||Math.abs(m.last-v)>.05)){m.last=v;X.ev.push({u:X.u,k,v})}},lift=(k,slow)=>{const m=M[k];if(!m.on)return;if(k==='catch')relax=slow?2*beatOf():0;m.on=false;pad[k].classList.remove('on');pad[k].style.setProperty('--d',0);if(X&&X.u>=0&&m.last!==undefined)X.ev.push({u:X.u,k,v:0});m.last=undefined};
 for(const k in MV)$('pM').append(pad[k]=el('span',{className:'mv'},el('b',{textContent:MV[k][0]}),el('small')));
 /* a hard spin: it goes round once and comes back to where it was, and the sound goes into echo for a beat */
 let spin=null,thrown=0;function fling(v,ax,ay,a0){const d=X?X.A:live;if(!d||X?.lead==='it')return;press('throw',v);spin={t:performance.now(),ax,ay,a0};clearTimeout(thrown);thrown=setTimeout(()=>lift('throw'),clamp((d.e.period||.5)/d.rate/d.pr,.35,.8)*1000)}
@@ -1207,14 +1240,20 @@ let lnKey='';const lnG=$('lnE').getContext('2d');function drawLearn(){const l=ey
 $('lnO').onclick=()=>eye?.skip();$('lnX').onclick=()=>eye?.quit();$('askT').onclick=()=>{S.hand=null;S.told=false;save();$('askGo').click()};
 let eye=null,eyeStay=false,camMod=null;const AIR={hush:'wait, press',throw:'pull back',catch:'make a fist',sink:'push in'},eyeG=$('eye').getContext('2d'),isApp=document.documentElement.classList.contains('installed'),iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
 function drawCam(){$('eye').hidden=!eye;const t=eye?'Turn off':'Camera';if($('camS').textContent!==t){$('camS').textContent=t}$('cam').setAttribute('aria-pressed',!!eye);$('cam').setAttribute('aria-label',eye?'Turn the camera off':'Play by camera');for(const k in MV){const s=pad[k].children[1],w=eye?AIR[k]:matchMedia('(pointer:coarse)').matches?MV[k][1]:'hold '+MV[k][0][0];if(s.textContent!==w)s.textContent=w}}
-function camOff(why){const e=eye;eye=null;e?.stop();drawCam();pad.hush.classList.remove('rdy');$('learn').hidden=true;if(why)toast(why,8000);if(document.body.classList.contains('hands'))drawP()}
-const askCam=on=>{$('ask').hidden=!on;$('ask').firstElementChild.scrollTop=0;if(on)$('askGo').focus({preventScroll:true});else $('cam').focus({preventScroll:true})};
+function camOff(why){const e=eye;eye=null;e?.stop();if(e&&strikesOn&&!mic)session('playback');drawCam();pad.hush.classList.remove('rdy');$('learn').hidden=true;if(why)toast(why,8000);if(document.body.classList.contains('hands'))drawP()}
+/* strikes are asked for afresh each time the page is opened. The baton hand is remembered */
+let strikesOn=false,bodyNew=false;const drawAsk=()=>{for(const[g,v]of[[$('askB'),S.baton==='Right'?'Right':'Left'],[$('askK'),strikesOn?'1':'']]){for(const b of g.querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.v===v);lensTo(g,cur(g))}
+  $('askS').textContent=strikesOn?'The camera looks for your hands and where they land on you, and nothing else.':'The camera looks for your hands and nothing else.';
+  $('askKn').textContent=strikesOn?'Slaps on your lap or chest, and claps. For these the microphone listens too. The sound is never recorded or sent. Play the music through headphones or a speaker away from this device, or it will drown the slaps.'+(bodyNew?' The first time, it fetches about 5 MB more.':''):''},
+  strikeNote=()=>camMod?.then(async m=>{const n=!await m.bodyKept();if(n!==bodyNew){bodyNew=n;drawAsk()}}).catch(()=>{});
+$('askB').onclick=e=>{const v=e.target.dataset?.v;if(v===undefined)return;S.baton=v;save();drawAsk()};$('askK').onclick=e=>{const v=e.target.dataset?.v;if(v===undefined)return;strikesOn=!!v;drawAsk();strikeNote()};
+const askCam=on=>{$('ask').hidden=!on;if(on){drawAsk();strikeNote()}$('ask').firstElementChild.scrollTop=0;if(on)$('askGo').focus({preventScroll:true});else $('cam').focus({preventScroll:true})};
 $('cam').onclick=()=>{if(eye)return camOff();$('askP').textContent=matchMedia('(pointer:coarse)').matches?"Stand the phone up facing you, an arm's length away, so both hands are free. Don't hold it.":'Sit back until the camera can see both your hands.';$('askN').textContent='';$('askL').hidden=!(S.hand||S.told);$('askT').textContent=S.hand?'Teach it my hand again':'Teach it my hand';askCam(true);
-  camMod=camMod||import('./cam/play.js?v=12').catch(e=>{camMod=null;throw e});camMod.then(async m=>{const kept=await m.isKept(),w=[];if(!kept)w.push('The first time, it fetches a hand tracker from this site, about 9 MB.');if(!S.hand&&!S.told)w.push('Then it learns your hand. Ten short moves, about a minute.');$('askN').textContent=w.join(' ')}).catch(()=>{$('askN').textContent='This part needs a connection the first time.'})};
+  camMod=camMod||import('./cam/play.js?v=13').catch(e=>{camMod=null;throw e});camMod.then(async m=>{const kept=await m.isKept(),w=[];if(!kept)w.push('The first time, it fetches a hand tracker from this site, about 9 MB.');if(!S.hand&&!S.told)w.push('Then it learns your hand. Ten short moves, about a minute.');$('askN').textContent=w.join(' ')}).catch(()=>{$('askN').textContent='This part needs a connection the first time.'})};
 $('askNo').onclick=()=>askCam(false);$('ask').onclick=e=>{if(e.target===$('ask'))askCam(false)};
-$('askGo').onclick=async()=>{askCam(false);try{const m=await(camMod||import('./cam/play.js?v=12'));if(eye||!document.body.classList.contains('hands'))return;
-  eye=m.start({me:S.hand,told:S.told,call:called,calling:callSay,learned(me){if(me)S.hand=me;S.told=true;save();toast(me?'I have your hand now. Thirteen numbers, and no picture':'I\'ll use the usual hand. You can teach me yours any time',5000);orb.focus({preventScroll:true});drawP()},app:isApp&&iOS,ios:iOS,turn,free,press,lift,hold,sure:sureOf,at:b=>X?stand(X,b,ac.currentTime):1+toy[b],fling:(v,dx,dy)=>{const n=Math.hypot(dx,dy);n>.02?fling(v,-dy/n,dx/n,.3):fling(v,0,1,.3)},
-    now(){const d=X?X.A:live;return{lead:X?X.lead:'you',beat:d&&pulsed(d.e)?clamp(d.e.period/d.rate/d.pr,.35,.9):.6,touch:F.size>0}},
+$('askGo').onclick=async()=>{askCam(false);try{const m=await(camMod||import('./cam/play.js?v=13'));if(eye||!document.body.classList.contains('hands'))return;
+  eye=m.start({me:S.hand,told:S.told,call:called,calling:callSay,phrases:PH,strikes:strikesOn,batonNow:()=>S.baton==='Right'?'Right':'Left',baton:S.baton==='Right'?'Right':'Left',ears:()=>({ac,out:volN}),heard(){session('play-and-record')},quiet(){strikesOn=false;if(!mic)session('playback')},learned(me){if(me)S.hand=me;S.told=true;save();toast(me?'I have your hand now. Thirteen numbers, and no picture':'I\'ll use the usual hand. You can teach me yours any time',5000);orb.focus({preventScroll:true});drawP()},app:isApp&&iOS,ios:iOS,turn,free,press,lift,hold,sure:sureOf,at:b=>X?stand(X,b,ac.currentTime):1+toy[b],fling:(v,dx,dy)=>{const n=Math.hypot(dx,dy);n>.02?fling(v,-dy/n,dx/n,.3):fling(v,0,1,.3)},
+    now(){const d=X?X.A:live;return{lead:X?X.lead:'you',beat:d&&pulsed(d.e)?clamp(d.e.period/d.rate/d.pr,.35,.9):.6,touch:F.size>0,on:!!X,swells:PH.swells()}},
     /* opening a camera can nudge the sound on a phone, so make sure of it */
     opened(){if(!mic)session('playback');if(ac&&ac.state!=='running')ac.resume()},off:w=>camOff(w)});drawCam();drawP()}catch(e){console.warn(e);toast("I couldn't load the camera part. It needs a connection the first time",6000)}};
 const beatOf=()=>{const k=X?X.A:live;return k&&pulsed(k.e)?clamp(k.e.period/k.rate/k.pr,.35,.9):.6};
@@ -1226,9 +1265,9 @@ let nx='';function carry(){const i=q.findIndex(t=>t.id===live.t.id),o=[...q.slic
 PB.next.onclick=async()=>{if(!live||X||mood||nx)return;const b=carry();if(!b)return;nx=b.name;drawP();await readB();if(live&&rel&&BL.b===b.id)await goB();else if(live)toast("I couldn't listen to "+b.name);nx='';if(document.body.classList.contains('hands'))drawP()};
 const TELL=matchMedia('(pointer:coarse)').matches?'Up is Floor, across is Voice, two fingers twist Air.':'Up is Floor, across is Voice, Shift and arrows twist Air.',SAY={hush:'Hush. Tighter takes the voice, then all of it.',throw:'Thrown.',catch:'Caught. Slide up for shorter.',sink:'Under. Pull down to go deeper.'};
 let hintT='';function drawP(){const c=X,A=c?c.A.t.name:last5?.a||'',Bn=c?c.B.t.name:live?.t.name||'',[sA,sB]=twoOf(A,Bn);for(const[i,n,t]of[['pA',A,c?c.cut?'leaving':'tap to send off':'gone'],['pB',Bn,c?c.T===Infinity?'tap to let in':c.u<0?'coming':'in':'has the stage']]){const e=$(i),b=e.children[0],m=e.children[1],all=n+'. '+t;showName(b,i==='pA'?sA:sB,2);if(m.textContent!==t)m.textContent=t;if(e.getAttribute('aria-label')!==all)e.setAttribute('aria-label',all)}
-  const l=BL.lead,h0=!c?nx?`Getting ${bits(nx)[1].length<19?bits(nx)[1]:'the next one'} ready. Keep playing.`:'That was yours. The moves still work.':c.lead==='it'?'I have it. Grab it and it pushes back.':c.T===Infinity?BANDS.some(b=>c.q[b]>.03)?'It will come in turned like this.':`Tap ${sB.length<19?sB:'its sigil'} when you want it.`:c.u<0?'Here it comes.':c.lead==='you'?eye?eye.air()?'Up is Floor, across is Voice, lean your hand for Air.':'Up is Floor, across is Voice. I see too slowly for Air here, so twist it by touch.':TELL:BANDS.some(b=>c.held[b])?'Yours.':'Turn it and it is yours.',ho=Object.keys(M).find(k=>M[k].on),h=eye?.line(ho)||ho&&SAY[ho]||h0;if(h!==hintT)$('pHint').textContent=hintT=h;
+  const l=BL.lead,h0=!c?nx?`Getting ${bits(nx)[1].length<19?bits(nx)[1]:'the next one'} ready. Keep playing.`:'That was yours. The moves still work.':c.lead==='it'?'I have it. Grab it and it pushes back.':c.T===Infinity?BANDS.some(b=>c.q[b]>.03)?'It will come in turned like this.':`Tap ${sB.length<19?sB:'its sigil'} when you want it.`:c.u<0?'Here it comes.':c.lead==='you'?eye?eye.air()?'Up is Floor, across is Voice, lean your hand for Air.':'Up is Floor, across is Voice. I see too slowly for Air here, so twist it by touch.':TELL:BANDS.some(b=>c.held[b])?'Yours.':'Turn it and it is yours.',ho=Object.keys(M).find(k=>M[k].on),h=eye?.line(ho)||ho&&SAY[ho]||h0;if(h!==hintT){const e=$('pHint');e.textContent=hintT=h;e.style.fontSize='';for(let f=15;f>10&&e.scrollHeight>e.clientHeight+1;f--)e.style.fontSize=f+'px'}
   PB.again.disabled=PB.next.disabled=!!nx;rowTo(c?'on':'off');$('perf').classList.toggle('it',l==='it');$('bBack').hidden=!(c||live&&src==='blend')}
-for(const g of document.querySelectorAll('.lead'))g.onclick=e=>{const l=e.target.dataset?.lead;if(!l)return;const c=X;letAll();BL.lead=l;keepB();if(c){for(const b of BANDS)c.q[b]=stand(c,b,ac.currentTime);if(l==='you')for(const b of BANDS)c.hand[b]=c.q[b];else if(c.lead==='you'){for(const b of BANDS)c.off[b]={t:ac.currentTime,v:c.q[b]-share(b,c.u,c),w:0,k:1.4};c.lead=l;if(c.T===Infinity){const t=nextOne(c.A,2);c.T=t;cue(c.B,t,c.off0)}}if(l==='it')for(const k in M)lift(k);c.lead=l;c.used=c.used||l==='you'}drawLead();drawP()};
+for(const g of document.querySelectorAll('.lead'))g.onclick=e=>{const l=e.target.dataset?.lead;if(!l)return;const c=X;letAll();BL.lead=l;keepB();if(c){for(const b of BANDS)c.q[b]=stand(c,b,ac.currentTime);if(l==='you')for(const b of BANDS)c.hand[b]=c.q[b];else if(c.lead==='you'){for(const b of BANDS)c.off[b]={t:ac.currentTime,v:c.q[b]-share(b,c.u,c),w:0,k:1.4};c.lead=l;c.sw=c.sv=0;if(c.T===Infinity){const t=nextOne(c.A,2);c.T=t;cue(c.B,t,c.off0)}}if(l==='it')for(const k in M)lift(k);c.lead=l;c.used=c.used||l==='you'}drawLead();drawP()};
 function drawLead(){for(const g of document.querySelectorAll('.lead')){for(const b of g.querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.lead===BL.lead);lensTo(g,cur(g))}$('leadT').textContent=LEAD[BL.lead]}
 function drawGo(){const g=$('bGo');g.disabled=!!mood||!rel;g.textContent=mood?mood+'…':X?'Stop':live&&src==='blend'&&live.t.id===BL.a?'Bring it in':BL.lead==='it'?'Hear the crossing':'Take the orb';$('bBack').hidden=!(X||live&&src==='blend')}
 
@@ -1237,7 +1276,7 @@ const lane=BANDS.map((b,i)=>{const d=el('div',{role:'slider',tabIndex:0,'aria-la
   d.onkeydown=e=>{const k={ArrowLeft:[-.03,1],ArrowRight:[.03,1],ArrowUp:[0,1.2],ArrowDown:[0,.83]}[e.key];if(!k||!BL.s)return;e.preventDefault();BL.s[b][0]+=k[0];BL.s[b][1]*=k[1];fit(BL.s);shaped();keepB()};return d});$('lanes').append(...lane);
 const inWords=([c,w])=>(c<.2?'right away':c<.42?'early':c<.6?'in the middle':c<.82?'late':'at the very end')+', '+(w<.1?'sharp':w<.3?'firm':w<.55?'gentle':'very gentle');
 function shaped(){if(X)X.s=copyS(BL.s);drawLanes()}
-function drawMoves(){const k=[...new Set((BL.moves||[]).map(m=>MV[m.k]?.[0]).filter(Boolean))];$('mvB').hidden=!k.length&&!BL.path;$('mvT').textContent=(BL.path?'This is how your hands moved. ':'')+(k.length?'Your moves are in here too: '+k.join(', ')+'.':'');$('mvX').hidden=!k.length;const on={},w=[];for(const m of BL.moves||[]){if(m.v>0&&!on[m.k])w.push(m.k);on[m.k]=m.v>0}$('mvG').replaceChildren(...w.slice(0,18).map(cant))}
+function drawMoves(){const k=[...new Set((BL.moves||[]).map(m=>MV[m.k]?.[0]).filter(Boolean))];$('mvB').hidden=!k.length&&!BL.path;$('mvT').textContent=(BL.path?'This is how your hands moved. ':'')+(k.length?'Your moves are in here too: '+k.join(', ')+'.':'');$('mvX').hidden=!k.length;const on={},w=[];for(const m of BL.moves||[]){if(m.v>0&&!on[m.k]&&MV[m.k])w.push(m.k);on[m.k]=m.v>0}$('mvG').replaceChildren(...w.slice(0,18).map(cant))}
 $('mvX').onclick=()=>{BL.moves=null;keepB();drawMoves();drawLanes()};
 function drawLanes(){const c=$('lc'),g=c.getContext('2d'),R=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!R.width||!BL.s)return;c.width=R.width*d;c.height=R.height*d;g.scale(d,d);const w=R.width,h=58;
   BANDS.forEach((b,i)=>{const y=i*64,n=Math.round(w/3);g.fillStyle=C.slab;g.fillRect(0,y,w,h);
@@ -1245,7 +1284,7 @@ function drawLanes(){const c=$('lc'),g=c.getContext('2d'),R=c.getBoundingClientR
     g.strokeStyle=C.line;g.lineWidth=1;g.strokeRect(.5,y+.5,w-1,h-1);const x=BL.s[b][0]*w,a=BL.s[b][1]*w/2;g.strokeStyle=C.deep;g.lineWidth=6;const bar=()=>{g.beginPath();g.moveTo(Math.max(3,x-a),y+h/2);g.lineTo(Math.min(w-3,x+a),y+h/2);g.stroke()};bar();g.strokeStyle=C.bone;g.lineWidth=2.5;bar();g.fillStyle=C.bone;g.strokeStyle=C.deep;g.lineWidth=3;g.beginPath();g.rect(clamp(x-6,2,w-14),y+13,12,h-26);g.stroke();g.fill();
     g.font='700 14px "Alegreya Sans",sans-serif';const t=BN[b],tw=g.measureText(t).width+12;g.fillStyle=C.deep;g.globalAlpha=.86;g.fillRect(4,y+4,tw,20);g.globalAlpha=1;g.fillStyle=C.bone;g.fillText(t,10,y+18);lane[i].setAttribute('aria-valuenow',Math.round(BL.s[b][0]*100));lane[i].setAttribute('aria-valuetext',inWords(BL.s[b]))});
   /* kept moves, pinned along the foot of the lanes */
-  for(const m of BL.moves||[])if(m.v>0){g.fillStyle=C.relic;g.fillRect(m.u*w-1,R.height-7,2,7)}
+  for(const m of BL.moves||[])if(m.v>0&&MV[m.k]){g.fillStyle=C.relic;g.fillRect(m.u*w-1,R.height-7,2,7)}
   if(X&&X.u>0){g.fillStyle=C.relic;g.fillRect(clamp(X.u,0,1)*w-1.5,0,3,R.height)}}
 const WORDS=[['Patient',s=>{BL.size=Math.min(4,BL.size+1);if(BL.n)BL.n=Math.min(64,Math.ceil(BL.n*1.5));return'It takes longer now.'}],['Sudden',s=>{BL.size=Math.max(0,BL.size-1);if(BL.n)BL.n=Math.max(1,Math.round(BL.n*.6));for(const b of BANDS)s[b][1]*=.7;return'Shorter, and it means it.'}],['Warmer',s=>{s.low[0]+=.12;s.high[0]+=.08;return'The old floor stays under them longer.'}],['Airier',s=>{s.high[0]-=.14;s.high[1]*=1.2;return'The new air arrives sooner.'}],['Smoother',s=>{for(const b of BANDS)s[b][1]*=1.5;return'Every edge is softer.'}],['Rougher',s=>{for(const b of BANDS)s[b][1]*=.55;return'Harder edges.'}],['Let the voice finish',s=>{s.mid=[.88,.18];return'The old voice leaves last.'}]];
 $('bWords').append(...WORDS.map(([n,f])=>el('button',{textContent:n,onclick(){if(!BL.s)return;toast(f(BL.s));fit(BL.s);shaped();keepB()}})));
@@ -1264,7 +1303,7 @@ $('kBlend').onclick=()=>{const a=song(BL.a),b=song(BL.b);if(!a||!b)return;const 
   const x=last5?.x;if(x&&x.top&&x.way!==x.top&&!x.told){x.told=true;taste.ways[x.way]=clamp((taste.ways[x.way]||0)+.5,-4,4);taste.ways[x.top]=clamp((taste.ways[x.top]||0)-.25,-4,4);taste.n++;keepT();taughtB();toast(`Kept. I'd have picked ${WAYS[x.top].n}. Noted.`)}else toast('Kept')};
 $('kOn').onclick=()=>{if(!live)return;carry();readB();jump($('blend'))};
 /* a kept performance is only trusted if it is well formed */
-function played(k){if(k.turn)k={...k,path:fromTurn(k.turn)};const num=v=>Number.isFinite(v),ok=k.path&&k.base&&BANDS.every(b=>Array.isArray(k.path[b])&&k.path[b].length===97&&k.path[b].every(num)&&Array.isArray(k.base[b])&&k.base[b].length===2&&k.base[b].every(num));return{path:ok?k.path:null,base:ok?fit(copyS(k.base)):null,n:num(k.n)?clamp(Math.round(k.n),1,64):null,moves:Array.isArray(k.moves)?k.moves.filter(m=>m&&num(m.u)&&num(m.v)&&MV[m.k]).slice(0,600).map(m=>({u:m.u,k:m.k,v:clamp(m.v,0,1)})).sort((a,b)=>a.u-b.u):null}}
+function played(k){if(k.turn)k={...k,path:fromTurn(k.turn)};const num=v=>Number.isFinite(v),ok=k.path&&k.base&&BANDS.every(b=>Array.isArray(k.path[b])&&k.path[b].length===97&&k.path[b].every(num)&&Array.isArray(k.base[b])&&k.base[b].length===2&&k.base[b].every(num));return{path:ok?k.path:null,base:ok?fit(copyS(k.base)):null,n:num(k.n)?clamp(Math.round(k.n),1,64):null,moves:Array.isArray(k.moves)?k.moves.filter(m=>m&&num(m.u)&&num(m.v)&&(MV[m.k]||m.k==='mark')).slice(0,600).map(m=>({u:m.u,k:m.k,v:clamp(m.v,0,1)})).sort((a,b)=>a.u-b.u):null}}
 function drawKept(){const l=items.filter(i=>i.kind==='blend');$('kNone').hidden=!!l.length;$('kept').replaceChildren(...l.map(k=>{const a=q.find(t=>t.name===k.a),b=q.find(t=>t.name===k.b);return el('li',{},row(sigSVG('name:'+k.name,!!(a&&b)),k.name,a&&b?k.turn?'Played by hand':WAYS[k.way]?.n||'Your own shape':'Needs '+[!a&&k.a,!b&&k.b].filter(Boolean).join(' and '),'',{onclick(){if(!a||!b)return toast(`Add ${[!a&&k.a,!b&&k.b].filter(Boolean).join(' and ')} to Tracks first. The name has to match`);Object.assign(BL,{a:a.id,b:b.id,way:WAYS[k.way]?k.way:'long',size:k.size,s:fit(copyS(k.s)),lean:!!k.lean,slide:k.slide||0,...played(k)});keepB();readB(true);jump($('blend'))}}),el('button',{className:'snd',textContent:'Send','aria-label':'Send '+k.name+' as text',onclick:()=>sendBlend(k)}),el('button',{className:'rm',textContent:'×','aria-label':'Remove '+k.name,onclick:()=>drop(k.id)}))}))}
 
 /* ---- the page ---- */
@@ -1313,7 +1352,7 @@ function handsS(dt){if(eye)lookIn(dt);const c=X,now=ac?ac.currentTime:0,st=$('st
   const v={};if(!toy.on&&(toy.low||toy.mid||toy.high)){const k=mo?Math.exp(-(performance.now()-toy.t)/260):0;for(const b of BANDS)toy[b]=k<.02?0:toy[b]*Math.exp(-dt*7)*(mo?1:0)}for(const b of BANDS)v[b]=c?stand(c,b,now):1+toy[b];for(const f of F.values())if(f.role==='turn'){v.low+=f.pl;v.mid+=f.pm}
   const p=c?c.p:{high:1,mid:1,low:1},P1=(p.high+p.mid+p.low)/3,oA='name:'+(c?c.A.t.name:last5?.a||'walker'),oB='name:'+(c?c.B.t.name:live?.t.name||'walker'),own2=ownDyes(oA,oB),iA=inkOf(own2[0]),iB=inkOf(own2[1]);
   /* it eases in and out of its own pace when the lead changes hands, so nothing ever jumps. A road your hands made is shown just as you played it */
-  const vs={...v};let P=P1;paceW=mo&&c?paceW+((c.lead==='it'?1:0)-paceW)*(1-Math.exp(-dt*2.6)):0;if(c&&paceW>.001){const u=(now-c.T)/c.len;P+=paceW*(clamp(u,0,1)-P);if(!c.path){const w=roadOf(c,u);for(const b of BANDS)vs[b]+=paceW*(w[b]-share(b,u,c))}}
+  const vs={...v};let P=P1;paceW=mo&&c?paceW+((c.lead==='it'?1:0)-paceW)*(1-Math.exp(-dt*2.6)):0;if(c&&paceW>.001){const u=uOf(c,now);P+=paceW*(clamp(u,0,1)-P);if(!c.path){const w=roadOf(c,u);for(const b of BANDS)vs[b]+=paceW*(w[b]-share(b,u,c))}}
   /* the two sigils stand off the orb, as the way in and the way out */
   const ring=(X0,Y0,r,k,a,col)=>{if(!mo)k=.12;x.globalAlpha=a;ln(col,2.2);circ(X0,Y0,r*(1+k));x.globalAlpha=1},ra=box($('pA')),rb=box($('pB')),r=Math.min(44,ra.h*.33),ya=ra.y+Math.min(48,ra.h*.36),yb=rb.y+Math.min(48,rb.h*.36),xa=ra.x+ra.w/2,xb=rb.x+rb.w/2;
   const face=(X0,Y0,id,a,sp,col)=>{x.save();x.globalAlpha=a;x.translate(X0,Y0);x.fillStyle=C.deep;circ(0,0,r,1);x.rotate(sp);seal(id,r,col,C.bone,1.8,true);x.restore()};face(xa,ya,oA,c?1-P1*.72:.16,rot*.6,iA);face(xb,yb,oB,c?c.u<0?.4:.35+P1*.65:1,-rot*.6,iB);
@@ -1380,8 +1419,8 @@ function plateOrb(c,v,P,M3,cx,cy,R,sk,hu,oA,oB,mo,ca,cb,vs=v,P1=P,idle=0){if(!PL
   /* the fields. At rest the orb is one field of plate. A crossing opens the two; when it is done they change places, and the scars go with the one that left */
   const on=c&&c.u>=0,lock=flat();if(c&&!lock)PL.ready();if(on&&VZ.was!==c){VZ.was=c;VZ.cross=VZ.orb=0;VZ.orbHi=false;VZ.orbP=0}if(!on&&VZ.was&&!c&&VZ.was.done!==false){VZ.orbP=0;VZ.orbHi=false}
   if(on){if(VZ.orb>=.75)VZ.orbHi=true;else if(VZ.orb<.35&&VZ.orbHi){VZ.orbHi=false;VZ.orbP=Math.min(1,VZ.orbP+.2)}}
-  VZ.f=lock?0:mo?chase(VZ.f,on?1:0,d,.4,2.5):on?1:0;VZ.s=mo?chase(VZ.s,on?1:0,d,.3,.3):on?1:0;if(VZ.f<.004)VZ.f=0;
-  const split=on?Math.min(1,P1/.08)*(1-P1)/.92*.07:0;
+  VZ.f=lock?0:mo?chase(VZ.f,on?1:0,d,VZ.roll?.2:.4,2.5):on?1:0;VZ.s=mo?chase(VZ.s,on?1:0,d,.3,.3):on?1:0;if(VZ.f<.004)VZ.f=0;
+  const split=on?Math.min(1,P1/.08)*(1-P1)/.92*.07+(mo?.05*VZ.mk:0):0;
   return PL.orbit({R,x:cx,y:cy,s:GLS(),P:c?(on?P:0):1,a:oA,b:oB,M:M3,N:mm(M3,BACK),eq:EQ,sh:mo?[(vs.low-.5)*.85+idle*.05*Math.sin(T*.37),(vs.mid-.5)*.85+idle*.07*Math.sin(T*.29),0]:[0,0,0],ea:c?1-VZ.s:0,sb:c?VZ.s:0,eb:1-VZ.s,sa:VZ.s,g:c&&!on?.5*(1-VZ.s):0,v:lock?0:q8(VZ.orb),w:VZ.f,pa:VZ.orbP,db:mo&&cut<1?1:0,sk,hu,split,m,ca,cb})}
 
 /* ---------- boot ---------- */

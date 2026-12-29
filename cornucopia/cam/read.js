@@ -17,7 +17,8 @@ export function feel(lm,world,side,W,H,quarter=0){
   /* x and lean are turned round to match a mirror, which is how a person facing the screen thinks */
   const ew=Math.abs(quarter%2?my:mx)/(W/2),eh=Math.abs(quarter%2?mx:my)/(H/2);
   const tip=i=>Math.max(Math.abs(lm[i].x-.5),Math.abs(lm[i].y-.5))*2;
-  return{side,edge:Math.max(ew,eh),out:Math.max(tip(8),tip(12))>1,px:mx,py:my,size:d2(0,9),x:-mx*z/f,y:-my*z/f,z,a:-Math.atan2(P[9][0]-P[0][0],-(P[9][1]-P[0][1])),face,ix:e[0],pt:-Math.atan2(P[8][0]-P[5][0],-(P[8][1]-P[5][1])),ext:(e[0]+e[1]+e[2]+e[3])/4,ext3:(e[1]+e[2]+e[3])/3,pin:d3(4,8)/palm}}
+  const va=(i,j)=>[world[j].x-world[i].x,world[j].y-world[i].y,world[j].z-world[i].z],g1=va(0,5),g2=va(0,17),nx=g1[1]*g2[2]-g1[2]*g2[1],ny=g1[2]*g2[0]-g1[0]*g2[2],nz=g1[0]*g2[1]-g1[1]*g2[0],f1=va(5,8),f2=va(17,20),fan=Math.acos(clamp((f1[0]*f2[0]+f1[1]*f2[1]+f1[2]*f2[2])/Math.max(1e-9,Math.hypot(...f1)*Math.hypot(...f2)),-1,1));
+  return{up:(side==='Right'?-1:1)*ny/(Math.hypot(nx,ny,nz)||1),fan,side,edge:Math.max(ew,eh),out:Math.max(tip(8),tip(12))>1,px:mx,py:my,size:d2(0,9),x:-mx*z/f,y:-my*z/f,z,a:-Math.atan2(P[9][0]-P[0][0],-(P[9][1]-P[0][1])),face,ix:e[0],pt:-Math.atan2(P[8][0]-P[5][0],-(P[8][1]-P[5][1])),ext:(e[0]+e[1]+e[2]+e[3])/4,ext3:(e[1]+e[2]+e[3])/3,pin:d3(4,8)/palm}}
 
 /* what the tracker sees, minus what it only thinks it sees: a hand sliding off the edge, and the same hand twice */
 export function sift(hs){const o=hs.filter(h=>h.edge<.93);if(o.length>1&&Math.hypot(o[0].px-o[1].px,o[0].py-o[1].py)<1.2*Math.max(o[0].size,o[1].size))o.splice(o[0].size>=o[1].size?1:0,1);
@@ -31,21 +32,25 @@ const BANDS=['low','mid','high'],GONE=.24;
 const m0=m=>m.on.low||m.on.mid||m.on.high;
 export class Reader{
   constructor(out,me){this.out=out;this.me={...ANY,...me};this.H={Left:null,Right:null};this.t=0;this.reset()}
-  reset(){this.lead='';this.m=null;this.mode='';this.modeEnd=-9;this.thrown=-9;this.lock='';this.fist=null;this.pend={low:0,mid:0,high:0};this.held={};this.ready=0;this.lost=0;this.seen=false;this.bye=0;this.wait={low:0,mid:0,high:0};this.snap=null;this.calm=-9;this.gone=0;this.ran=-9;this.before=null;this.call=null}
+  reset(){this.hist=[];this.slow=0;this.lead='';this.m=null;this.mode='';this.modeEnd=-9;this.thrown=-9;this.lock='';this.fist=null;this.pend={low:0,mid:0,high:0};this.held={};this.ready=0;this.lost=0;this.seen=false;this.bye=0;this.wait={low:0,mid:0,high:0};this.snap=null;this.calm=-9;this.gone=0;this.ran=-9;this.before=null;this.call=null}
   /* let go of everything, leaving the orb where its leader wants it */
   release(){this.bye=0;for(const b of BANDS)if(this.held[b]){this.flush(b,1);this.out.free(b)}this.held={};this.end();if(this.fist){this.out.lift('catch');this.fist=null}this.pend={low:0,mid:0,high:0};this.m=null;this.lock='';this.ready=0}
   /* a hand dropping out of sight drags the orb with it. Put back what it did since it was last slow, then let go */
   leave(){const was=this.t-this.ran<.6&&this.before||this.t-this.calm<1.6&&this.gone>.75&&this.snap;this.end();if(this.fist){this.out.lift('catch');this.fist=null}for(const b of BANDS){this.wait[b]=0;if(this.held[b])this.pend[b]=was?was[b]-this.out.at(b):0}this.m=null;this.lock='';this.ready=0;this.bye=this.t+.22}
   undo(){const was=this.t-this.calm<1.2&&this.snap;for(const b of BANDS){this.wait[b]=0;if(this.held[b])this.pend[b]=was?was[b]-this.out.at(b):0}this.end();this.m=null;this.ready=0;this.bye=this.t+.2}
+  /* a phrase has begun in the hand that was playing. What the hand did to the orb since then was the phrase, not the playing */
+  back(t0,lead){const was=lead==='you'&&this.hist.find(q=>q[0]>=t0);for(const b of BANDS){this.wait[b]=0;if(this.held[b])this.pend[b]=was?was[{low:1,mid:2,high:3}[b]]-this.out.at(b):0}this.end();this.m=null;this.ready=0;this.bye=this.t+.2}
+  /* a fist that takes its time to open is letting go slowly. Eight tenths of a second for the whole way is about one tenth for the middle of it, which is the part the camera can time */
+  unroll(h){const L=h.ops,n=L.length;if(n<4)return false;let lo=9;for(const q of L)if(q[1]<lo)lo=q[1];const now=L[n-1],at=lo+.10*(1-lo);let i=n-1;while(i>0&&L[i-1][1]>at)i--;if(!i)return false;const a=L[i-1],b=L[i],t0=a[0]+(b[0]-a[0])*clamp((at-a[1])/Math.max(1e-6,b[1]-a[1]),0,1);return now[0]-t0>.1}
   end(){if(this.mode){this.out.lift(this.mode);this.mode='';this.modeEnd=this.t}}
   flush(b,k){const d=this.pend[b]*k;if(d){this.pend[b]-=d;this.out.turn(b,d)}}
   /* called every drawn frame, so the orb moves between the tracker's looks instead of in steps */
   glide(dt,t){if(this.bye&&t>this.bye)return this.release();for(const b of BANDS)if(this.held[b]&&Math.abs(this.pend[b])>1e-5)this.flush(b,1-Math.exp(-dt*(b==='high'?70:28)))}
   see(hands,t){for(const f of hands){let h=this.H[f.side];/* a hand can't cross the room between two looks */if(h&&t-h.t<.12&&(h.odd||0)<3&&Math.hypot(f.x-h.rx,f.y-h.ry,(f.z-h.rz)*.7)>.16+4*(t-h.t)){h.odd=(h.odd||0)+1;continue}
-      if(!h||t-h.t>GONE)h=this.H[f.side]={side:f.side,t:t-.033,born:t,shape:'',since:t,fx:euro(1.4,20),fy:euro(1.4,20),fz:euro(1.1,14),fa:euro(1.5,10),a:f.a,log:[]};
+      if(!h||t-h.t>GONE)h=this.H[f.side]={side:f.side,t:t-.033,born:t,shape:'',since:t,fx:euro(1.4,20),fy:euro(1.4,20),fz:euro(1.1,14),fa:euro(1.5,10),a:f.a,log:[],ops:[]};
       const dt=clamp(t-h.t,.008,.2);h.t=t;h.dt=dt;h.odd=0;h.px=h.x??f.x;h.py=h.y??f.y;h.pa=h.a;const ra=h.pa+wrap(f.a-h.pa);h.x=h.fx.to(f.x,dt);h.y=h.fy.to(f.y,dt);h.z=h.fz.to(f.z,dt);h.a=h.fa.to(ra,dt);h.face=f.face;h.ext=f.ext;h.edge=f.edge;h.rz=f.z;h.rx=f.x;h.ry=f.y;
       h.log.push([t,h.x,h.y,h.z,h.a,f.z,f.x,f.y]);while(h.log.length>2&&t-h.log[0][0]>1.6)h.log.shift();
-      const was=h.shape,M=this.me,o=v=>(v-M.fist)/(M.open-M.fist),all=o(f.ext),ix=o(f.ix),rest=o(f.ext3),P0=M.pin,fist=all<(was==='fist'?.565:.37)&&ix<.62,point=!fist&&(ix>(was==='point'?.55:.7)&&rest<(was==='point'?.52:.4)||f.face<-.25&&ix>.75&&ix-rest>(was==='point'?.3:.4)&&rest<.75),pin=!fist&&!point&&f.pin<P0+(1-P0)*(was==='pinch'?.365:.143)&&rest>.5,away=f.face<(was==='away'?.42:.3),open=all>(was==='open'?.63:.71)&&f.face>(was==='open'?.43:.5);h.pt=f.pt;
+      const was=h.shape,M=this.me,o=v=>(v-M.fist)/(M.open-M.fist),all=o(f.ext),ix=o(f.ix),rest=o(f.ext3),P0=M.pin,fist=all<(was==='fist'?.565:.37)&&ix<.62,point=!fist&&(ix>(was==='point'?.55:.7)&&rest<(was==='point'?.52:.4)||f.face<-.25&&ix>.75&&ix-rest>(was==='point'?.3:.4)&&rest<.75),pin=!fist&&!point&&f.pin<P0+(1-P0)*(was==='pinch'?.365:.143)&&rest>.5,away=f.face<(was==='away'?.42:.3),open=all>(was==='open'?.63:.71)&&f.face>(was==='open'?.43:.5);h.pt=f.pt;h.ops.push([t,all]);while(t-h.ops[0][0]>1.8)h.ops.shift();
       const now=f.out&&was!=='fist'&&(fist||point||pin)?was==='open'?'soft':was:fist?'fist':point?'point':pin?'pinch':away?'away':open?'open':was==='open'||was==='soft'?'soft':'';if(now!==was){h.shape=now;h.since=t}}
     for(const s in this.H)if(this.H[s]&&t-this.H[s].t>GONE)this.H[s]=null}
   /* how much it has wandered over the last w seconds */
@@ -53,27 +58,28 @@ export class Reader{
   /* the fastest it has come closer since then, taken from the raw looks so nothing is smoothed away */
   rush(h,since){const L=h.log;let v=0,i=L.findIndex(q=>q[0]>=since);for(i=Math.max(0,i-1);i<L.length;i++)for(let j=i+1;j<L.length;j++){const w=L[j][0]-L[i][0];if(w>.065){v=Math.max(v,(L[i][5]-L[j][5])/w);break}}return v}
   anchor(h){const m=this.m;m.x=h.x;m.y=h.y;m.a=h.a}
-  take(h,pair){for(const b of BANDS)if(this.held[b]){this.flush(b,1);this.out.free(b)}this.held={};this.pend={low:0,mid:0,high:0};this.end();this.ready=0;this.wait={low:0,mid:0,high:0};this.mark();this.m=h?{side:pair?'both':h.side,x:h.x,y:h.y,a:h.a,rest:h.z,on:{},near:0,since:this.t,settle:!pair&&this.lead!=='it'}:null}
+  take(h,pair){for(const b of BANDS)if(this.held[b]){this.flush(b,1);this.out.free(b,this.slow)}this.held={};this.pend={low:0,mid:0,high:0};this.end();this.ready=0;this.wait={low:0,mid:0,high:0};this.mark();this.m=h?{side:pair?'both':h.side,x:h.x,y:h.y,a:h.a,rest:h.z,on:{},near:0,since:this.t,settle:!pair&&this.lead!=='it'}:null}
   /* one look. c: who leads, how long a beat is, and whether a finger is already on the orb */
-  step(hands,t,c){this.t=t;this.see(hands,t);const L=this.H.Left,R=this.H.Right,all=[L,R].filter(Boolean);
+  step(hands,t,c){this.t=t;this.see(hands,t);const busy=c.baton?c.baton.look(this,hands,t,c):{};this.hist.push([t,this.out.at('low'),this.out.at('mid'),this.out.at('high')]);while(t-this.hist[0][0]>9)this.hist.shift();const L=this.H.Left,R=this.H.Right,all=[L,R].filter(Boolean);
     if(c.lead!==this.lead){this.release();this.lead=c.lead}
     if(c.touch){if(this.m||this.fist)this.release();this.lost=0;return}
     if(!all.length){if(this.seen){this.leave();this.seen=false;this.lost=t}return}if(this.bye&&(t>this.bye||!this.seen))this.release();this.seen=true;this.lost=0;
-    const firm=(h,s,w)=>h&&h.shape===s&&t-h.since>=w,pl=firm(L,'pinch',.08),pr=firm(R,'pinch',.08);
+    const firm=(h,s,w)=>h&&h.shape===s&&t-h.since>=w&&!busy[h.side],pl=firm(L,'pinch',.08),pr=firm(R,'pinch',.08);
     const lock=pl&&pr?'mid':pl&&R?'low':pr&&L?'high':'';if(lock!==this.lock){this.lock=lock;if(this.m)this.take(null)}
+    {const h=this.m&&(this.m.side==='both'?this.H[busy.Left?'Left':'Right']:this.H[this.m.side]);if(h&&busy[h.side]&&!this.bye)this.back(busy[h.side],c.lead)}
     {const h=this.m&&this.m.side!=='both'&&this.H[this.m.side];if(h&&(h.shape==='point'||h.shape==='fist'&&c.lead!=='it')&&!this.bye)this.undo()}
     /* a fist is a grab. When the orb leads, it is how you take hold against its turn; otherwise it catches */
-    const it=c.lead==='it',fist=[R,L].find(h=>h&&h.shape==='fist');
+    const it=c.lead==='it',fist=[R,L].find(h=>h&&h.shape==='fist'&&!busy[h.side]);
     if(!it){if(fist&&!this.fist){this.fist={side:fist.side,y:fist.y,t,sure:false};this.out.hold()}
-      if(this.fist){const h=this.H[this.fist.side];if(!h||h.shape!=='fist'&&h.shape!==''){this.out.lift('catch');this.fist=null}else if(!this.fist.sure){if(t-this.fist.t>.14){this.fist.sure=true;this.fist.y=h.y;this.out.sure()}}else this.out.press('catch',clamp(.5+(h.y-this.fist.y-.015)/(this.me.up*1.08),.5,1))}}
-    this.calls([R,L].find(h=>h&&h.shape==='point'),c);
+      if(this.fist){const h=this.H[this.fist.side];if(!h||busy[h.side]||h.shape!=='fist'&&h.shape!==''){this.out.lift('catch',!!h&&!busy[h.side]&&this.fist.sure&&this.unroll(h));this.fist=null}else if(!this.fist.sure){if(t-this.fist.t>.14){this.fist.sure=true;this.fist.y=h.y;this.out.sure()}}else this.out.press('catch',clamp(.5+(h.y-this.fist.y-.015)/(this.me.up*1.08),.5,1))}}
+    if(!c.baton?.nodding(t))this.calls([R,L].find(h=>h&&h.shape==='point'&&!busy[h.side]),c);
     if(this.bye)return;
     /* who is playing: the open hand, or the fist when the orb leads, or both hands when both pinch */
     if(lock==='mid'&&pl&&pr){const h={side:'both',t,dt:Math.max(L.dt,R.dt),x:0,y:(L.y+R.y)/2,z:(L.z+R.z)/2,a:Math.atan2(L.y-R.y,Math.max(.05,R.x-L.x))},o=this.both;h.px=0;h.py=o&&t-o.t<GONE?o.y:h.y;h.pa=o&&t-o.t<GONE?o.a:h.a;this.both=h;if(this.m?.side!=='both')this.take(h,true);return this.axes(h,c,true)}
     this.both=null;/* the tracker takes a moment to settle on a hand it has just found */
-    const good=h=>h&&t-h.born>.2&&(it?h.shape==='fist':h.shape==='open'||h.shape==='soft'&&this.m?.side===h.side&&t-h.since<.6)&&!(lock&&h.shape==='pinch');
+    const good=h=>h&&!busy[h.side]&&t-h.born>.2&&(it?h.shape==='fist':h.shape==='open'||h.shape==='soft'&&this.m?.side===h.side&&t-h.since<.6)&&!(lock&&h.shape==='pinch');
     let h=this.m&&this.m.side!=='both'?this.H[this.m.side]:null;if(h&&good(h)&&!this.mode&&!m0(this.m)){const k=h===R?L:R,rk=k&&good(k)&&k.shape!=='soft'&&this.roam(k,.35),rh=this.roam(h,.35);if(rk&&rh&&Math.max(rk[0],rk[1],rk[2]*.8)>.03&&Math.max(rh[0],rh[1],rh[2])<.015){const was=k.log.find(q=>t-q[0]<.4);this.take(k);this.m.x=was[1];this.m.y=was[2];this.m.a=was[4];this.m.rest=was[3];this.m.since=t-.3;this.m.settle=false;h=k}}
-    if(!good(h)){const o=[R,L].filter(k=>good(k)&&k.shape!=='soft').sort((a,b)=>Math.hypot(b.fx.v,b.fy.v)-Math.hypot(a.fx.v,a.fy.v))[0];if(this.m||o)this.take(o||null);h=o;if(h&&it)for(const b of BANDS){this.held[b]=true;this.m.on[b]=true;this.out.turn(b,0)}}
+    if(!good(h)){const o=[R,L].filter(k=>good(k)&&k.shape!=='soft').sort((a,b)=>Math.hypot(b.fx.v,b.fy.v)-Math.hypot(a.fx.v,a.fy.v))[0];if(this.m||o){if(it&&h&&h.shape!=='fist'&&this.m)this.slow=this.unroll(h);this.take(o||null);this.slow=0}h=o;if(h&&it)for(const b of BANDS){this.held[b]=true;this.m.on[b]=true;this.out.turn(b,0)}}
     if(!h)return;if(h.shape==='soft'){this.anchorIfIdle(h);return}
     if(!it&&!lock)this.depth(h,c,all);this.axes(h,c,false)}
   /* a pointed finger calls. Towards the new song lets it in, towards the old one sends it off, straight up passes the lead. Held for one still beat */
