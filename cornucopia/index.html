@@ -197,7 +197,7 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
     <p id="pHint" role="status"></p>
     <button id="pB" class="sg"><b></b><small></small></button>
     <div id="orb" tabindex="0" role="application" aria-label="The orb. Up and down arrows turn the floor, left and right turn the voice, Shift and arrows turn the air. Hold H, T, C or S for the moves, and 1 to 4 for how deep." aria-describedby="orbT"><p id="orbT" class="vh"></p></div>
-    <button id="cam" aria-pressed="false" hidden><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 12V5.200a1.300 1.300 0 0 1 2.600 0V10M10.100 10V3.600a1.300 1.300 0 0 1 2.600 0V10M12.700 10V4.600a1.300 1.300 0 0 1 2.600 0V11M15.300 11V7a1.250 1.250 0 0 1 2.500 0v6.500c0 3.600-2.300 6-5.800 6-2.700 0-4.200-1.200-5.400-3.300l-2.300-4a1.300 1.300 0 0 1 2.200-1.400L7.500 12.400"/></svg><span id="camS">Camera</span></button>
+    <button id="cam" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 12V5.200a1.300 1.300 0 0 1 2.600 0V10M10.100 10V3.600a1.300 1.300 0 0 1 2.600 0V10M12.700 10V4.600a1.300 1.300 0 0 1 2.600 0V11M15.300 11V7a1.250 1.250 0 0 1 2.500 0v6.500c0 3.600-2.300 6-5.800 6-2.700 0-4.200-1.200-5.400-3.300l-2.300-4a1.300 1.300 0 0 1 2.200-1.400L7.500 12.400"/></svg><span id="camS">Camera</span></button>
     <canvas id="eye" aria-hidden="true" hidden></canvas>
     <div id="pM" aria-hidden="true"></div>
     <div class="lead subnav glass" role="group" aria-label="Who leads"><i class="lens" aria-hidden="true"></i><button data-lead="you">You lead</button><button data-lead="us">Together</button><button data-lead="it">It leads</button></div>
@@ -244,8 +244,7 @@ body.gated :is(#hud,#side,#low,#tabs){display:none!important}body.gated #stage{b
     <h3 data-n="Play">Play it</h3>
     <div class="lead subnav glass" role="group" aria-label="Who leads"><i class="lens" aria-hidden="true"></i><button data-lead="you">You lead</button><button data-lead="us">Together</button><button data-lead="it">It leads</button></div>
     <p id="leadT"></p>
-    <label class="ck"><input type="checkbox" id="camT"> Try playing by camera</label>
-    <p>Turn the orb with your hands in the air. This is a trial, and it hasn't been proven on an iPhone yet. Tick it and a Camera button joins the orb.</p>
+    <p>You can play with your hands in the air, too. Stand the phone up facing you and press Camera on the orb.</p>
     <button id="bGo" class="main wide">Take the orb</button>
     <button id="bBack" class="wide" style="margin-top:8px" hidden>Back to the orb</button>
     <div id="after" hidden><h3>How did that sit?</h3><div class="chips" id="verd"></div>
@@ -1023,12 +1022,11 @@ $('pB').onclick=()=>{if(X&&X.lead!=='it')letIn()};$('pA').onclick=()=>{if(X&&X.l
 $('pShape').onclick=()=>{hands(false);$('blend')._bar?.children[3]?.click()};$('pAgain').onclick=()=>{eyeStay=true;stopB();goB().finally(()=>{eyeStay=false;if(!document.body.classList.contains('hands'))camOff()})};$('pEnd').onclick=()=>{if(X){ride();drawB();tab('blend')}else{hands(false);$('after').scrollIntoView({block:'center'})}};$('bBack').onclick=()=>hands(true);
 /* ---- playing by camera. Nothing it needs is loaded until someone asks for it, and it is off again the moment they leave the orb ---- */
 let eye=null,eyeStay=false,camMod=null;const AIR={hush:'wait, press',throw:'pull back',catch:'make a fist',sink:'push in'},eyeG=$('eye').getContext('2d'),isApp=document.documentElement.classList.contains('installed'),iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
-function drawCam(){$('cam').hidden=!S.cam;$('eye').hidden=!eye;$('camT').checked=!!S.cam;const t=eye?'Turn off':'Camera';if($('camS').textContent!==t){$('camS').textContent=t}$('cam').setAttribute('aria-pressed',!!eye);$('cam').setAttribute('aria-label',eye?'Turn the camera off':'Play by camera');for(const k in MV){const s=pad[k].children[1],w=eye?AIR[k]:matchMedia('(pointer:coarse)').matches?MV[k][1]:'hold '+MV[k][0][0];if(s.textContent!==w)s.textContent=w}}
+function drawCam(){$('eye').hidden=!eye;const t=eye?'Turn off':'Camera';if($('camS').textContent!==t){$('camS').textContent=t}$('cam').setAttribute('aria-pressed',!!eye);$('cam').setAttribute('aria-label',eye?'Turn the camera off':'Play by camera');for(const k in MV){const s=pad[k].children[1],w=eye?AIR[k]:matchMedia('(pointer:coarse)').matches?MV[k][1]:'hold '+MV[k][0][0];if(s.textContent!==w)s.textContent=w}}
 function camOff(why){const e=eye;eye=null;e?.stop();drawCam();pad.hush.classList.remove('rdy');if(why)toast(why,8000);if(document.body.classList.contains('hands'))drawP()}
 const askCam=on=>{$('ask').hidden=!on;$('ask').firstElementChild.scrollTop=0;if(on)$('askGo').focus({preventScroll:true});else $('cam').focus({preventScroll:true})};
-$('camT').onchange=e=>{S.cam=e.target.checked;save();if(!S.cam)camOff();drawCam()};
 $('cam').onclick=()=>{if(eye)return camOff();$('askP').textContent=matchMedia('(pointer:coarse)').matches?"Stand the phone up facing you, an arm's length away, so both hands are free. Don't hold it.":'Sit back until the camera can see both your hands.';$('askN').textContent='';askCam(true);
-  camMod=camMod||import('./cam/play.js?v=10').catch(e=>{camMod=null;throw e});camMod.then(async m=>{const kept=await m.isKept(),w=[];if(!kept)w.push('The first time, it fetches a hand tracker from this site, about 9 MB.');if(isApp&&iOS)w.push("I haven't been proven in the installed app yet. If the camera won't open here, use the page in Safari.");$('askN').textContent=w.join(' ')}).catch(()=>{$('askN').textContent='This part needs a connection the first time.'})};
+  camMod=camMod||import('./cam/play.js?v=10').catch(e=>{camMod=null;throw e});camMod.then(async m=>{const kept=await m.isKept(),w=[];if(!kept)w.push('The first time, it fetches a hand tracker from this site, about 9 MB.');$('askN').textContent=w.join(' ')}).catch(()=>{$('askN').textContent='This part needs a connection the first time.'})};
 $('askNo').onclick=()=>askCam(false);$('ask').onclick=e=>{if(e.target===$('ask'))askCam(false)};
 $('askGo').onclick=async()=>{askCam(false);try{const m=await(camMod||import('./cam/play.js?v=10'));if(eye||!document.body.classList.contains('hands'))return;
   eye=m.start({app:isApp&&iOS,ios:iOS,turn,free,press,lift,hold,sure:sureOf,at:b=>X?stand(X,b,ac.currentTime):1+toy[b],fling:(v,dx,dy)=>{const n=Math.hypot(dx,dy);n>.02?fling(v,-dy/n,dx/n,.3):fling(v,0,1,.3)},
