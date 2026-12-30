@@ -1,6 +1,6 @@
 /* Teaching it your hand. Ten short moves, each one a word of the Cant, and each one measured while you make it.
    What it keeps is thirteen numbers. Never a picture. */
-import{ANY}from'./read.js?v=15';
+import{ANY}from'./read.js?v=16';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),deg=Math.PI/180,mid=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export const STEPS=[['open','Open hand','Hold up an open hand, fingers up. Keep it still.'],['floor','Floor','Raise it as high as feels easy, then bring it back.'],['voice','Voice','Move it side to side, as far as feels easy.'],['air','Air','Lean it left, then right, like a clock hand.'],['catch','Catch','Close your fist and hold it.'],['pin','Pin','Pinch your thumb and first finger. Leave the others up.'],['call','Call','Point straight up with one finger. Fold the others.'],['sink','Sink','Open hand again. Push it in, then come back.'],['hush','Hush','Hold still for a beat, then press in slowly and come back.'],['throw','Throw','Pull back fast, as if you were yanking a cord.']];
 export class Lesson{

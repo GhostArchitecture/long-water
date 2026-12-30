@@ -1,8 +1,8 @@
 /* Playing by camera: opens it, hands each frame to the tracker, and hands the tracker's points to the reader. Loaded only when someone turns the camera on. */
-import{Reader,feel,sift}from'./read.js?v=15';
-import{Baton}from'./baton.js?v=15';
-import{stand,Ears,Senses,Drum}from'./strike.js?v=15';
-import{Lesson,STEPS,sound}from'./learn.js?v=15';
+import{Reader,feel,sift}from'./read.js?v=16';
+import{Baton}from'./baton.js?v=16';
+import{stand,Ears,Senses,Drum}from'./strike.js?v=16';
+import{Lesson,STEPS,sound}from'./learn.js?v=16';
 const HANDS='cornucopia-hands-1',PARTS=[['see.js',342],['hands.task.gz',5818],['see.wasm.gz',2904]],KB=PARTS.reduce((s,p)=>s+p[1],0),BODY=['body.task.gz',4853],here=n=>new URL(n,import.meta.url).href.split('?')[0];
 const BONES=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 /* how far the camera runs behind the microphone here. Learnt from the first few slaps, and kept until the page closes */
@@ -48,7 +48,7 @@ export function start(api){
     cue(to){const n=PH.cue(to);if(n)say(to==='new'?`bringing in ${n}.`:`${n}, once more.`,3.6)},
     swell(d){const e=PH.swell(d);if(e)say(e==='hi'?"I can't give it more.":"It's all the way down.")},
     say,unsay,coach:k=>say(COACH[k],4),
-    lost(){if(rd.H.Left||rd.H.Right)tell("I can't see your hand. Bring it back into view.",4,2200);else if(now()-hitT>1.5)gone(api.now());if(missed){missed=false;say(CLOCK[rule])}}},api.baton);
+    lost(){if(rd.H.Left||rd.H.Right){tell("I can't see your hand. Bring it back into view.",4,2200);blind=[note,()=>!!rd.H[baton.hand]]}else if(now()-hitT>1.5)gone(api.now());if(missed){missed=false;say(CLOCK[rule])}}},api.baton);
   /* strikes: a second pair of eyes for the body, and an ear for the slap. Only if asked for */
   let eyes=null,ear=null,mic=null,anM=null,anO=null,micN=null,bBusy=false,bT=0,bGap=40,bN=0,off0=null,lastC=0,strikes='',hitT=-9,onT=0;const senses=new Senses(LAG);
   const drum=new Drum({beat(k){lap=k;clocks()},roll(k,long){PH.roll(k);if(!k&&long>2)say('Settling.')},mark(){if(PH.mark())say('Marked.')},clap(){api.fling(.8,0,0)}});
@@ -88,12 +88,13 @@ export function start(api){
     if(!saw&&hs.length){saw=true;noteT=0;if(!sound(api.me)&&!api.told)learn()}
     if(les){const h=hs.find(k=>k.side===les.side)||hs.sort((a,b)=>b.size-a.size)[0];if(h){les.side=h.side;lesT=t;les.step(h,t);if(les.done)unlearn(les.result())}return}
     step(hs,t)}
-  const gone=c=>tell(c.lead==='it'?"I can't see your hand, so I have it.":c.lead==='you'?"I can't see your hand. The orb stays where you left it.":"I can't see your hand. The orb drifts back to the shape.",5,2200);
+  /* it says it can't see a hand only for as long as that is so */
+  let blind=null;const sight=()=>{if(!blind||!blind[1]())return;if(note===blind[0]){must=Math.min(must,900);noteT=Math.min(noteT,Math.max(performance.now(),shown+900))}blind=null},gone=c=>{tell(c.lead==='it'?"I can't see your hand, so I have it.":c.lead==='you'?"I can't see your hand. The orb stays where you left it.":"I can't see your hand. The orb drifts back to the shape.",5,2200);blind=[note,()=>rd.seen]};
   /* nothing a phrase or a strike set going outlives its crossing */
   const over=k=>{if(!k&&(pat||lap||frozen||wasOn)){frozen=false;pat=lap=null;rule='';baton.drop(true);drum.reset();queue=queue.filter(q=>q[0]==='Cut.')}wasOn=k};
   function step(hs,t){const c=api.now(),had=rd.seen;twist=gap<(twist?125:80);c.twist=twist;c.baton=baton;over(c.on);baton.hand=api.batonNow();rd.step(hs,t,c);
     /* a hand that is drumming is often too quick for the hand tracker. That isn't a hand gone missing */
-    if(!had&&rd.seen)must=Math.min(must,900);if(had&&!rd.seen&&now()-hitT>1.5&&!baton.slipped())gone(c)}
+    if(!had&&rd.seen)must=Math.min(must,900);if(had&&!rd.seen&&now()-hitT>1.5&&!baton.slipped())gone(c);sight()}
   return{stop,
     /* once a drawn frame: move the orb on, and notice when nothing has been seen for a while */
     frame(dt){if(!on)return;over(api.now().on);next();hear();drum.tick(now());if(les)return;rd.glide(dt,now());if(stall&&now()-stall>.6&&rd.seen)step([],now())},

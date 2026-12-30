@@ -1,6 +1,6 @@
 # SONIC CORNUCOPIA - HANDOFF NOTE
 
-Current build: 20 (2026-12-30)
+Current build: 21 (2026-12-30)
 Written by Dev C from Vernier's handover package. Approved by Jared,
 2026-12-30. This file is the shared record: whoever picks up the work
 reads it first and updates it last.
@@ -11,7 +11,7 @@ Every test names its version, its device and what was done.
 ## HOW THIS WAS CHECKED
 
 [CODE] read in the build.
-[RUN]  version 20 driven in desktop Chromium at iPhone size (390 x 844),
+[RUN]  version 21 driven in desktop Chromium at iPhone size (390 x 844),
        with generated test songs and a simulated finger.
 [HAND] only Jared's iPhone can settle it.
 
@@ -19,7 +19,23 @@ Not covered: Safari's engine, a real iPhone, a real hand on camera.
 This is Dev C's audit of what exists. It is not acceptance. That is
 Vernier's.
 
-## 1. FIXED IN 20
+## 1. FIXED IN 21
+
+Both were found in Jared's iPhone recording of version 20.
+
+F4. SAME NAME ON BOTH SIDES. Two songs with one title should show their
+    artists. They did not if one title carried something extra in
+    brackets, such as the "(1)" a second download gets. Bracketed
+    endings no longer count when titles are compared. [RUN]
+    CORRECTION: the version 20 note said this worked. It had only been
+    tested with identical titles.
+F5. "I CAN'T SEE YOUR HAND" OUTSTAYED THE LOSS. The line stood for a
+    fixed five seconds, even with the hand back, and hid the prompts for
+    pointing and for the fist. It now clears as soon as the hand is
+    seen, but never sooner than nine tenths of a second after it
+    appears. [RUN, with a scripted hand and no camera]
+
+## 1B. FIXED IN 20
 
 F1. DEAD TAP. While the orb leads, the old song said "tap to send off"
     but ignored the tap. It now says "going out". The offer comes back
@@ -31,7 +47,8 @@ F2. SLOW RELEASE OF SINK. A fist closed while under now keeps Sink as
     and no camera]
     NOTE FOR VERNIER: this changes one thing about the fist sign. In 19,
     closing a fist while under dropped Sink at once. Pulling the hand
-    back out of Sink is unchanged.
+    back out of Sink is unchanged. Still untested by a real hand: in the
+    recording the hand left Sink before the fist closed.
 F3. THE GLUT COUNTED HITS TWICE. Its x1.3 was applied to each hit and
     again to the total, so a hit landed at 0.135. It now lands at 0.104,
     as specified. [RUN]
@@ -83,14 +100,14 @@ D4. ADDED WORDS. The coaching line for a half-read Pattern, the "slap
     1 Doubled buttons      BUILT v14. OPEN, see section 4
     2 Lost Stop / Done     BUILT. Stop acts on press alone [RUN]
     3 Static middles       BUILT v14. Feel is [HAND]
-    4 Cut-off names        BUILT v14. Two songs with one title show the
-                           artists; one artist shows the titles [RUN].
-                           A very long name can still lose whole words.
+    4 Cut-off names        BUILT v14, repaired v21 (F4). One title
+                           shows the artists; one artist shows the
+                           titles [RUN]. A very long name can still lose
+                           whole words.
     5 Sticky-bar clipping  BUILT v14 and v16
     6 Kept blends          WORKS by touch. Replay gap: median 0, worst
-                           4.2 of 100 (7.1 on version 19). The bar is 0
-                           and 16. One performance on each [RUN].
-                           Camera replay is [HAND]
+                           5.4 of 100. The bar is 0 and 16. One
+                           performance [RUN]. Camera replay is [HAND]
     7 Camera in the app    CLOSED. Commit 11 records it working in the
                            installed iPhone app; Jared has played it
                            there.
@@ -126,13 +143,18 @@ D4. ADDED WORDS. The coaching line for a half-read Pattern, the "slap
     5 MB more), not the existing analysis. The old one hears beats, not
     slaps, and the hand tracker cannot see a lap or chest.
 
-## 4. ISSUE 1 IS STILL OPEN
+## 4. ISSUE 1: RECORDING IN, VERDICT PENDING
 
-Version 20 showed no doubled button row in 1,802 frames across two
-crossings. The same check on v13, before the fix, found none either. So
-it cannot see what Vernier saw on video, and a clean result proves
-nothing. It needs a screen recording of version 20 on the iPhone, at the
-moment a crossing completes.
+Jared recorded version 20 on his iPhone on 2026-12-30. It holds two
+completed crossings and two starts with Next. The browser check cannot
+settle this: it found nothing on version 13 either.
+
+Dev C has read the recording and told Jared the result. It is kept out
+of this note until Vernier files his own, so the two reads stay
+independent.
+
+Issue 3 is not settled by this recording. The orb led for only about
+five seconds.
 
 ## 5. CORRECTIONS TO VERNIER'S RECORD
 
@@ -146,11 +168,12 @@ moment a crossing completes.
 
 ## 6. NEXT, BY OWNER
 
-JARED  Record one crossing on version 20, start to finish, on the
-       iPhone. That covers Issue 1 and Issue 3.
-VERNIER  Rewrite step 1 of the 1.9 settling test. Review that recording
-       frame by frame. Turn the 14 conductor checks into a short script
-       Jared can perform. N2 to N6 passed in Chromium, so what they
-       still need is a pass on the iPhone.
-DEV C  Nothing open. Next work comes from that recording and from
-       Vernier's next spec.
+JARED  Send Vernier the recording, without Dev C's findings. When it
+       suits, on version 21: push into Sink, close the fist while still
+       under, then open it slowly. If the BabyTron or Von0ff1700 track
+       has a clear beat, send Dev C the file: the app found no steady
+       pulse in either.
+VERNIER  Review the recording frame by frame and file a verdict on
+       Issue 1. Rewrite step 1 of the 1.9 settling test. Turn the 14
+       conductor checks into a short script Jared can perform.
+DEV C  The pulse question, once a file arrives.
