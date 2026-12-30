@@ -1,8 +1,8 @@
 /* Playing by camera: opens it, hands each frame to the tracker, and hands the tracker's points to the reader. Loaded only when someone turns the camera on. */
-import{Reader,feel,sift}from'./read.js?v=14';
-import{Baton}from'./baton.js?v=14';
-import{stand,Ears,Senses,Drum}from'./strike.js?v=14';
-import{Lesson,STEPS,sound}from'./learn.js?v=14';
+import{Reader,feel,sift}from'./read.js?v=15';
+import{Baton}from'./baton.js?v=15';
+import{stand,Ears,Senses,Drum}from'./strike.js?v=15';
+import{Lesson,STEPS,sound}from'./learn.js?v=15';
 const HANDS='cornucopia-hands-1',PARTS=[['see.js',342],['hands.task.gz',5818],['see.wasm.gz',2904]],KB=PARTS.reduce((s,p)=>s+p[1],0),BODY=['body.task.gz',4853],here=n=>new URL(n,import.meta.url).href.split('?')[0];
 const BONES=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 /* how far the camera runs behind the microphone here. Learnt from the first few slaps, and kept until the page closes */
@@ -59,7 +59,7 @@ export function start(api){
   arm=async(code,wasm)=>{strikes='wait';let got=0;try{let m;try{m=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){throw sad('mic',"I can't use the microphone, so strikes are off. The signs and phrases still work.")}if(!on)return m.getTracks().forEach(t=>t.stop());mic=m;api.heard();
     const model=await part(BODY[0],k=>{got+=k;if(on)tell(`Getting strikes ready, ${Math.min(99,Math.round(got/BODY[1]*100))} in 100.`,1e6)}).then(open1);if(!on)return;const e=tracker(bodyDesk(code),true);await e.start(model,wasm);if(!on)return e.stop();eyes=e;
     const{ac,out}=api.ears();micN=ac.createMediaStreamSource(mic);anM=ac.createAnalyser();anO=ac.createAnalyser();anM.fftSize=anO.fftSize=8192;micN.connect(anM);out.connect(anO);lastC=ac.currentTime;ear=new Ears(ac.sampleRate);strikes='on';tell('',0);onT=now()}catch(e){console.warn('strikes',e);if(on)quiet(e.words||"I couldn't get strikes ready, so they are off. The signs and phrases still work.")}};
-  const rd=new Reader({at:api.at,turn:api.turn,free:(b,slow)=>{api.free(b,0,slow);if(slow&&b==='low')say('Letting go.')},press:api.press,lift:(k,slow)=>{api.lift(k,slow);if(slow)say('Letting go.')},hold:api.hold,sure:api.sure,throw:(p,dx,dy)=>api.fling(p,dx,dy),call:api.call},sound(api.me)?api.me:null);
+  const rd=new Reader({at:api.at,turn:api.turn,free:(b,slow)=>{api.free(b,0,slow);if(slow&&b==='low')say('Letting go.')},press:api.press,lift:(k,slow)=>{api.lift(k,slow);if(slow&&k==='catch')say('Letting go.')},hold:api.hold,sure:api.sure,throw:(p,dx,dy)=>api.fling(p,dx,dy),call:api.call},sound(api.me)?api.me:null);
   /* the lesson: while it runs, the orb is left alone */
   let les=null,lesT=0,wasOn=false;const learn=()=>{rd.release();les=new Lesson();lesT=now()},unlearn=me=>{les=null;if(me)rd.me=me;api.learned(me)};
   const stop=()=>{if(!on)return;on=false;rd.release();stream?.getTracks().forEach(t=>t.stop());see?.stop();quiet();baton.drop(true);PH.clock(null);PH.roll(false);v.srcObject=null;v.remove();document.removeEventListener('visibilitychange',hid);removeEventListener('pagehide',stop)},hid=()=>{if(document.hidden)fail('I turned the camera off when you left. Turn it on again when you want it.')},fail=w=>{if(!on)return;stop();api.off(w)};
