@@ -97,7 +97,9 @@ D4. ADDED WORDS. The coaching line for a half-read Pattern, the "slap
     to touch.
 
 1.6 ISSUES REGISTER
-    1 Doubled buttons      BUILT v14. OPEN, see section 4
+    1 Doubled buttons      BUILT v14. Play row CLOSED on v20;
+                           Tune sub-tabs unruled, so the issue
+                           stays OPEN. See section 4
     2 Lost Stop / Done     BUILT. Stop acts on press alone [RUN]
     3 Static middles       BUILT v14. Feel is [HAND]
     4 Cut-off names        BUILT v14, repaired v21 (F4). One title
@@ -143,18 +145,31 @@ D4. ADDED WORDS. The coaching line for a half-read Pattern, the "slap
     5 MB more), not the existing analysis. The old one hears beats, not
     slaps, and the hand tracker cannot see a lap or chest.
 
-## 4. ISSUE 1: RECORDING IN, VERDICT PENDING
+## 4. ISSUE 1: PLAY ROW CLOSED, TUNE OPEN
 
-Jared recorded version 20 on his iPhone on 2026-12-30. It holds two
-completed crossings and two starts with Next. The browser check cannot
-settle this: it found nothing on version 13 either.
+VERNIER'S VERDICT, 2026-12-30, on the owner's iPhone recording of
+version 20, read from the MP4 at native 30 fps:
+- Play row: no doubled frames. The swap fades as one unit and cuts
+  over (64.53 to 64.57, the Next crossing). The second completion has
+  a blank frame where the row was, as built.
+- Crossing 1 started from the Shape page's Play. Crossing 2 started
+  with Next. Crossing 3 started on the Play surface, by tapping the
+  outgoing card. An earlier line here said two starts with Next.
+- The blended frame first reported at 1:04 was in the chat client's
+  one-a-second preview of the upload, not in the file.
 
-Dev C has read the recording and told Jared the result. It is kept out
-of this note until Vernier files his own, so the two reads stay
-independent.
+Version 21 did not change the row-swap code [CODE]. It has not been
+recorded again.
 
-Issue 3 is not settled by this recording. The orb led for only about
-five seconds.
+STILL OPEN: Tune sub-tab switching, which the issue and its settling
+test include. To settle it, record on version 21: open Tune, tap
+Courts, Equalizer, Make one, Courts.
+
+STANDING RULE: rule on native frames from the file, never on a
+preview strip.
+
+Issue 3 is not settled by the v20 recording. The orb led for only
+about five seconds.
 
 ## 5. CORRECTIONS TO VERNIER'S RECORD
 
@@ -168,12 +183,15 @@ five seconds.
 
 ## 6. NEXT, BY OWNER
 
-JARED  Send Vernier the recording, without Dev C's findings. When it
-       suits, on version 21: push into Sink, close the fist while still
-       under, then open it slowly. If the BabyTron or Von0ff1700 track
-       has a clear beat, send Dev C the file: the app found no steady
-       pulse in either.
-VERNIER  Review the recording frame by frame and file a verdict on
-       Issue 1. Rewrite step 1 of the 1.9 settling test. Turn the 14
-       conductor checks into a short script Jared can perform.
+OWNER  Record the Tune clip (section 4) and send it to Vernier.
+       Run CONDUCTOR_SCRIPT.md when it suits, on version 21,
+       including B12 (Sink and fist). If the BabyTron or Von0ff1700
+       track has a clear beat, send Dev C the file: the app found no
+       steady pulse in either.
+VERNIER  Rule on the Tune clip. Rewrite step 1 of the 1.9 settling
+       test.
 DEV C  The pulse question, once a file arrives.
+
+B8 (does a fast fist-opening do nothing?) is withdrawn by Dev C:
+spec P6 says a fast opening is not a Release, so it drops the hold at
+once, and the build matches. CONDUCTOR_SCRIPT.md gives the check.
