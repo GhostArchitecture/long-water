@@ -1502,7 +1502,9 @@ async function begin1(){tone(0.01);begun=true;if(NB){try{await NB('askHealth')}c
 let heard=false,onNative=()=>{};
 const awake=async()=>{try{wake=await navigator.wakeLock.request('screen')}catch{}};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&watch!=null)awake()});
 function practice(){sim={t:Date.now()};S={...seed(),look:S.look};open();toast('Practice: nothing here is saved');let p={lat:39.50905,lng:-84.40845};const step=()=>{sim.t+=8000;onFix({...p,acc:6,t:sim.t})};step();
- setInterval(()=>{if(document.hidden||!$('read').hidden||near)return;const t=goal();if(!t)return;let d=t;if(route&&!route.straight&&route.id===t.id){const a=along();let i=a.i;while(i<route.pts.length-1&&dist(p,route.pts[i])<12)i++;d=dist(p,t)<60?t:route.pts[i]}const b=bear(p,d);p=move(p,Math.min(14,dist(p,d)),b);if(mode==='map'){yaw=-b;heading=b}step()},900)}
+ /* The stride and the practice clock never change, only how often a stride is taken: brisk on the open road, easier into a turn or the last stretch so both can be read */
+ const stride1=()=>{if(document.hidden||!$('read').hidden||near)return 300;const t=goal();if(!t)return 300;let d=t,ease=dist(p,t)<90;if(route&&!route.straight&&route.id===t.id){const a=along(),st=route.steps&&nextStep(a);let i=a.i;while(i<route.pts.length-1&&dist(p,route.pts[i])<12)i++;d=dist(p,t)<60?t:route.pts[i];if(st&&st.s-a.s<50)ease=true}const b=bear(p,d);p=move(p,Math.min(14,dist(p,d)),b);if(mode==='map'){yaw=-b;heading=b}step();return ease?400:110};
+ const go=()=>{let ms=300;try{ms=stride1()}finally{setTimeout(go,ms)}};setTimeout(go,900)}
 let last=0;function loop(t){requestAnimationFrame(loop);if(document.hidden)return;if(mode==='ar'){drawAR();return}if(t-last<(mapOK?120:50))return;last=t;if(!pos)return;if(!mapOK){$('radar').hidden=false;const[g,W,H]=size($('radar'));g.fillStyle=C.deep;g.fillRect(0,0,W,H);tracker(g,W/2,H*.44,Math.min(W,H)*.42,500,true)}else if(meMark&&heading!=null){meMark.setRotation(heading);if(follow&&!map.isMoving())map.setBearing(heading)}}
 
 dress();greet();boot();atlas();reaches();pilgrims();avatarLoad();ksLoad();
